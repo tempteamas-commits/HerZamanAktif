@@ -1,55 +1,40 @@
-<!--meta {"title":"Puan topla — HerZamanAktif","desc":"Spor yap, kod gir, meydan okuma tamamla ya da arkadaşını davet et. Aktif Puan toplamanın yolları."} -->
-<section class="earn wrap" data-enter data-earn aria-labelledby="sayfa-baslik">
+<!--meta {"title":"Puan topla — HerZamanAktif","desc":"Strava’dan gelen uygun aktiviten 1 puanlık hak olur; e-postadaki bağlantıyla yedi gün içinde aktifleştir. Aktif Puan kuralları."} -->
+<section class="earn wrap" data-enter aria-labelledby="sayfa-baslik">
   <div class="earn__head">
     <h1 id="sayfa-baslik" class="display display--hero rise" style="--d:1">Puan topla</h1>
-    <p class="lead rise" style="--d:2">Beş yolu var. En çok puanı spor yaparak toplarsın.</p>
+    <p class="lead rise" style="--d:2">Puan tek bir yoldan gelir: Strava’ya kaydedilen uygun aktiviten. Her biri 1 puanlık hak getirir.</p>
   </div>
 
   <div class="earn__grid">
     <div class="earn-t earn-t--sport rise" style="--d:2">
       <img class="fill" src="assets/img/stock/ayakkabi-bagla.jpg" alt="" fetchpriority="high">
       <h2 class="display">Spor yap</h2>
-      <p>Strava hesabını bağla, antrenmanını onayla.</p>
-      <form class="calc" data-calc onsubmit="return false">
-        <div class="calc__sport" role="radiogroup" aria-label="Spor">
-          <label><input type="radio" name="sport" value="Koşu" checked><span>Koşu</span></label>
-          <label><input type="radio" name="sport" value="Bisiklet"><span>Bisiklet</span></label>
-          <label><input type="radio" name="sport" value="Fitness"><span>Fitness</span></label>
-        </div>
-        <label class="calc__row"><span>Süre <b data-min></b></span><input type="range" name="minutes" min="10" max="180" step="5" value="45"></label>
-        <label class="calc__row"><span>Mesafe <b data-km></b></span><input type="range" name="km" min="0" max="100" step="1" value="8"></label>
-        <p class="calc__out" role="status"><span><strong data-total></strong> puan</span><span data-why></span></p>
-      </form>
+      <p>Strava hesabını bağla. Koşu, bisiklet, padel ya da fitness aktiviten kendiliğinden hesabına gelir.</p>
+      <div class="earn-t__end"><a class="btn btn--primary" href="hesabim.html" data-member>Kulübe katıl</a></div>
     </div>
 
     <div class="earn-t earn-t--code rise" style="--d:3">
-      <h2 class="display">Kod gir</h2>
-      <p>Etkinliklerde ve kampanyalarda aldığın kodu yaz, puanı hemen eklensin.</p>
-      <form class="code" data-code novalidate>
-        <label class="sr-only" for="kod">Kodun</label>
-        <input id="kod" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HZA-" aria-describedby="kod-mesaj">
-        <button class="btn btn--dark btn--block" type="submit">Puanı ekle</button>
-      </form>
-      <p class="code__msg" id="kod-mesaj" role="status" data-code-msg>Ön izlemede denemek için: HZA-ETKINLIK</p>
+      <h2 class="display">Hakkını aktifleştir</h2>
+      <p>Uygun her aktivite için e-postana bir bağlantı gelir. Bağlantıyı yedi gün içinde açıp hesabınla giriş yaptığında 1 puan bakiyene eklenir.</p>
+      <p>Süresi dolan hak puana dönüşmez. Bekleyen haklarını ve son günlerini hesabında görürsün.</p>
+      <div class="earn-t__end"><a class="btn btn--dark" href="hesabim.html">Hesabıma git</a></div>
     </div>
 
-    <a class="earn-t earn-t--chal zoom" href="meydan-okumalar.html">
+    <div class="earn-t earn-t--chal zoom">
       <img class="fill" src="assets/img/stock/halat.jpg" alt="" loading="lazy">
-      <h2 class="display">Meydan okuma tamamla</h2>
-      <p>Hedefe ulaşınca ek puan eklenir. Açık hedefleri gör.</p>
-    </a>
-
-    <div class="earn-t">
-      <h2 class="display">Arkadaşını davet et</h2>
-      <p>Katılan her arkadaşın için 25 puan, en fazla beş arkadaş.</p>
-      <div class="earn-t__end"><button class="btn btn--light" type="button" data-invite>Bağlantını kopyala</button></div>
-      <p class="small" role="status" data-invite-msg></p>
+      <h2 class="display">Otuz dakikayı geç</h2>
+      <p>Hareket süresi 30 dakikayı aşan aktivite uygundur. Durduğun süreler sayılmaz.</p>
     </div>
 
     <div class="earn-t">
-      <h2 class="display">Fotoğraf gönder</h2>
-      <p>Strava kullanmıyorsan antrenmanının fotoğrafı yeter. Onaylanınca 10 puan.</p>
-      <div class="earn-t__end"><a class="btn btn--light" href="hesabim.html#kanit">Fotoğraf gönder</a></div>
+      <h2 class="display">Günde iki</h2>
+      <p>İstanbul saatine göre her günün yalnızca ilk iki uygun aktivitesi hak kazanır.</p>
+    </div>
+
+    <div class="earn-t">
+      <h2 class="display">Ödülünü seç</h2>
+      <p>Biriken puanınla mağazadan bir ödül al. Sepet yok; her siparişte tek ödül seçilir.</p>
+      <div class="earn-t__end"><a class="btn btn--light" href="hediyeler.html#magaza">Ödüllere git</a></div>
     </div>
   </div>
 </section>
@@ -60,7 +45,7 @@
       <h2 id="yeter-baslik" class="display display--1">Puanın<br>neye yeter?</h2>
       <a class="btn btn--ghost" href="hediyeler.html">Hediyelere git</a>
     </div>
-    <ul class="gifts gifts--home" data-featured="corap-seti,bel-cantasi,dambil,spor-bileklik"></ul>
+    <ul class="gifts gifts--home" data-featured></ul>
   </div>
 </section>
 
@@ -70,17 +55,19 @@
       <h2 id="kural-baslik" class="display display--1">Kurallar</h2>
     </div>
     <dl>
-      <div><dt>Süre</dt><dd>Antrenmanın 30 dakikayı aşması gerekir.</dd></div>
-      <div><dt>Onay</dt><dd>Antrenmanını yedi gün içinde onayla. Onaylanmayan antrenman puana dönüşmez.</dd></div>
-      <div><dt>Günlük sınır</dt><dd>Günde en fazla iki antrenman ve iki kod sayılır.</dd></div>
-      <div><dt>Elle giriş</dt><dd>Strava’ya elle eklenen antrenmanlar sayılmaz.</dd></div>
-      <div><dt>Kodlar</dt><dd>Her kod bir kez kullanılır.</dd></div>
+      <div><dt>Üyelik</dt><dd>Üyelik 18 yaş ve üzeri içindir. Google ya da Apple ile girilir; profil ve Strava bağlantısıyla tamamlanır.</dd></div>
+      <div><dt>Sporlar</dt><dd>Koşu, bisiklet, padel ve fitness aktiviteleri sayılır.</dd></div>
+      <div><dt>Süre</dt><dd>Aktivitenin hareket süresi 30 dakikayı aşmalıdır.</dd></div>
+      <div><dt>Günlük sınır</dt><dd>İstanbul saatine göre günün ilk iki uygun aktivitesi hak kazanır. Sonradan silinen bir aktivitenin yerine üçüncü aktivite geriye dönük hak kazanmaz.</dd></div>
+      <div><dt>Aktivasyon</dt><dd>Her hak 1 puandır ve yedi gün geçerlidir. Puan, e-postadaki bağlantıyla aktivasyon tamamlanınca kazanılır.</dd></div>
+      <div><dt>Bağlantıdan önce</dt><dd>Strava hesabını bağlamadan önce yaptığın aktiviteler sayılmaz.</dd></div>
+      <div><dt>Düzeltme</dt><dd>Strava’dan silinen ya da koşulları sağlamaz hale gelen aktivitenin puanı geri alınır. Bakiye bu yüzden eksiye düşebilir.</dd></div>
       <div><dt>Puanlar</dt><dd>Başka hesaba aktarılamaz, paraya çevrilemez.</dd></div>
     </dl>
   </div>
 </section>
 
 <nav class="next" aria-label="Sıradaki sayfalar">
-  <a class="next__a" href="meydan-okumalar.html"><span class="next__name">Meydan okumalar</span><span class="next__desc">Ek puan getiren açık hedefler.</span></a>
-  <a class="next__a" href="hediyeler.html"><span class="next__name">Hediyeler</span><span class="next__desc">Sekiz hediyenin hepsi.</span></a>
+  <a class="next__a" href="nasil-calisir.html"><span class="next__name">Nasıl çalışır?</span><span class="next__desc">Spordan ödüle üç adım.</span></a>
+  <a class="next__a" href="hediyeler.html"><span class="next__name">Hediyeler</span><span class="next__desc">Ödül kataloğu herkese açık.</span></a>
 </nav>

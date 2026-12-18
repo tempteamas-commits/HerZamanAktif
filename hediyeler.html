@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hediyeler — HerZamanAktif</title>
-  <meta name="description" content="Aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Hangi hediyeyi seçeceğine sen karar verirsin.">
+  <meta name="description" content="Uygun aktivitelerinden biriken Aktif Puanlarını ödül mağazasında kullan. Katalog herkese açık.">
   <meta name="theme-color" content="#0B0B0B">
+  <meta name="hza-api" content="http://localhost:3000/api/v1">
+  <meta name="hza-google-client" content="">
   <meta property="og:title" content="Hediyeler — HerZamanAktif">
-  <meta property="og:description" content="Aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Hangi hediyeyi seçeceğine sen karar verirsin.">
+  <meta property="og:description" content="Uygun aktivitelerinden biriken Aktif Puanlarını ödül mağazasında kullan. Katalog herkese açık.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=0f1a0b8b">
+  <link rel="stylesheet" href="assets/css/style.css?v=9a611b47">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -44,7 +46,7 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"meydan-okumalar.html":["assets/img/stock/sprint-pist.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
+  <script>window.hzaKapak = {"aktiflestir.html":["assets/img/stock/kosu-cayir.jpg"],"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
 </head>
 <body data-page="hediyeler">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
@@ -58,7 +60,7 @@
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
           <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-          <li class="nav__group" data-group><a href="puan-topla.html">Puan topla</a><button type="button" aria-expanded="false" aria-controls="alt-puan-topla"><span class="sr-only">Puan topla alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-puan-topla"><li><a href="puan-topla.html">Puan yolları</a></li><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+          <li><a href="puan-topla.html">Puan topla</a></li>
           <li><a href="hediyeler.html" aria-current="page">Hediyeler</a></li>
           <li class="nav__group" data-group><a href="kulup.html">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
         </ul>
@@ -79,7 +81,7 @@
       <ul>
         <li><a href="index.html">Ana sayfa</a></li>
         <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-        <li><a href="puan-topla.html">Puan topla</a><ul><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+        <li><a href="puan-topla.html">Puan topla</a></li>
         <li><a href="hediyeler.html" aria-current="page">Hediyeler</a></li>
         <li><a href="kulup.html">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
       </ul>
@@ -97,22 +99,22 @@
           <div>
             <h1 id="sayfa-baslik" class="display rise" style="--d:1">Hediyeler</h1>
           </div>
-          <p class="lead rise" style="--d:2">Biriken Aktif Puanlarınla aşağıdaki hediyelerden istediğini al.</p>
+          <p class="lead rise" style="--d:2">Katalog herkese açık. Üyeysen biriken Aktif Puanlarınla istediğin ödülü al.</p>
         </div>
         <div class="tf-cards">
           <a class="tf-card rise" style="--d:2" href="nasil-calisir.html">
             <img class="fill" src="assets/img/stock/kosu-yol.jpg" alt="Asfaltta koşan bir kişinin ayakları" fetchpriority="high">
-            <div><h2>Spor yap</h2><p>Koş, pedal çevir ya da antrenman yap.</p></div>
+            <div><h2>Spor yap</h2><p>Koş, pedal çevir, padel oyna ya da antrenman yap.</p></div>
             <span class="tf-btn">Adımlara git</span>
           </a>
           <a class="tf-card rise" style="--d:3" href="puan-topla.html">
             <img class="fill" src="assets/img/stock/salon.jpg" alt="Ağırlıkların dizili olduğu bir spor salonu" fetchpriority="high">
-            <div><h2>Puan topla</h2><p>Antrenmanların ve kodların puana dönüşür.</p></div>
+            <div><h2>Puan topla</h2><p>Uygun her aktivite 1 puanlık hak getirir.</p></div>
             <span class="tf-btn">Puan toplamaya git</span>
           </a>
           <a class="tf-card rise" style="--d:4" href="#magaza">
             <img class="fill" src="assets/img/stock/halter-sb.jpg" alt="Halter kaldırmaya hazırlanan bir sporcu" fetchpriority="high">
-            <div><h2>Hediyeni seç</h2><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></div>
+            <div><h2>Hediyeni seç</h2><p>Puanının yettiği ödülü al, adresine gelsin.</p></div>
             <span class="tf-btn">Mağazaya git</span>
           </a>
         </div>
@@ -126,12 +128,12 @@
           <p data-balance></p>
         </div>
         <div class="store__bar">
-          <div class="store__cats" role="group" aria-label="Kategori">
-            <button class="tab" type="button" data-cat="Tümü" aria-pressed="true">Tümü</button>
-            <button class="tab" type="button" data-cat="Koşu" aria-pressed="false">Koşu</button>
-            <button class="tab" type="button" data-cat="Bisiklet" aria-pressed="false">Bisiklet</button>
-            <button class="tab" type="button" data-cat="Fitness" aria-pressed="false">Fitness</button>
-            <button class="tab" type="button" data-cat="Aksesuar" aria-pressed="false">Aksesuar</button>
+          <div class="store__cats" role="group" aria-label="Spor">
+            <button class="tab" type="button" data-cat="ALL" aria-pressed="true">Tümü</button>
+            <button class="tab" type="button" data-cat="RUNNING" aria-pressed="false">Koşu</button>
+            <button class="tab" type="button" data-cat="CYCLING" aria-pressed="false">Bisiklet</button>
+            <button class="tab" type="button" data-cat="PADEL" aria-pressed="false">Padel</button>
+            <button class="tab" type="button" data-cat="FITNESS" aria-pressed="false">Fitness</button>
           </div>
           <div class="store__sort">
             <span data-count role="status"></span>
@@ -140,7 +142,7 @@
           </div>
         </div>
         <ul class="gifts" data-store></ul>
-        <noscript><p>Hediyeleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
+        <noscript><p>Ödülleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
       </div>
     </section>
     
@@ -148,7 +150,7 @@
       <div class="spot__pic zoom"><img class="fill" src="assets/img/stock/sinav.jpg" alt="Şınav çeken bir sporcu" loading="lazy"></div>
       <div class="spot__text">
         <h2 id="yetmez-baslik" class="display display--1">Puanın henüz yetmiyor mu?</h2>
-        <p class="lead">Antrenmanların, meydan okumalar ve davet ettiğin arkadaşlar puanını artırır.</p>
+        <p class="lead">Uygun her aktivite 1 puanlık hak getirir. Hakkını e-postadaki bağlantıyla yedi gün içinde aktifleştir.</p>
         <a class="btn btn--primary" href="puan-topla.html">Puan toplamaya git</a>
       </div>
     </section>
@@ -159,22 +161,26 @@
         <div class="faq">
           <details>
             <summary>Hangi hediyeleri alabilirim?</summary>
-            <div class="faq__answer"><p>Puanının yettiği ve stokta olan her hediyeyi alabilirsin.</p></div>
+            <div class="faq__answer"><p>Üyeliğini tamamladıysan puanının yettiği her ödülü alabilirsin. Siparişte tek ürün seçilir; sepet yoktur.</p></div>
           </details>
           <details>
             <summary>Hediyemi alınca puanıma ne olur?</summary>
-            <div class="faq__answer"><p>Hediyenin puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
+            <div class="faq__answer"><p>Ödülün puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
+          </details>
+          <details>
+            <summary>Siparişimi iptal edebilir miyim?</summary>
+            <div class="faq__answer"><p>Sipariş kargoya verilmeden önce <a class="link" href="hesabim.html#siparislerim">hesabından</a> iptal edebilirsin. Harcadığın puan bakiyene bir kez, otomatik olarak iade edilir.</p></div>
           </details>
           <details>
             <summary>Hediyem nasıl teslim edilir?</summary>
-            <div class="faq__answer"><p>Hediyeni alırken yazdığın adrese kargoyla gönderilir. Durumunu <a class="link" href="hesabim.html#hediyelerim">hesabından</a> takip edersin.</p></div>
+            <div class="faq__answer"><p>Siparişte seçtiğin adrese kargoyla gönderilir; kargo ücretini kulüp karşılar. Durumunu <a class="link" href="hesabim.html#siparislerim">hesabından</a> takip edersin.</p></div>
           </details>
         </div>
       </div>
     </section>
     
     <nav class="next" aria-label="Sıradaki sayfalar">
-      <a class="next__a" href="meydan-okumalar.html"><span class="next__name">Meydan okumalar</span><span class="next__desc">Ek puan getiren açık hedefler.</span></a>
+      <a class="next__a" href="puan-topla.html"><span class="next__name">Puan topla</span><span class="next__desc">Puan hakkı nasıl kazanılır?</span></a>
       <a class="next__a" href="sss.html"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></a>
     </nav>
   </main>
@@ -193,7 +199,6 @@
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
               <li><a class="link" href="puan-topla.html">Puan topla</a></li>
-              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -211,6 +216,7 @@
               <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
               <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
               <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li data-admin-link hidden><a class="link" href="yonetim.html">Yönetim</a></li>
               <li><a class="link" href="kvkk.html">KVKK metni</a></li>
               <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
             </ul>
@@ -230,9 +236,10 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/api.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/app.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/motion.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/main.js?v=9a611b47" defer></script>
+  <script src="assets/js/api.js?v=9a611b47" defer></script>
+  <script src="assets/js/app.js?v=9a611b47" defer></script>
+  <script src="assets/js/admin.js?v=9a611b47" defer></script>
+  <script src="assets/js/motion.js?v=9a611b47" defer></script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+import { Injectable } from '@nestjs/common';import { InjectQueue } from '@nestjs/bullmq';import { Queue } from 'bullmq';
+export type StravaWebhookEvent={aspect_type:'create'|'update'|'delete';event_time:number;object_id:number;object_type:'activity'|'athlete';owner_id:number;subscription_id:number;updates?:Record<string,unknown>};
+@Injectable()export class StravaWebhookQueue{constructor(@InjectQueue('strava-webhooks')private readonly queue:Queue){}enqueue(event:StravaWebhookEvent){return this.queue.add('event',event,{jobId:`${event.subscription_id}-${event.object_type}-${event.object_id}-${event.aspect_type}-${event.event_time}`,attempts:8,backoff:{type:'exponential',delay:5000},removeOnComplete:5000});}}

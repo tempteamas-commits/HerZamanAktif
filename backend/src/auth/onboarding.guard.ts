@@ -1,0 +1,2 @@
+import { CanActivate,ExecutionContext,ForbiddenException,Injectable } from '@nestjs/common';import { AuthenticatedUser } from './current-user.decorator';
+@Injectable()export class OnboardingGuard implements CanActivate{canActivate(ctx:ExecutionContext){const user=(ctx.switchToHttp().getRequest() as {user:AuthenticatedUser}).user;if(!user.onboardingCompletedAt)throw new ForbiddenException('Connect a sport provider to complete membership');return true;}}

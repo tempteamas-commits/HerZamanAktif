@@ -1,57 +1,61 @@
-# Yazılımcı notu: ön yüzü sunucuya bağlama
+# Yazılımcı notu: ön yüz ↔ sunucu
 
-Ekranlar (`assets/js/app.js`) veriyi yalnızca `window.HZA` üzerinden alır. `assets/js/api.js` şu an tarayıcıda çalışan bir ön izlemedir. İşlev adlarını ve dönen alanları koruyup içlerini gerçek isteklerle değiştirmek yeterli. Üye verisi değişince `hza:degisti` olayı yayınlanır, ekranlar kendini yeniler.
+Site, `backend/` içindeki NestJS API'sine bağlıdır (`/api/v1`). İş kuralları yalnızca backend'dedir; ön yüz puan ya da sipariş hesaplamaz.
 
-| İşlev | Ne yapar | Döndürdüğü |
-|---|---|---|
-| `member()` | Girişli üye (eşzamanlı okunur; sayfa açılışında önbelleğe alın) | `null` ya da `{ demo, name, city, points, strava, activities[], orders[], history[], bonuses[], proofs[], codes[] }` |
-| `gifts()` | Hediye listesi | `[{ id, name, category, points, stock, desc, image }]`, `stock: null` = stokta, `0` = tükendi |
-| `challenges()` | Meydan okumalar | `[{ id, sport, name, desc, unit, target, bonus, start, end, progress, ended }]` |
-| `signUp({ name, email, city })` | Kayıt | üye |
-| `signIn({ email, password })` | `giris.html` formu; ön izlemede her zaman hata verir, şifre saklanmaz | üye; hatada kullanıcıya gösterilecek `Error.message` |
-| `signInDemo()` | Örnek hesap; canlıda kaldırın | üye |
-| `signOut()` | Çıkış | |
-| `connectStrava()` / `disconnectStrava()` | Canlıda Strava OAuth | üye |
-| `approve(activityId)` | Antrenmanı onaylar | `{ points, completed[] }` |
-| `claim(giftId, { name, phone, city, district, address })` | Hediye talebi | `{ order, balance }` |
-| `redeemCode(code)` | Etkinlik ya da kampanya kodu | `{ points, balance }` |
-| `invite()` | Kişisel davet bağlantısı (`katil.html?davet=…`) | `{ url, joined }` |
-| `sendProof({ sport, minutes, file })` | Strava'sız antrenman kanıtı; ekip onaylar | üye |
+## Yapılandırma
 
-`activities[]`: `{ id, sport, name, km, minutes, date, approved }`
-`orders[]`: `{ id, giftId, name, image, points, status, date }`
-`history[]`: `{ label, points, date }`
-`proofs[]`: `{ id, sport, minutes, status, date }`
-Hata durumunda `throw new Error('Türkçe mesaj')`; mesaj ekranda gösterilir.
+Kök `.env` (örnek: `.env.example`) ya da ortam değişkenleri, `node build.mjs` sırasında sayfalara `<meta>` olarak yazılır:
 
-## Kurallar (herzamanaktif.com, 18 Aralık 2026)
-- 30 dakikayı **aşan** antrenman: 10 puan + her tam kilometre için 1 puan.
-- Yeni üyeye 50 puan.
-- Meydan okuma puanı, hedefi tamamlayan antrenman onaylanınca bir kez eklenir. Ayrıca katılmak gerekmez.
-- Meydan okumaların başlangıç tarihi eski sitede yazmıyor; `2026-12-09` bitiş tarihinden hesaplanan varsayımdır.
+| Değişken | Açıklama |
+|---|---|
+| `API_BASE_URL` | Örn. `https://api.herzamanaktif.com/api/v1`. Varsayılan `http://localhost:3000/api/v1`. |
+| `GOOGLE_CLIENT_ID` | Google ile giriş düğmesi. Boşsa düğme "henüz açılmadı" der. |
 
-## Onaylanan ek kurallar (18 Aralık 2026)
-AA Drink'in puan sisteminden uyarlandı; sayılar `HZA.rules` içinde durur. Sayfa metinlerinde de geçer (`puan-topla.html`, `sss.html`), değişirse ikisini birlikte güncelleyin.
-- Günde en fazla 2 antrenman ve 2 kod.
-- Antrenman 7 gün içinde onaylanmazsa puana dönüşmez.
-- Arkadaş daveti 25 puan, en fazla 5 arkadaş. Puan, arkadaşın kaydı tamamlanınca verilsin.
-- Fotoğrafla kanıt 10 puan, ekip onayıyla.
-- Strava'ya elle eklenen antrenman sayılmaz (Strava yanıtındaki `manual` alanı).
+Backend tarafında `CORS_ORIGINS` sitenin adresini, `PUBLIC_APP_URL` sitenin kök adresini içermeli (aktivasyon e-postası, Strava ve Apple dönüşleri bu adrese yönlenir).
 
-## Kodlar
-- Her kodun puanı, geçerlilik tarihi ve kullanım sınırı sunucuda tanımlansın. Ön izlemedeki örnek kodları (`HZA-ETKINLIK`, `HZA-KAMPANYA`, `HZA-KULUP`, süresi dolmuş `HZA-ESKI`) canlıya taşımayın.
-- Kodlar tahmin edilemez olsun; art arda yanlış denemeyi sınırlayın.
-- QR için bağlantı: `puan-topla.html?kod=KOD`. Kod alana yazılı gelir, üye düğmeye basarak ekler.
+## Dosyalar
 
-## Sunucuda yapılması gerekenler
-- Puan, bakiye ve stok kontrolü. Tarayıcıdan gelen puana güvenmeyin; `claim` tek işlemde bakiyeyi ve stoğu düşürsün, çift tıklamada ikinci talep açmasın.
-- Strava anahtarı ve token'lar yalnızca sunucuda dursun.
-- Giriş, şifre, şifremi unuttum ve Google ile giriş adımları.
-- Teslimat bilgisinin saklanması ve silinmesi (KVKK).
+- `assets/js/api.js`: `window.HZA`. Tek API istemcisi, oturum deposu, yenileme, Türkçe hata ve etiketler.
+- `assets/js/app.js`: giriş/kayıt, hediyeler ve sipariş, Hesabım, aktivasyon sayfası.
+- `assets/js/admin.js`: `yonetim.html`, rol bazlı yönetim paneli.
 
-## Strava koşulları
-Kaynak: https://www.strava.com/legal/api_policy (1 Haziran 2026 tarihli metin)
-- Madde 2.3: bir üyenin Strava verisi yalnızca o üyeye gösterilebilir. Madde 6.1, 9.999 ve altı sporcu kapasiteli uygulamaları bu sınırın dışında tutuyor. İki madde çelişkili göründüğü için **liderlik tablosu** yapılmadan önce Strava'dan yazılı onay alın.
-- Bağlantı düğmesinde Strava'nın resmi görselini kullanın; şu anki düğme yer tutucudur.
-- Madde 6.2: Strava verisinin önbellekte tutulma süresi sınırlı (metinde yedi gün geçiyor). Antrenman kayıtlarını ve puan geçmişini nasıl saklayacağınızı bu maddeye göre planlayın.
-- Metinde puan karşılığı hediye veren uygulamalar için açık bir izin ya da yasak bulamadım; başvuruda Strava'ya sorun.
+## Oturum
+
+- Tokenlar `localStorage` `hza-oturum` anahtarında (`accessToken`, `refreshToken`, `exp`). Google/Apple ID tokenları hiçbir yere yazılmaz.
+- Erişim tokenının süresi dolmak üzereyse ya da istek `401` dönerse **tek** yenileme yapılır. Aynı sayfadaki eşzamanlı istekler aynı yenilemeyi bekler; sekmeler arasında `navigator.locks` kullanılır. Yenileme başarısızsa oturum silinir ve `hza:oturum` olayı yayınlanır.
+- Apple: callback, `giris.html#apple=<kod>` adresine döner; kod `POST /auth/apple/exchange` ile tokenlara çevrilir ve URL temizlenir.
+- Aktivasyon: e-postadaki `aktiflestir.html#token=…` bağlantısı açılınca token `sessionStorage`'a alınır ve URL'den silinir.
+
+## Sipariş idempotency
+
+Her "Siparişi ver" tıklamasına bir UUID verilir. Ağ hatası ya da zaman aşımında önce `GET /me/orders` ile siparişin oluşup oluşmadığına bakılır, yoksa **aynı anahtarla** tekrar denenir. Düğme istek bitene kadar kilitlidir.
+
+## Hatalar
+
+`HZA.HzaError` alanları: `status`, `kind` (`auth`, `forbidden`, `not-found`, `conflict`, `validation`, `rate-limit`, `server`, `network`, `timeout`, `onboarding`, `not-registered`), Türkçe `message`, `requestId`. Destek kodu (`requestId`) yalnızca sunucu hatalarında gösterilir. `403` yanıtları arayüz gizlemesinden bağımsız olarak ayrıca işlenir.
+
+## Yerelde uçtan uca deneme
+
+```bash
+cd backend && docker compose up -d   # Postgres + Redis (ya da yerel kurulum)
+```
+
+```bash
+cd backend && npm ci && npx prisma migrate deploy
+```
+
+Gerçek Google/Apple hesapları olmadan denemek için yalnızca yerelde çalışan test sunucusu (sahte kimlik doğrulayıcı; `NODE_ENV=production` ise çalışmaz):
+
+```bash
+cd backend && npx ts-node test/harness/ui-server.ts
+```
+
+```bash
+cd backend && npx ts-node test/harness/seed-ui.ts rewards
+```
+
+```bash
+node build.mjs && python3 serve.py
+```
+
+Bu sunucuda kimlik tokenı `GOOGLE:<sub>:<eposta>` biçimindedir. Eksik endpoint'ler ve kararlar: `backend/BACKEND_GAPS.md`.

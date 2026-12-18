@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+secrets/
+*.p8
+backups/
+*.dump
+*.log
+*.rdb
+.shots/

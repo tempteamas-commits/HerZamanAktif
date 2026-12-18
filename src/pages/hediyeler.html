@@ -1,26 +1,26 @@
-<!--meta {"title":"Hediyeler — HerZamanAktif","desc":"Aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Hangi hediyeyi seçeceğine sen karar verirsin."} -->
+<!--meta {"title":"Hediyeler — HerZamanAktif","desc":"Uygun aktivitelerinden biriken Aktif Puanlarını ödül mağazasında kullan. Katalog herkese açık."} -->
 <section class="tf" data-enter aria-labelledby="sayfa-baslik">
   <div class="tf__frame">
     <div class="tf__head">
       <div>
         <h1 id="sayfa-baslik" class="display rise" style="--d:1">Hediyeler</h1>
       </div>
-      <p class="lead rise" style="--d:2">Biriken Aktif Puanlarınla aşağıdaki hediyelerden istediğini al.</p>
+      <p class="lead rise" style="--d:2">Katalog herkese açık. Üyeysen biriken Aktif Puanlarınla istediğin ödülü al.</p>
     </div>
     <div class="tf-cards">
       <a class="tf-card rise" style="--d:2" href="nasil-calisir.html">
         <img class="fill" src="assets/img/stock/kosu-yol.jpg" alt="Asfaltta koşan bir kişinin ayakları" fetchpriority="high">
-        <div><h2>Spor yap</h2><p>Koş, pedal çevir ya da antrenman yap.</p></div>
+        <div><h2>Spor yap</h2><p>Koş, pedal çevir, padel oyna ya da antrenman yap.</p></div>
         <span class="tf-btn">Adımlara git</span>
       </a>
       <a class="tf-card rise" style="--d:3" href="puan-topla.html">
         <img class="fill" src="assets/img/stock/salon.jpg" alt="Ağırlıkların dizili olduğu bir spor salonu" fetchpriority="high">
-        <div><h2>Puan topla</h2><p>Antrenmanların ve kodların puana dönüşür.</p></div>
+        <div><h2>Puan topla</h2><p>Uygun her aktivite 1 puanlık hak getirir.</p></div>
         <span class="tf-btn">Puan toplamaya git</span>
       </a>
       <a class="tf-card rise" style="--d:4" href="#magaza">
         <img class="fill" src="assets/img/stock/halter-sb.jpg" alt="Halter kaldırmaya hazırlanan bir sporcu" fetchpriority="high">
-        <div><h2>Hediyeni seç</h2><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></div>
+        <div><h2>Hediyeni seç</h2><p>Puanının yettiği ödülü al, adresine gelsin.</p></div>
         <span class="tf-btn">Mağazaya git</span>
       </a>
     </div>
@@ -34,12 +34,12 @@
       <p data-balance></p>
     </div>
     <div class="store__bar">
-      <div class="store__cats" role="group" aria-label="Kategori">
-        <button class="tab" type="button" data-cat="Tümü" aria-pressed="true">Tümü</button>
-        <button class="tab" type="button" data-cat="Koşu" aria-pressed="false">Koşu</button>
-        <button class="tab" type="button" data-cat="Bisiklet" aria-pressed="false">Bisiklet</button>
-        <button class="tab" type="button" data-cat="Fitness" aria-pressed="false">Fitness</button>
-        <button class="tab" type="button" data-cat="Aksesuar" aria-pressed="false">Aksesuar</button>
+      <div class="store__cats" role="group" aria-label="Spor">
+        <button class="tab" type="button" data-cat="ALL" aria-pressed="true">Tümü</button>
+        <button class="tab" type="button" data-cat="RUNNING" aria-pressed="false">Koşu</button>
+        <button class="tab" type="button" data-cat="CYCLING" aria-pressed="false">Bisiklet</button>
+        <button class="tab" type="button" data-cat="PADEL" aria-pressed="false">Padel</button>
+        <button class="tab" type="button" data-cat="FITNESS" aria-pressed="false">Fitness</button>
       </div>
       <div class="store__sort">
         <span data-count role="status"></span>
@@ -48,7 +48,7 @@
       </div>
     </div>
     <ul class="gifts" data-store></ul>
-    <noscript><p>Hediyeleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
+    <noscript><p>Ödülleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
   </div>
 </section>
 
@@ -56,7 +56,7 @@
   <div class="spot__pic zoom"><img class="fill" src="assets/img/stock/sinav.jpg" alt="Şınav çeken bir sporcu" loading="lazy"></div>
   <div class="spot__text">
     <h2 id="yetmez-baslik" class="display display--1">Puanın henüz yetmiyor mu?</h2>
-    <p class="lead">Antrenmanların, meydan okumalar ve davet ettiğin arkadaşlar puanını artırır.</p>
+    <p class="lead">Uygun her aktivite 1 puanlık hak getirir. Hakkını e-postadaki bağlantıyla yedi gün içinde aktifleştir.</p>
     <a class="btn btn--primary" href="puan-topla.html">Puan toplamaya git</a>
   </div>
 </section>
@@ -67,21 +67,25 @@
     <div class="faq">
       <details>
         <summary>Hangi hediyeleri alabilirim?</summary>
-        <div class="faq__answer"><p>Puanının yettiği ve stokta olan her hediyeyi alabilirsin.</p></div>
+        <div class="faq__answer"><p>Üyeliğini tamamladıysan puanının yettiği her ödülü alabilirsin. Siparişte tek ürün seçilir; sepet yoktur.</p></div>
       </details>
       <details>
         <summary>Hediyemi alınca puanıma ne olur?</summary>
-        <div class="faq__answer"><p>Hediyenin puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
+        <div class="faq__answer"><p>Ödülün puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
+      </details>
+      <details>
+        <summary>Siparişimi iptal edebilir miyim?</summary>
+        <div class="faq__answer"><p>Sipariş kargoya verilmeden önce <a class="link" href="hesabim.html#siparislerim">hesabından</a> iptal edebilirsin. Harcadığın puan bakiyene bir kez, otomatik olarak iade edilir.</p></div>
       </details>
       <details>
         <summary>Hediyem nasıl teslim edilir?</summary>
-        <div class="faq__answer"><p>Hediyeni alırken yazdığın adrese kargoyla gönderilir. Durumunu <a class="link" href="hesabim.html#hediyelerim">hesabından</a> takip edersin.</p></div>
+        <div class="faq__answer"><p>Siparişte seçtiğin adrese kargoyla gönderilir; kargo ücretini kulüp karşılar. Durumunu <a class="link" href="hesabim.html#siparislerim">hesabından</a> takip edersin.</p></div>
       </details>
     </div>
   </div>
 </section>
 
 <nav class="next" aria-label="Sıradaki sayfalar">
-  <a class="next__a" href="meydan-okumalar.html"><span class="next__name">Meydan okumalar</span><span class="next__desc">Ek puan getiren açık hedefler.</span></a>
+  <a class="next__a" href="puan-topla.html"><span class="next__name">Puan topla</span><span class="next__desc">Puan hakkı nasıl kazanılır?</span></a>
   <a class="next__a" href="sss.html"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></a>
 </nav>

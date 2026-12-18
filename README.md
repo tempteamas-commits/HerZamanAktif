@@ -8,15 +8,16 @@ Koyu tema, güçlü yeşil ve kaydırma efektleri içeren, çok sayfalı statik 
 |---|---|
 | `index.html` | Ana sayfa |
 | `nasil-calisir.html` | Nasıl çalışır? (üç adım) |
-| `puan-topla.html` | Puan topla (beş yol, kod, kurallar) |
-| `meydan-okumalar.html` | Meydan okumalar |
+| `puan-topla.html` | Puan topla (aktivite kuralları) |
 | `hediyeler.html` | Hediyeler (mağaza) |
 | `kulup.html` | Kulüp (manifesto, vizyon, misyon, değerler) |
 | `etkinlikler.html` | Etkinlikler (takvim gerçek tarihleri bekliyor) |
 | `sss.html` | Sık sorulanlar |
 | `katil.html` | Kulübe katıl |
-| `giris.html` | Giriş yap (üyelik sistemi bekleniyor) |
-| `hesabim.html` | Hesabım |
+| `giris.html` | Google / Apple ile giriş |
+| `hesabim.html` | Hesabım (puanlar, Strava, siparişler, adresler) |
+| `aktiflestir.html` | E-postadaki puan aktivasyon bağlantısı |
+| `yonetim.html` | Rol bazlı yönetim paneli |
 | `kvkk.html` | KVKK Aydınlatma Metni |
 
 ## Düzenleme
@@ -45,12 +46,15 @@ python3 serve.py
 - Fotoğraflar: `assets/img/stock/` altındakiler geçicidir.
 - Logo: `assets/brand/` içindeki PNG'ler logo görselinden kesilmiş **geçici** dosyalardır; vektör (SVG) logolar gelince değiştirilmeli.
 - Kesin yeşil renk kodu ve marka fontları.
-- Etkinlik takvimi, liderlik tablosu kuralları, iletişim kanalı ve giriş sistemi. Sitede “Taslak” etiketi ya da boş durum olarak görünürler.
+- Etkinlik takvimi ve iletişim kanalı. Sitede “Taslak” etiketi ya da boş durum olarak görünürler.
+- Gerçek hediye kataloğu ve puan maliyetleri (yönetim panelinden eklenir).
 
 ## v3 notları
 - Tasarım kararları: `DESIGN.md`.
 - Fontlar: Sofia Sans Condensed + Sofia Sans (Google Fonts).
 - Fotoğraflar `assets/img/stock/` altında geçici örneklerdir; gerçek görseller gelince aynı dosya adlarıyla değiştirilebilir.
 
-## Mağaza ve hesap (ön izleme)
-Hediyeler, puanlar ve meydan okumalar `assets/js/api.js` içinde. Sunucu bağlantısı için: `docs/BACKEND.md`.
+## Sunucu (backend)
+`backend/` klasöründe NestJS + PostgreSQL + Redis API'si var (`backend/README.md`). Site ona `assets/js/api.js` ile bağlanır.
+
+API adresini ve Google istemci kimliğini kök `.env` dosyasına yazın (örnek `.env.example`), sonra `node build.mjs` çalıştırın. Ayrıntılar: `docs/BACKEND.md`. Eksikler: `backend/BACKEND_GAPS.md`.

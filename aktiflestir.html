@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meydan okumalar — HerZamanAktif</title>
-  <meta name="description" content="Süreli hedefler, ortak görevler ve ek puan fırsatları. HerZamanAktif meydan okumaları nasıl işler?">
+  <title>Puanını aktifleştir — HerZamanAktif</title>
+  <meta name="description" content="E-postandaki bağlantıyla 1 puanlık hakkını Aktif Puana çevir.">
   <meta name="theme-color" content="#0B0B0B">
-  <meta property="og:title" content="Meydan okumalar — HerZamanAktif">
-  <meta property="og:description" content="Süreli hedefler, ortak görevler ve ek puan fırsatları. HerZamanAktif meydan okumaları nasıl işler?">
+  <meta name="hza-api" content="http://localhost:3000/api/v1">
+  <meta name="hza-google-client" content="">
+  <meta property="og:title" content="Puanını aktifleştir — HerZamanAktif">
+  <meta property="og:description" content="E-postandaki bağlantıyla 1 puanlık hakkını Aktif Puana çevir.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=0f1a0b8b">
+  <link rel="stylesheet" href="assets/css/style.css?v=9a611b47">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
       const h = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       h.classList.add('js');
       if (calm) return;
-      try { if ('meydan-okumalar' === 'index' && !sessionStorage.hzaAcilis) { h.classList.add('acilis', 'acilis-d'); sessionStorage.hzaAcilis = '1'; } } catch {}
+      try { if ('aktiflestir' === 'index' && !sessionStorage.hzaAcilis) { h.classList.add('acilis', 'acilis-d'); sessionStorage.hzaAcilis = '1'; } } catch {}
       // Üst menü, geçiş sırasında camdan çıkar; yeşil şerit arkasından sızmaz.
       addEventListener('pageswap', (e) => e.viewTransition && h.classList.add('gecis-an'));
       addEventListener('pageshow', (e) => e.persisted && h.classList.remove('gecis-an'));
@@ -44,9 +46,9 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"meydan-okumalar.html":["assets/img/stock/sprint-pist.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
+  <script>window.hzaKapak = {"aktiflestir.html":["assets/img/stock/kosu-cayir.jpg"],"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
 </head>
-<body data-page="meydan-okumalar" class="has-sub">
+<body data-page="aktiflestir">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
   <a class="skip" href="#icerik">İçeriğe geç</a>
 
@@ -58,12 +60,12 @@
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
           <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-          <li class="nav__group" data-group><a href="puan-topla.html" aria-current="true">Puan topla</a><button type="button" aria-expanded="false" aria-controls="alt-puan-topla"><span class="sr-only">Puan topla alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-puan-topla"><li><a href="puan-topla.html">Puan yolları</a></li><li><a href="meydan-okumalar.html" aria-current="page">Meydan okumalar</a></li></ul></li>
+          <li><a href="puan-topla.html">Puan topla</a></li>
           <li><a href="hediyeler.html">Hediyeler</a></li>
           <li class="nav__group" data-group><a href="kulup.html">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
         </ul>
       </nav>
-      <p class="site-header__here" aria-hidden="true">Meydan okumalar</p>
+      <p class="site-header__here" aria-hidden="true">Aktifleştir</p>
       <a class="site-header__login" href="giris.html" data-login>Giriş yap</a>
       <a class="btn btn--primary btn--sm site-header__cta" href="katil.html" data-cta>Kulübe katıl</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobil-menu" data-menu-btn>
@@ -71,7 +73,7 @@
         <span class="sr-only">Menüyü aç</span>
       </button>
     </div>
-    <nav class="subnav" aria-label="Puan topla sayfaları"><a href="puan-topla.html">Puan yolları</a><a href="meydan-okumalar.html" aria-current="page">Meydan okumalar</a></nav>
+    
   </header>
 
   <div class="mobile-menu" id="mobil-menu" data-menu hidden>
@@ -79,7 +81,7 @@
       <ul>
         <li><a href="index.html">Ana sayfa</a></li>
         <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-        <li><a href="puan-topla.html">Puan topla</a><ul><li><a href="meydan-okumalar.html" aria-current="page">Meydan okumalar</a></li></ul></li>
+        <li><a href="puan-topla.html">Puan topla</a></li>
         <li><a href="hediyeler.html">Hediyeler</a></li>
         <li><a href="kulup.html">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
       </ul>
@@ -91,56 +93,18 @@
   <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
 
   <main id="icerik" tabindex="-1">
-    <section class="hero-s" data-enter aria-labelledby="sayfa-baslik">
-      <div class="hero-s__grid">
-        <div class="hero-s__copy">
-          <div style="display:grid; gap:24px">
-            <h1 id="sayfa-baslik" class="display rise" style="--d:1"><span>Meydan</span><span>okumalar</span></h1>
-            <p class="lead rise" style="--d:2">Süreli hedefler. Tamamladığın her hedef ek Aktif Puan getirir.</p>
-            <div class="actions rise" style="--d:3"><a class="btn btn--primary" href="katil.html">Kulübe katıl</a><a class="btn btn--ghost" href="#meydanlar">Açık hedefleri gör</a></div>
-          </div>
+    <section class="join" data-enter aria-labelledby="sayfa-baslik">
+      <div class="join__grid">
+        <div class="join__pic">
+          <img class="fill settle" src="assets/img/stock/kosu-cayir.jpg" alt="Çayırda koşan bir kişi" fetchpriority="high">
+          <p class="display rise" style="--d:1" aria-hidden="true"><span>Hareketin</span><span>puana döndü.</span></p>
         </div>
-        <div class="hero-s__pic">
-          <img class="fill settle" src="assets/img/stock/sprint-pist.jpg" alt="Pistte sprint atan bir atlet" fetchpriority="high">
+        <div class="join__panel activate rise" style="--d:2" data-activate aria-live="polite">
+          <h1 id="sayfa-baslik">Puanını aktifleştir</h1>
+          <noscript><p class="sub">Aktivasyon için tarayıcında JavaScript'i aç.</p></noscript>
         </div>
       </div>
     </section>
-    
-    <section class="section" id="meydanlar" aria-labelledby="meydan-baslik">
-      <div class="wrap">
-        <h2 id="meydan-baslik" class="display display--1" style="margin-bottom:clamp(32px,4vw,56px)">Açık hedefler</h2>
-        <ul class="chals" data-challenges></ul>
-      </div>
-    </section>
-    
-    <section class="band band--paper" id="isleyis" aria-labelledby="isleyis-baslik">
-      <div class="wrap">
-        <h2 id="isleyis-baslik" class="display display--1" style="margin-bottom:clamp(48px,6vw,80px)">Bir meydan okuma<br>nasıl işler?</h2>
-        <ol class="timeline">
-          <li><span class="timeline__dot">1</span><h3>Strava’yı bağla</h3><p>Ayrıca katılman gerekmez, bütün meydan okumalara dahil olursun.</p></li>
-          <li><span class="timeline__dot">2</span><h3>Hareket et</h3><p>Süre boyunca koş, pedal çevir ya da antrenmanını yap.</p></li>
-          <li><span class="timeline__dot">3</span><h3>Antrenmanını onayla</h3><p>Onayladığın antrenmanlar hedefine otomatik sayılır.</p></li>
-          <li><span class="timeline__dot">4</span><h3>Tamamla</h3><p>Hedefe ulaştığında ek Aktif Puan hesabına eklenir.</p></li>
-        </ol>
-      </div>
-    </section>
-    
-    <section aria-labelledby="tablo-baslik" style="padding:var(--frame)">
-      <div class="board">
-        <img class="fill" src="assets/img/stock/pist-havadan.jpg" alt="Yukarıdan görünen atletizm pisti" loading="lazy">
-        <div>
-          <h2 id="tablo-baslik" class="display display--2">Liderlik tablosu</h2>
-          <p>Meydan okumalar başladığında katılımcıların ilerlemesi burada görünecek. Amacı birbirimizi motive etmek.</p>
-          <span class="draft" style="margin-top:18px">Taslak: sıralama kuralları</span>
-        </div>
-        <a class="btn btn--light" href="sss.html#puan-sorular">Puan sorularına git</a>
-      </div>
-    </section>
-    
-    <nav class="next" aria-label="Sıradaki sayfalar">
-      <a class="next__a" href="puan-topla.html"><span class="next__name">Puan yolları</span><span class="next__desc">Meydan okuma dışındaki dört yol.</span></a>
-      <a class="next__a" href="etkinlikler.html"><span class="next__name">Etkinlikler</span><span class="next__desc">Hedefine birlikte ilerle.</span></a>
-    </nav>
   </main>
 
   <footer class="site-footer">
@@ -157,7 +121,6 @@
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
               <li><a class="link" href="puan-topla.html">Puan topla</a></li>
-              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -175,6 +138,7 @@
               <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
               <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
               <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li data-admin-link hidden><a class="link" href="yonetim.html">Yönetim</a></li>
               <li><a class="link" href="kvkk.html">KVKK metni</a></li>
               <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
             </ul>
@@ -194,9 +158,10 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/api.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/app.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/motion.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/main.js?v=9a611b47" defer></script>
+  <script src="assets/js/api.js?v=9a611b47" defer></script>
+  <script src="assets/js/app.js?v=9a611b47" defer></script>
+  <script src="assets/js/admin.js?v=9a611b47" defer></script>
+  <script src="assets/js/motion.js?v=9a611b47" defer></script>
 </body>
 </html>

@@ -6,6 +6,8 @@
   <title>{{TITLE}}</title>
   <meta name="description" content="{{DESC}}">
   <meta name="theme-color" content="#0B0B0B">
+  <meta name="hza-api" content="{{API}}">
+  <meta name="hza-google-client" content="{{GOOGLE}}">
   <meta property="og:title" content="{{TITLE}}">
   <meta property="og:description" content="{{DESC}}">
   <meta property="og:type" content="website">
@@ -101,7 +103,6 @@
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
               <li><a class="link" href="puan-topla.html">Puan topla</a></li>
-              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -119,6 +120,7 @@
               <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
               <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
               <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li data-admin-link hidden><a class="link" href="yonetim.html">Yönetim</a></li>
               <li><a class="link" href="kvkk.html">KVKK metni</a></li>
               <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
             </ul>
@@ -141,6 +143,7 @@
   <script src="assets/js/main.js?v={{V}}" defer></script>
   <script src="assets/js/api.js?v={{V}}" defer></script>
   <script src="assets/js/app.js?v={{V}}" defer></script>
+  <script src="assets/js/admin.js?v={{V}}" defer></script>
   <script src="assets/js/motion.js?v={{V}}" defer></script>
 </body>
 </html>

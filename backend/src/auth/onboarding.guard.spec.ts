@@ -1,0 +1,2 @@
+import { ForbiddenException } from '@nestjs/common';import { OnboardingGuard } from './onboarding.guard';
+describe('OnboardingGuard',()=>{const guard=new OnboardingGuard();const context=(completed:Date|null)=>({switchToHttp:()=>({getRequest:()=>({user:{onboardingCompletedAt:completed}})})}) as any;it('blocks profiles without a sport connection',()=>expect(()=>guard.canActivate(context(null))).toThrow(ForbiddenException));it('allows completed memberships',()=>expect(guard.canActivate(context(new Date()))).toBe(true));});

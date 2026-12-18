@@ -1,0 +1,256 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum AuthProvider {
+  GOOGLE
+  APPLE
+}
+
+enum SportType {
+  RUNNING
+  CYCLING
+  PADEL
+  FITNESS
+}
+
+enum ActivityStatus {
+  INELIGIBLE
+  PENDING
+  ACTIVATED
+  EXPIRED
+  REVOKED
+}
+
+enum LedgerType {
+  ACTIVITY_EARN
+  ORDER_SPEND
+  ORDER_REFUND
+  ACTIVITY_REVERSAL
+}
+
+enum RewardStatus {
+  ACTIVE
+  INACTIVE
+  REMOVED
+}
+
+enum OrderStatus {
+  RECEIVED
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  USER_MANAGER
+  PRODUCT_MANAGER
+  ORDER_MANAGER
+  ANALYST
+}
+
+model User {
+  id                    String           @id @default(cuid())
+  email                 String           @unique
+  firstName             String
+  lastName              String
+  birthDate             DateTime
+  phone                 String
+  city                  String
+  sports                SportType[]
+  status                UserStatus       @default(ACTIVE)
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  onboardingCompletedAt DateTime?
+  authIdentities        AuthIdentity[]
+  sportConnection       SportConnection?
+  activities            Activity[]
+  ledger                PointLedger[]
+  addresses             Address[]
+  orders                Order[]
+  adminRoles            UserAdminRole[]
+  auditLogs             AuditLog[]       @relation("AuditActor")
+  sessions              AuthSession[]
+}
+
+model AuthIdentity {
+  id              String       @id @default(cuid())
+  userId          String
+  provider        AuthProvider
+  providerSubject String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@unique([userId, provider])
+}
+
+model AuthSession {
+  id         String    @id @default(cuid())
+  userId     String
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model SportConnection {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  provider              String    @default("STRAVA")
+  providerAthleteId     String?   @unique
+  providerAthleteKey    String?   @unique
+  accessTokenEncrypted  String
+  refreshTokenEncrypted String
+  tokenExpiresAt        DateTime
+  connectedAt           DateTime  @default(now())
+  disconnectedAt        DateTime?
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Activity {
+  id                  String           @id @default(cuid())
+  userId              String
+  provider            String           @default("STRAVA")
+  providerActivityId  String?
+  providerActivityKey String?          @unique
+  sport               SportType?
+  movingTimeSeconds   Int?
+  startedAt           DateTime?
+  endedAt             DateTime?
+  activityDay         DateTime?        @db.Date
+  status              ActivityStatus
+  ineligibilityReason String?
+  observedAt          DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+  sourcePurgedAt      DateTime?
+  user                User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activation          PointActivation?
+  ledgerEntries       PointLedger[]
+
+  @@unique([provider, providerActivityId])
+  @@index([userId, activityDay, endedAt])
+}
+
+model ProviderActivityTombstone {
+  id                  String   @id @default(cuid())
+  provider            String
+  providerActivityId  String?
+  providerActivityKey String?  @unique
+  deletedAt           DateTime @default(now())
+
+  @@unique([provider, providerActivityId])
+}
+
+model PointActivation {
+  id                     String    @id @default(cuid())
+  activityId             String    @unique
+  tokenHash              String    @unique
+  expiresAt              DateTime
+  activatedAt            DateTime?
+  expiredAt              DateTime?
+  emailQueuedAt          DateTime?
+  deliveryTokenEncrypted String?
+  activity               Activity  @relation(fields: [activityId], references: [id], onDelete: Cascade)
+}
+
+model PointLedger {
+  id             String     @id @default(cuid())
+  userId         String
+  type           LedgerType
+  amount         Int
+  activityId     String?
+  orderId        String?
+  idempotencyKey String     @unique
+  createdAt      DateTime   @default(now())
+  user           User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  activity       Activity?  @relation(fields: [activityId], references: [id], onDelete: Restrict)
+  order          Order?     @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+}
+
+model Reward {
+  id          String       @id @default(cuid())
+  name        String
+  description String
+  sport       SportType
+  pointsCost  Int
+  imageUrl    String?
+  imageKey    String?
+  status      RewardStatus @default(ACTIVE)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  orders      Order[]
+}
+
+model Address {
+  id            String   @id @default(cuid())
+  userId        String
+  title         String
+  recipientName String
+  phone         String
+  city          String
+  district      String
+  line1         String
+  postalCode    String?
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders        Order[]
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  userId          String
+  rewardId        String
+  addressId       String
+  pointsSpent     Int
+  shippingAddress Json
+  status          OrderStatus   @default(RECEIVED)
+  cargoCompany    String?
+  trackingNumber  String?
+  cancelledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  reward          Reward        @relation(fields: [rewardId], references: [id], onDelete: Restrict)
+  address         Address       @relation(fields: [addressId], references: [id], onDelete: Restrict)
+  ledgerEntries   PointLedger[]
+}
+
+model UserAdminRole {
+  userId String
+  role   AdminRole
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  targetType String
+  targetId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([actorId, createdAt])
+}

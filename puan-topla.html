@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puan topla — HerZamanAktif</title>
-  <meta name="description" content="Spor yap, kod gir, meydan okuma tamamla ya da arkadaşını davet et. Aktif Puan toplamanın yolları.">
+  <meta name="description" content="Strava’dan gelen uygun aktiviten 1 puanlık hak olur; e-postadaki bağlantıyla yedi gün içinde aktifleştir. Aktif Puan kuralları.">
   <meta name="theme-color" content="#0B0B0B">
+  <meta name="hza-api" content="http://localhost:3000/api/v1">
+  <meta name="hza-google-client" content="">
   <meta property="og:title" content="Puan topla — HerZamanAktif">
-  <meta property="og:description" content="Spor yap, kod gir, meydan okuma tamamla ya da arkadaşını davet et. Aktif Puan toplamanın yolları.">
+  <meta property="og:description" content="Strava’dan gelen uygun aktiviten 1 puanlık hak olur; e-postadaki bağlantıyla yedi gün içinde aktifleştir. Aktif Puan kuralları.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=0f1a0b8b">
+  <link rel="stylesheet" href="assets/css/style.css?v=9a611b47">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -44,9 +46,9 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"meydan-okumalar.html":["assets/img/stock/sprint-pist.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
+  <script>window.hzaKapak = {"aktiflestir.html":["assets/img/stock/kosu-cayir.jpg"],"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
 </head>
-<body data-page="puan-topla" class="has-sub">
+<body data-page="puan-topla">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
   <a class="skip" href="#icerik">İçeriğe geç</a>
 
@@ -58,7 +60,7 @@
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
           <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-          <li class="nav__group" data-group><a href="puan-topla.html" aria-current="page">Puan topla</a><button type="button" aria-expanded="false" aria-controls="alt-puan-topla"><span class="sr-only">Puan topla alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-puan-topla"><li><a href="puan-topla.html" aria-current="page">Puan yolları</a></li><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+          <li><a href="puan-topla.html" aria-current="page">Puan topla</a></li>
           <li><a href="hediyeler.html">Hediyeler</a></li>
           <li class="nav__group" data-group><a href="kulup.html">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
         </ul>
@@ -71,7 +73,7 @@
         <span class="sr-only">Menüyü aç</span>
       </button>
     </div>
-    <nav class="subnav" aria-label="Puan topla sayfaları"><a href="puan-topla.html" aria-current="page">Puan yolları</a><a href="meydan-okumalar.html">Meydan okumalar</a></nav>
+    
   </header>
 
   <div class="mobile-menu" id="mobil-menu" data-menu hidden>
@@ -79,7 +81,7 @@
       <ul>
         <li><a href="index.html">Ana sayfa</a></li>
         <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-        <li><a href="puan-topla.html" aria-current="page">Puan topla</a><ul><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+        <li><a href="puan-topla.html" aria-current="page">Puan topla</a></li>
         <li><a href="hediyeler.html">Hediyeler</a></li>
         <li><a href="kulup.html">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
       </ul>
@@ -91,57 +93,42 @@
   <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
 
   <main id="icerik" tabindex="-1">
-    <section class="earn wrap" data-enter data-earn aria-labelledby="sayfa-baslik">
+    <section class="earn wrap" data-enter aria-labelledby="sayfa-baslik">
       <div class="earn__head">
         <h1 id="sayfa-baslik" class="display display--hero rise" style="--d:1">Puan topla</h1>
-        <p class="lead rise" style="--d:2">Beş yolu var. En çok puanı spor yaparak toplarsın.</p>
+        <p class="lead rise" style="--d:2">Puan tek bir yoldan gelir: Strava’ya kaydedilen uygun aktiviten. Her biri 1 puanlık hak getirir.</p>
       </div>
     
       <div class="earn__grid">
         <div class="earn-t earn-t--sport rise" style="--d:2">
           <img class="fill" src="assets/img/stock/ayakkabi-bagla.jpg" alt="" fetchpriority="high">
           <h2 class="display">Spor yap</h2>
-          <p>Strava hesabını bağla, antrenmanını onayla.</p>
-          <form class="calc" data-calc onsubmit="return false">
-            <div class="calc__sport" role="radiogroup" aria-label="Spor">
-              <label><input type="radio" name="sport" value="Koşu" checked><span>Koşu</span></label>
-              <label><input type="radio" name="sport" value="Bisiklet"><span>Bisiklet</span></label>
-              <label><input type="radio" name="sport" value="Fitness"><span>Fitness</span></label>
-            </div>
-            <label class="calc__row"><span>Süre <b data-min></b></span><input type="range" name="minutes" min="10" max="180" step="5" value="45"></label>
-            <label class="calc__row"><span>Mesafe <b data-km></b></span><input type="range" name="km" min="0" max="100" step="1" value="8"></label>
-            <p class="calc__out" role="status"><span><strong data-total></strong> puan</span><span data-why></span></p>
-          </form>
+          <p>Strava hesabını bağla. Koşu, bisiklet, padel ya da fitness aktiviten kendiliğinden hesabına gelir.</p>
+          <div class="earn-t__end"><a class="btn btn--primary" href="hesabim.html" data-member>Kulübe katıl</a></div>
         </div>
     
         <div class="earn-t earn-t--code rise" style="--d:3">
-          <h2 class="display">Kod gir</h2>
-          <p>Etkinliklerde ve kampanyalarda aldığın kodu yaz, puanı hemen eklensin.</p>
-          <form class="code" data-code novalidate>
-            <label class="sr-only" for="kod">Kodun</label>
-            <input id="kod" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HZA-" aria-describedby="kod-mesaj">
-            <button class="btn btn--dark btn--block" type="submit">Puanı ekle</button>
-          </form>
-          <p class="code__msg" id="kod-mesaj" role="status" data-code-msg>Ön izlemede denemek için: HZA-ETKINLIK</p>
+          <h2 class="display">Hakkını aktifleştir</h2>
+          <p>Uygun her aktivite için e-postana bir bağlantı gelir. Bağlantıyı yedi gün içinde açıp hesabınla giriş yaptığında 1 puan bakiyene eklenir.</p>
+          <p>Süresi dolan hak puana dönüşmez. Bekleyen haklarını ve son günlerini hesabında görürsün.</p>
+          <div class="earn-t__end"><a class="btn btn--dark" href="hesabim.html">Hesabıma git</a></div>
         </div>
     
-        <a class="earn-t earn-t--chal zoom" href="meydan-okumalar.html">
+        <div class="earn-t earn-t--chal zoom">
           <img class="fill" src="assets/img/stock/halat.jpg" alt="" loading="lazy">
-          <h2 class="display">Meydan okuma tamamla</h2>
-          <p>Hedefe ulaşınca ek puan eklenir. Açık hedefleri gör.</p>
-        </a>
-    
-        <div class="earn-t">
-          <h2 class="display">Arkadaşını davet et</h2>
-          <p>Katılan her arkadaşın için 25 puan, en fazla beş arkadaş.</p>
-          <div class="earn-t__end"><button class="btn btn--light" type="button" data-invite>Bağlantını kopyala</button></div>
-          <p class="small" role="status" data-invite-msg></p>
+          <h2 class="display">Otuz dakikayı geç</h2>
+          <p>Hareket süresi 30 dakikayı aşan aktivite uygundur. Durduğun süreler sayılmaz.</p>
         </div>
     
         <div class="earn-t">
-          <h2 class="display">Fotoğraf gönder</h2>
-          <p>Strava kullanmıyorsan antrenmanının fotoğrafı yeter. Onaylanınca 10 puan.</p>
-          <div class="earn-t__end"><a class="btn btn--light" href="hesabim.html#kanit">Fotoğraf gönder</a></div>
+          <h2 class="display">Günde iki</h2>
+          <p>İstanbul saatine göre her günün yalnızca ilk iki uygun aktivitesi hak kazanır.</p>
+        </div>
+    
+        <div class="earn-t">
+          <h2 class="display">Ödülünü seç</h2>
+          <p>Biriken puanınla mağazadan bir ödül al. Sepet yok; her siparişte tek ödül seçilir.</p>
+          <div class="earn-t__end"><a class="btn btn--light" href="hediyeler.html#magaza">Ödüllere git</a></div>
         </div>
       </div>
     </section>
@@ -152,7 +139,7 @@
           <h2 id="yeter-baslik" class="display display--1">Puanın<br>neye yeter?</h2>
           <a class="btn btn--ghost" href="hediyeler.html">Hediyelere git</a>
         </div>
-        <ul class="gifts gifts--home" data-featured="corap-seti,bel-cantasi,dambil,spor-bileklik"></ul>
+        <ul class="gifts gifts--home" data-featured></ul>
       </div>
     </section>
     
@@ -162,19 +149,21 @@
           <h2 id="kural-baslik" class="display display--1">Kurallar</h2>
         </div>
         <dl>
-          <div><dt>Süre</dt><dd>Antrenmanın 30 dakikayı aşması gerekir.</dd></div>
-          <div><dt>Onay</dt><dd>Antrenmanını yedi gün içinde onayla. Onaylanmayan antrenman puana dönüşmez.</dd></div>
-          <div><dt>Günlük sınır</dt><dd>Günde en fazla iki antrenman ve iki kod sayılır.</dd></div>
-          <div><dt>Elle giriş</dt><dd>Strava’ya elle eklenen antrenmanlar sayılmaz.</dd></div>
-          <div><dt>Kodlar</dt><dd>Her kod bir kez kullanılır.</dd></div>
+          <div><dt>Üyelik</dt><dd>Üyelik 18 yaş ve üzeri içindir. Google ya da Apple ile girilir; profil ve Strava bağlantısıyla tamamlanır.</dd></div>
+          <div><dt>Sporlar</dt><dd>Koşu, bisiklet, padel ve fitness aktiviteleri sayılır.</dd></div>
+          <div><dt>Süre</dt><dd>Aktivitenin hareket süresi 30 dakikayı aşmalıdır.</dd></div>
+          <div><dt>Günlük sınır</dt><dd>İstanbul saatine göre günün ilk iki uygun aktivitesi hak kazanır. Sonradan silinen bir aktivitenin yerine üçüncü aktivite geriye dönük hak kazanmaz.</dd></div>
+          <div><dt>Aktivasyon</dt><dd>Her hak 1 puandır ve yedi gün geçerlidir. Puan, e-postadaki bağlantıyla aktivasyon tamamlanınca kazanılır.</dd></div>
+          <div><dt>Bağlantıdan önce</dt><dd>Strava hesabını bağlamadan önce yaptığın aktiviteler sayılmaz.</dd></div>
+          <div><dt>Düzeltme</dt><dd>Strava’dan silinen ya da koşulları sağlamaz hale gelen aktivitenin puanı geri alınır. Bakiye bu yüzden eksiye düşebilir.</dd></div>
           <div><dt>Puanlar</dt><dd>Başka hesaba aktarılamaz, paraya çevrilemez.</dd></div>
         </dl>
       </div>
     </section>
     
     <nav class="next" aria-label="Sıradaki sayfalar">
-      <a class="next__a" href="meydan-okumalar.html"><span class="next__name">Meydan okumalar</span><span class="next__desc">Ek puan getiren açık hedefler.</span></a>
-      <a class="next__a" href="hediyeler.html"><span class="next__name">Hediyeler</span><span class="next__desc">Sekiz hediyenin hepsi.</span></a>
+      <a class="next__a" href="nasil-calisir.html"><span class="next__name">Nasıl çalışır?</span><span class="next__desc">Spordan ödüle üç adım.</span></a>
+      <a class="next__a" href="hediyeler.html"><span class="next__name">Hediyeler</span><span class="next__desc">Ödül kataloğu herkese açık.</span></a>
     </nav>
   </main>
 
@@ -192,7 +181,6 @@
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
               <li><a class="link" href="puan-topla.html">Puan topla</a></li>
-              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -210,6 +198,7 @@
               <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
               <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
               <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li data-admin-link hidden><a class="link" href="yonetim.html">Yönetim</a></li>
               <li><a class="link" href="kvkk.html">KVKK metni</a></li>
               <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
             </ul>
@@ -229,9 +218,10 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/api.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/app.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/motion.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/main.js?v=9a611b47" defer></script>
+  <script src="assets/js/api.js?v=9a611b47" defer></script>
+  <script src="assets/js/app.js?v=9a611b47" defer></script>
+  <script src="assets/js/admin.js?v=9a611b47" defer></script>
+  <script src="assets/js/motion.js?v=9a611b47" defer></script>
 </body>
 </html>

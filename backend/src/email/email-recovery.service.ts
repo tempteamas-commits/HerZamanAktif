@@ -1,0 +1,2 @@
+import { InjectQueue } from '@nestjs/bullmq';import { Injectable,OnModuleInit } from '@nestjs/common';import { Queue } from 'bullmq';
+@Injectable()export class EmailRecoveryScheduler implements OnModuleInit{constructor(@InjectQueue('email-recovery')private readonly queue:Queue){}async onModuleInit(){await this.queue.add('recover',{}, {jobId:'activation-email-recovery',repeat:{every:60000},removeOnComplete:true});}}

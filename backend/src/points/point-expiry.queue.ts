@@ -1,0 +1,2 @@
+import { InjectQueue } from '@nestjs/bullmq';import { Injectable } from '@nestjs/common';import { Queue } from 'bullmq';
+@Injectable()export class PointExpiryQueue{constructor(@InjectQueue('point-expiry')private readonly queue:Queue){}schedule(activationId:string,expiresAt:Date){return this.queue.add('expire',{activationId},{jobId:`activation-expiry-${activationId}`,delay:Math.max(0,expiresAt.getTime()-Date.now()),attempts:5,backoff:{type:'exponential',delay:5000},removeOnComplete:true});}}

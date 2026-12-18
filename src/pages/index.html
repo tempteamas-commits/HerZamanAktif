@@ -1,4 +1,4 @@
-<!--meta {"title":"HerZamanAktif — Birlikte daha ileri.","desc":"Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç. Koşu, bisiklet ve fitness için bir yaşam kulübü."} -->
+<!--meta {"title":"HerZamanAktif — Birlikte daha ileri.","desc":"Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç. Koşu, bisiklet, padel ve fitness için bir yaşam kulübü."} -->
 <div class="intro" aria-hidden="true">
   <div class="intro__in">
     <div class="intro__logo">
@@ -17,7 +17,7 @@
     <img class="fill settle" src="assets/img/stock/hero-gun-batimi.jpg" alt="Gün batımında yan yana koşan iki kişi" fetchpriority="high">
     <div class="hero-c__copy">
       <h1 id="hero-baslik" class="display rise" style="--d:1"><span>Birlikte</span><span>daha ileri<span class="slash">/</span></span></h1>
-      <p class="lead rise" style="--d:2"><strong>Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</strong> Koşu, bisiklet ve fitness için bir kulüp.</p>
+      <p class="lead rise" style="--d:2"><strong>Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</strong> Koşu, bisiklet, padel ve fitness için bir kulüp.</p>
       <div class="actions rise" style="--d:3; justify-content:center">
         <a class="btn btn--primary" href="katil.html">Kulübe katıl</a>
         <a class="btn btn--ghost" href="nasil-calisir.html">Nasıl çalışır?</a>
@@ -42,9 +42,9 @@
       <a class="btn btn--dark" href="nasil-calisir.html">Adımlara git</a>
     </div>
     <ol class="steps3">
-      <li><h3>Spor yap</h3><p>Koş, pedal çevir ya da antrenman yap. Strava hesabını bağla, antrenmanların hesabına gelsin.</p></li>
-      <li><h3>Puan topla</h3><p>30 dakikayı aşan her antrenman 10 puan, her tam kilometre 1 puan.</p></li>
-      <li><h3>Hediyeni seç</h3><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></li>
+      <li><h3>Spor yap</h3><p>Google ya da Apple ile üye ol, Strava hesabını bağla ve uygun aktiviteni tamamla.</p></li>
+      <li><h3>Puan topla</h3><p>Hareket süresi 30 dakikayı aşan uygun aktivite e-postana 1 puanlık hak getirir. Hakkını yedi gün içinde aktifleştir.</p></li>
+      <li><h3>Hediyeni seç</h3><p>Puanının yettiği ödülü al, adresine gelsin.</p></li>
     </ol>
   </div>
 </section>
@@ -55,7 +55,7 @@
       <h2 id="h-hediye" class="display display--1">Hediyeler</h2>
       <a class="btn btn--ghost" href="hediyeler.html">Hediyelere git</a>
     </div>
-    <ul class="gifts gifts--home" data-featured="matara,kosu-yelegi,bisiklet-kaski,spor-bileklik"></ul>
+    <ul class="gifts gifts--home" data-featured></ul>
   </div>
 </section>
 
@@ -63,23 +63,8 @@
   <div class="spot__pic zoom"><img class="fill" src="assets/img/stock/fitness-barfiks.jpg" alt="Barfiks çeken bir sporcu" loading="lazy"></div>
   <div class="spot__text">
     <h2 id="h-puan" class="display display--1">Puan topla</h2>
-    <p class="lead">Spor yap, meydan okuma tamamla, arkadaşını davet et ya da kod gir.</p>
-    <a class="btn btn--primary" href="puan-topla.html">Puan toplamaya git</a>
-    <form class="spot__code" action="puan-topla.html">
-      <label for="h-kod">Kodun mu var?</label>
-      <div><input id="h-kod" name="kod" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kodunu yaz"><button class="btn btn--light" type="submit">Kullan</button></div>
-    </form>
-  </div>
-</section>
-
-<section class="duel" aria-labelledby="h-meydan">
-  <div class="duel__frame">
-    <img class="fill" src="assets/img/stock/sprint-pist.jpg" alt="Pistte yarışan koşucular" loading="lazy">
-    <div class="band__head">
-      <h2 id="h-meydan" class="display display--1">Meydan okumalar</h2>
-      <a class="btn btn--light" href="meydan-okumalar.html">Meydan okumalara git</a>
-    </div>
-    <ul class="chals" data-challenges></ul>
+    <p class="lead">Strava’dan gelen uygun aktiviten 1 puanlık hak olur. E-postandaki bağlantıyla hakkını yedi gün içinde aktifleştirdiğinde puan bakiyene eklenir.</p>
+    <a class="btn btn--primary" href="puan-topla.html">Kurallara git</a>
   </div>
 </section>
 
@@ -97,6 +82,7 @@
     <div class="tabs" role="tablist" aria-label="Sporlar">
       <button class="tab" type="button" role="tab" id="tab-kosu" aria-controls="panel-kosu" aria-selected="true">Koşu</button>
       <button class="tab" type="button" role="tab" id="tab-bisiklet" aria-controls="panel-bisiklet" aria-selected="false" tabindex="-1">Bisiklet</button>
+      <button class="tab" type="button" role="tab" id="tab-padel" aria-controls="panel-padel" aria-selected="false" tabindex="-1">Padel</button>
       <button class="tab" type="button" role="tab" id="tab-fitness" aria-controls="panel-fitness" aria-selected="false" tabindex="-1">Fitness</button>
     </div>
 
@@ -112,6 +98,10 @@
       <div class="p-card"><img class="fill" src="assets/img/stock/bisiklet-sahil.jpg" alt="Sahil yolunda bisiklet süren bir kişi" loading="lazy"><h3 class="p-card__text">Sahil sürüşü</h3></div>
       <div class="p-card"><img class="fill" src="assets/img/stock/bisiklet-duvar.jpg" alt="Duvara yaslanmış bir yol bisikleti" loading="lazy"><h3 class="p-card__text">Şehir içi sürüş</h3></div>
       <div class="p-card"><img class="fill" src="assets/img/stock/spin-sinifi.jpg" alt="Salonda kondisyon bisikleti dersi" loading="lazy"><h3 class="p-card__text">Salon bisikleti</h3></div>
+    </div>
+
+    <div class="tabpanel tabpanel--note" role="tabpanel" id="panel-padel" aria-labelledby="tab-padel" hidden>
+      <p class="lead">Padel maçların da sayılır. Bu bölümün fotoğrafları kulübün kendi çekimleriyle eklenecek.</p>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="panel-fitness" aria-labelledby="tab-fitness" hidden>
@@ -141,8 +131,8 @@
     <div class="faq">
       <details><summary>Üyelik ücretli mi?</summary><div class="faq__answer"><p>Hayır, üyelik ücretsiz.</p></div></details>
       <details><summary>Belirli bir seviyede olmam gerekiyor mu?</summary><div class="faq__answer"><p>Hayır. Herkes kendi temposuyla başlar.</p></div></details>
-      <details><summary>Strava kullanmıyorsam ne yapacağım?</summary><div class="faq__answer"><p>Antrenmanının fotoğrafını gönderirsin. Ekip onaylayınca 10 puan eklenir.</p></div></details>
-      <details><summary>Hediyem nasıl gelir?</summary><div class="faq__answer"><p>Hediyeni alırken yazdığın adrese gönderilir.</p></div></details>
+      <details><summary>Strava kullanmıyorsam ne yapacağım?</summary><div class="faq__answer"><p>Şimdilik puan hakkı yalnızca Strava’dan gelen uygun aktivitelerle kazanılır. Üyeliğin de Strava bağlantısıyla tamamlanır.</p></div></details>
+      <details><summary>Hediyem nasıl gelir?</summary><div class="faq__answer"><p>Siparişte seçtiğin adrese kargoyla gönderilir.</p></div></details>
     </div>
   </div>
 </section>
@@ -152,7 +142,7 @@
     <img class="close__runner" src="assets/brand/kosucu-buyuk-siyah.png" alt="" aria-hidden="true">
     <div>
       <h2 id="kapanis-baslik" class="display"><span>İlk adım senden.</span><span>Devamı birlikte.</span></h2>
-      <p>Üyelik ücretsiz. 50 Aktif Puanla başlarsın.</p>
+      <p>Üyelik ücretsiz. Google ya da Apple hesabınla katılırsın.</p>
     </div>
     <div class="actions"><a class="btn btn--dark" href="katil.html">Kulübe katıl</a></div>
   </div>

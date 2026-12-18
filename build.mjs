@@ -9,12 +9,30 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const layout = fs.readFileSync(path.join(root, 'src/layout.html'), 'utf8');
 
+// Ortam ayarları: önce ortam değişkenleri, yoksa kökteki .env (depoya girmez, örnek: .env.example).
+// API adresi hiçbir bileşende sabit yazılmaz; sayfalara <meta> olarak basılır, api.js oradan okur.
+const dotenv = (() => {
+  try {
+    return Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8').split('\n')
+      .map((l) => l.trim()).filter((l) => l && !l.startsWith('#') && l.includes('='))
+      .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')]));
+  } catch { return {}; }
+})();
+const env = (k, d = '') => process.env[k] ?? dotenv[k] ?? d;
+const attr = (v) => String(v).replace(/[&"<>]/g, (c) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[c]));
+const config = {
+  api: env('API_BASE_URL', 'http://localhost:3000/api/v1').replace(/\/+$/, ''),
+  google: env('GOOGLE_CLIENT_ID'),
+};
+if (!/^https?:\/\//.test(config.api)) throw new Error(`API_BASE_URL geçersiz: ${config.api}`);
+
 // Stil veya script değişince tarayıcı eski kopyayı kullanmasın diye sürüm damgası.
 const version = createHash('md5')
   .update(fs.readFileSync(path.join(root, 'assets/css/style.css')))
   .update(fs.readFileSync(path.join(root, 'assets/js/main.js')))
   .update(fs.readFileSync(path.join(root, 'assets/js/api.js')))
   .update(fs.readFileSync(path.join(root, 'assets/js/app.js')))
+  .update(fs.readFileSync(path.join(root, 'assets/js/admin.js')))
   .digest('hex')
   .slice(0, 8);
 
@@ -22,7 +40,7 @@ const version = createHash('md5')
 // [sayfa, menüdeki ad, alt sayfalar]
 const nav = [
   ['nasil-calisir', 'Nasıl çalışır?'],
-  ['puan-topla', 'Puan topla', [['puan-topla', 'Puan yolları'], ['meydan-okumalar', 'Meydan okumalar']]],
+  ['puan-topla', 'Puan topla'],
   ['hediyeler', 'Hediyeler'],
   ['kulup', 'Kulüp', [['kulup', 'Hakkımızda'], ['etkinlikler', 'Etkinlikler'], ['sss', 'Sık sorulanlar']]],
 ];
@@ -71,6 +89,8 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
     .replaceAll('{{DESC}}', meta.desc)
     .replaceAll('{{PAGE}}', page)
     .replaceAll('{{V}}', version)
+    .replace('{{API}}', attr(config.api))
+    .replace('{{GOOGLE}}', attr(config.google))
     .replace('{{KAPAK}}', () => JSON.stringify(covers))
     .replaceAll('{{NAME}}', meta.title.includes(' — ') && page !== 'index' ? meta.name || meta.title.split(' — ')[0] : '')
     .replaceAll('{{GROUP}}', subHtml(page) ? ' class="has-sub"' : '')
@@ -81,3 +101,4 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
   fs.writeFileSync(path.join(root, file), html);
   console.log('yazıldı:', file);
 }
+console.log('API:', config.api, '| Google girişi:', config.google ? 'açık' : 'yapılandırılmadı');

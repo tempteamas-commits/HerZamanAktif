@@ -1,0 +1,2 @@
+import { IsIn,IsInt,IsObject,IsOptional } from 'class-validator';
+export class StravaWebhookDto{@IsIn(['create','update','delete'])aspect_type!:'create'|'update'|'delete';@IsInt()event_time!:number;@IsInt()object_id!:number;@IsIn(['activity','athlete'])object_type!:'activity'|'athlete';@IsInt()owner_id!:number;@IsInt()subscription_id!:number;@IsOptional()@IsObject()updates?:Record<string,unknown>;}

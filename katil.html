@@ -4,17 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kulübe katıl — HerZamanAktif</title>
-  <meta name="description" content="Hesabını oluştur, Strava’yı bağla, Aktif Puan biriktirmeye başla. HerZamanAktif'e katıl.">
+  <meta name="description" content="Google ya da Apple ile üye ol, Strava’yı bağla, uygun aktivitelerinle Aktif Puan biriktir.">
   <meta name="theme-color" content="#0B0B0B">
+  <meta name="hza-api" content="http://localhost:3000/api/v1">
+  <meta name="hza-google-client" content="">
   <meta property="og:title" content="Kulübe katıl — HerZamanAktif">
-  <meta property="og:description" content="Hesabını oluştur, Strava’yı bağla, Aktif Puan biriktirmeye başla. HerZamanAktif'e katıl.">
+  <meta property="og:description" content="Google ya da Apple ile üye ol, Strava’yı bağla, uygun aktivitelerinle Aktif Puan biriktir.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=0f1a0b8b">
+  <link rel="stylesheet" href="assets/css/style.css?v=9a611b47">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -44,7 +46,7 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"meydan-okumalar.html":["assets/img/stock/sprint-pist.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
+  <script>window.hzaKapak = {"aktiflestir.html":["assets/img/stock/kosu-cayir.jpg"],"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
 </head>
 <body data-page="katil">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
@@ -58,7 +60,7 @@
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
           <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-          <li class="nav__group" data-group><a href="puan-topla.html">Puan topla</a><button type="button" aria-expanded="false" aria-controls="alt-puan-topla"><span class="sr-only">Puan topla alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-puan-topla"><li><a href="puan-topla.html">Puan yolları</a></li><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+          <li><a href="puan-topla.html">Puan topla</a></li>
           <li><a href="hediyeler.html">Hediyeler</a></li>
           <li class="nav__group" data-group><a href="kulup.html">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
         </ul>
@@ -79,7 +81,7 @@
       <ul>
         <li><a href="index.html">Ana sayfa</a></li>
         <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-        <li><a href="puan-topla.html">Puan topla</a><ul><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+        <li><a href="puan-topla.html">Puan topla</a></li>
         <li><a href="hediyeler.html">Hediyeler</a></li>
         <li><a href="kulup.html">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
       </ul>
@@ -100,20 +102,9 @@
         <div class="join__panel rise" style="--d:2">
           <img class="amblem" src="assets/brand/amblem-siyah.png" alt="" aria-hidden="true">
           <h1 id="sayfa-baslik">Kulübe katıl</h1>
-          <p class="sub">Üyelik ücretsiz. 50 Aktif Puan hoş geldin hediyesiyle başlarsın.</p>
-          <p class="join__invited" data-invited hidden>Bir arkadaşın seni kulübe davet etti.</p>
-          <form class="join__form" data-join>
-            <div class="field"><label for="ad">Ad soyad</label><input id="ad" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="eposta">E-posta</label><input id="eposta" name="email" type="email" autocomplete="email" placeholder="ornek@eposta.com" required></div>
-            <div class="field"><label for="il">İl</label><select id="il" name="city" required></select></div>
-            <label class="join__check"><input type="checkbox" required><span><a href="kvkk.html">KVKK Aydınlatma Metni</a>’ni okudum.</span></label>
-            <button class="btn btn--dark btn--block" type="submit">Hesabımı oluştur</button>
-          </form>
-          <p class="or">ya da</p>
-          <button class="btn btn--line-dark btn--block" type="button" data-demo style="margin-top:0">Örnek hesapla dene</button>
+          <p class="sub">Üyelik ücretsiz ve 18 yaş üzeri içindir. Google ya da Apple hesabınla başla, profilini doldur, Strava hesabını bağla.</p>
+          <div class="auth" data-auth="katil"><noscript><p>Üyelik için tarayıcında JavaScript'i aç.</p></noscript></div>
           <p class="join__legal">Zaten üye misin? <a href="giris.html">Giriş yap</a></p>
-          <p class="join__legal">Ön izleme: bilgilerin yalnızca bu tarayıcıda tutulur, gerçek üyelik açılmaz.</p>
-          <!-- YAZILIMCI: şifre alanı, Google ile devam et, giriş ve şifremi unuttum adımları sunucu bağlanınca eklenecek. -->
         </div>
       </div>
     </section>
@@ -125,9 +116,9 @@
           <p class="lead">Ekranlar örnektir.</p>
         </div>
         <div class="phones">
-          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/yoga-gunbatimi.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Spor yap</p><p class="phone__text">Koş, pedal çevir ya da antrenman yap.</p><div class="phone__dots"><i class="is-on"></i><i></i><i></i></div><span class="phone__btn">Devam et</span></div></div></div>
-          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/saat-bar.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Puan topla</p><p class="phone__text">Strava’dan gelen antrenmanını onayla, puanın eklensin.</p><div class="phone__dots"><i></i><i class="is-on"></i><i></i></div><span class="phone__btn">Devam et</span></div></div></div>
-          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/merdiven.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Hediyeni seç</p><p class="phone__text">Puanının yettiği hediyeyi al, adresine gelsin.</p><div class="phone__dots"><i></i><i></i><i class="is-on"></i></div><span class="phone__btn">Başla</span></div></div></div>
+          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/yoga-gunbatimi.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Spor yap</p><p class="phone__text">Koş, pedal çevir, padel oyna ya da antrenman yap.</p><div class="phone__dots"><i class="is-on"></i><i></i><i></i></div><span class="phone__btn">Devam et</span></div></div></div>
+          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/saat-bar.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Puan topla</p><p class="phone__text">Uygun aktiviten için gelen e-postadan hakkını aktifleştir.</p><div class="phone__dots"><i></i><i class="is-on"></i><i></i></div><span class="phone__btn">Devam et</span></div></div></div>
+          <div class="phone"><div class="phone__screen"><img class="fill" src="assets/img/stock/merdiven.jpg" alt="" loading="lazy"><span class="phone__status"><span>9:41</span><svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".5"/></svg></span><div class="phone__body"><p class="phone__title">Ödülünü seç</p><p class="phone__text">Puanının yettiği ödülü al, adresine gelsin.</p><div class="phone__dots"><i></i><i></i><i class="is-on"></i></div><span class="phone__btn">Başla</span></div></div></div>
         </div>
       </div>
     </section>
@@ -147,7 +138,6 @@
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
               <li><a class="link" href="puan-topla.html">Puan topla</a></li>
-              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -165,6 +155,7 @@
               <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
               <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
               <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li data-admin-link hidden><a class="link" href="yonetim.html">Yönetim</a></li>
               <li><a class="link" href="kvkk.html">KVKK metni</a></li>
               <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
             </ul>
@@ -184,9 +175,10 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/api.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/app.js?v=0f1a0b8b" defer></script>
-  <script src="assets/js/motion.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/main.js?v=9a611b47" defer></script>
+  <script src="assets/js/api.js?v=9a611b47" defer></script>
+  <script src="assets/js/app.js?v=9a611b47" defer></script>
+  <script src="assets/js/admin.js?v=9a611b47" defer></script>
+  <script src="assets/js/motion.js?v=9a611b47" defer></script>
 </body>
 </html>
