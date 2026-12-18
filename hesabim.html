@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesabım — HerZamanAktif</title>
+  <meta name="description" content="Aktif Puan bakiyen, onay bekleyen antrenmanların ve hediyelerin.">
+  <meta name="theme-color" content="#0B0B0B">
+  <meta property="og:title" content="Hesabım — HerZamanAktif">
+  <meta property="og:description" content="Aktif Puan bakiyen, onay bekleyen antrenmanların ve hediyelerin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=0f1a0b8b">
+  <script>
+    // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
+    (() => {
+      const h = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      h.classList.add('js');
+      if (calm) return;
+      try { if ('hesabim' === 'index' && !sessionStorage.hzaAcilis) { h.classList.add('acilis', 'acilis-d'); sessionStorage.hzaAcilis = '1'; } } catch {}
+      // Üst menü, geçiş sırasında camdan çıkar; yeşil şerit arkasından sızmaz.
+      addEventListener('pageswap', (e) => e.viewTransition && h.classList.add('gecis-an'));
+      addEventListener('pageshow', (e) => e.persisted && h.classList.remove('gecis-an'));
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return;
+        h.classList.remove('acilis', 'acilis-d'); h.classList.add('gecis', 'gecis-an');
+        const a = window.navigation && navigation.activation;
+        if (a && a.navigationType === 'traverse' && a.from && a.entry.index < a.from.index) h.classList.add('geri');
+        e.viewTransition.ready.catch(() => {});
+        // motion.js bu sözü bekler: geçiş sürerken ağır iş yapılmaz, hareket takılmaz.
+        window.hzaGecis = e.viewTransition.finished.catch(() => {}).then(() => h.classList.remove('geri', 'gecis-an'));
+      });
+      if (!h.classList.contains('acilis')) return;
+      const end = () => h.classList.remove('acilis');
+      setTimeout(end, 4000);
+      addEventListener('animationend', (e) => { if (e.target.classList?.contains('intro')) end(); });
+      // Beklemek istemeyen için açılış kesilmez, hızlanarak biter.
+      const hizlan = () => { if (h.classList.contains('acilis')) document.getAnimations().forEach((a) => a.updatePlaybackRate(3.5)); };
+      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, hizlan, { once: true, passive: true }));
+    })();
+  </script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/stock/grup-antrenman.jpg","assets/img/stock/bisiklet-sahil.jpg","assets/img/stock/tepe-kosu.jpg"],"giris.html":["assets/img/stock/ayakkabi-dambil.jpg"],"hediyeler.html":["assets/img/stock/kosu-yol.jpg","assets/img/stock/salon.jpg","assets/img/stock/halter-sb.jpg"],"index.html":["assets/img/stock/hero-gun-batimi.jpg"],"katil.html":["assets/img/stock/fitness-barfiks.jpg"],"kulup.html":["assets/img/stock/grup-siluet.jpg"],"meydan-okumalar.html":["assets/img/stock/sprint-pist.jpg"],"nasil-calisir.html":["assets/img/stock/bar-yakin.jpg"],"puan-topla.html":["assets/img/stock/ayakkabi-bagla.jpg"]};</script>
+</head>
+<body data-page="hesabim">
+  <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="HerZamanAktif ana sayfa">
+        <img src="assets/brand/logo-yatay-beyaz.png" alt="HerZamanAktif" width="926" height="210">
+      </a>
+      <nav class="nav" aria-label="Ana menü">
+        <ul class="nav__list">
+          <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
+          <li class="nav__group" data-group><a href="puan-topla.html">Puan topla</a><button type="button" aria-expanded="false" aria-controls="alt-puan-topla"><span class="sr-only">Puan topla alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-puan-topla"><li><a href="puan-topla.html">Puan yolları</a></li><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+          <li><a href="hediyeler.html">Hediyeler</a></li>
+          <li class="nav__group" data-group><a href="kulup.html">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
+        </ul>
+      </nav>
+      <p class="site-header__here" aria-hidden="true">Hesabım</p>
+      <a class="site-header__login" href="giris.html" data-login>Giriş yap</a>
+      <a class="btn btn--primary btn--sm site-header__cta" href="katil.html" data-cta>Kulübe katıl</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobil-menu" data-menu-btn>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+        <span class="sr-only">Menüyü aç</span>
+      </button>
+    </div>
+    
+  </header>
+
+  <div class="mobile-menu" id="mobil-menu" data-menu hidden>
+    <nav aria-label="Mobil menü">
+      <ul>
+        <li><a href="index.html">Ana sayfa</a></li>
+        <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
+        <li><a href="puan-topla.html">Puan topla</a><ul><li><a href="meydan-okumalar.html">Meydan okumalar</a></li></ul></li>
+        <li><a href="hediyeler.html">Hediyeler</a></li>
+        <li><a href="kulup.html">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a>
+    <a class="btn btn--ghost btn--block" href="giris.html" data-login>Giriş yap</a>
+  </div>
+
+  <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
+
+  <main id="icerik" tabindex="-1">
+    <div class="account wrap" data-account></div>
+    <noscript><p class="wrap">Hesabını görmek için tarayıcında JavaScript'i aç.</p></noscript>
+    
+    <nav class="next" aria-label="Sıradaki sayfalar">
+      <a class="next__a" href="puan-topla.html"><span class="next__name">Puan topla</span><span class="next__desc">Beş yolu ve kuralları gör.</span></a>
+      <a class="next__a" href="hediyeler.html"><span class="next__name">Hediyeler</span><span class="next__desc">Puanınla neler alabileceğine bak.</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <img src="assets/brand/amblem-yesil.png" alt="" width="528" height="528" aria-hidden="true">
+          <p class="site-footer__slogan">Birlikte daha ileri.</p>
+          <p class="muted">Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Alt menü">
+          <div>
+            <p class="site-footer__label">Puan ve hediye</p>
+            <ul>
+              <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
+              <li><a class="link" href="puan-topla.html">Puan topla</a></li>
+              <li><a class="link" href="meydan-okumalar.html">Meydan okumalar</a></li>
+              <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="site-footer__label">Kulüp</p>
+            <ul>
+              <li><a class="link" href="kulup.html">Hakkımızda</a></li>
+              <li><a class="link" href="etkinlikler.html">Etkinlikler</a></li>
+              <li><a class="link" href="sss.html">Sık sorulanlar</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="site-footer__label">Hesap</p>
+            <ul>
+              <li data-login><a class="link" href="katil.html">Kulübe katıl</a></li>
+              <li data-login><a class="link" href="giris.html">Giriş yap</a></li>
+              <li><a class="link" href="hesabim.html">Hesabım</a></li>
+              <li><a class="link" href="kvkk.html">KVKK metni</a></li>
+              <!-- TASLAK: İletişim ve kullanım koşulları gerçek metinler gelince eklenecek. -->
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="site-footer__word" aria-hidden="true">
+        <img src="assets/brand/yazi-tek-beyaz.png" alt="" data-footer-word>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 HerZamanAktif</p>
+        <p>Fotoğraflar geçici örnek görsellerdir; kulübün kendi fotoğraflarıyla değiştirilecek.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/api.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/app.js?v=0f1a0b8b" defer></script>
+  <script src="assets/js/motion.js?v=0f1a0b8b" defer></script>
+</body>
+</html>

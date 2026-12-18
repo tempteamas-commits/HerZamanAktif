@@ -1,0 +1,28 @@
+{
+  "schema": "brand-identity/palette@1",
+  "name": "Kept",
+  "direction": "the brand's existing colours",
+  "brand": [
+    {
+      "id": "brand-1",
+      "name": "Primary",
+      "hex": "#9CF04A",
+      "source": "chosen",
+      "locked": true
+    },
+    {
+      "id": "brand-2",
+      "name": "Accent",
+      "hex": "#0B0B0B",
+      "source": "chosen",
+      "locked": true
+    },
+    {
+      "id": "brand-3",
+      "name": "Ground",
+      "hex": "#F4F4F0",
+      "source": "chosen",
+      "locked": true
+    }
+  ]
+}

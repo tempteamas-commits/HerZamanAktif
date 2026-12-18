@@ -1,0 +1,97 @@
+# HerZamanAktif — Tasarım sistemi (v5)
+
+Kaynaklar: marka brifi (koyu tema, güçlü yeşil, spor fotoğrafları) ve kullanıcının referansları
+(Pliability, Drift Running Club, True Form, Athlete Showcase, BARC, onboarding ekranları, Peloton).
+Referanslardan alınan: nötr siyah zeminler, tek bir limon-yeşili vurgu, fotoğrafı kaplayan başlıklar,
+yüzen hap menü, uzun fotoğraf kartları, gri→renk kartlar. Kopyalanan marka, metin veya rakam yok.
+
+## Renk
+| Rol | Değer | Not |
+|---|---|---|
+| Zemin | `#0B0B0B` | Saf kömür; yeşil ton yok |
+| Bölüm zemini | `#141414` | Alternatif bölümler |
+| Yüzey | `#1C1C1C` / `#262626` | Kart, iskelet |
+| Metin | `#F4F4F0` | Kırık beyaz |
+| İkincil metin | `#B9B9B3` | Zemin üzerinde ~9:1 |
+| Üst veri | `#8A8A84` | Zemin üzerinde ~5:1 |
+| Marka yeşili | `#9CF04A` | **GEÇİCİ** — nihai HEX marka ekibinden gelecek |
+| Yeşil üstü metin | `#0B0B0B` / `#2B4A12` | |
+
+Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük yüzeyde (kapanış kartı) kullanılır.
+
+## Tipografi
+- Başlık: **Sofia Sans Condensed** 800, büyük harf, satır aralığı 1.0 (Türkçe İ/Ş/Ğ noktaları çakışmasın diye).
+- Metin: **Sofia Sans** 400–650.
+- Ölçek: h1 ≤ 100px · büyük h2 ≤ 84px · h2 ≤ 68px · ifade 46px · h3 28px · gövde 17px · küçük 15px.
+- Başlıkların üstünde küçük "etiket" (eyebrow) yok.
+
+## Sayfa başına düzen
+| Sayfa | Referans | Kendine özgü bileşen |
+|---|---|---|
+| Ana sayfa | BARC, Pliability, Athlete, AA Drink (ritim) | Ortalanmış hero · cümle içi fotoğraflar · üç adım · seçili hediyeler · puan ve kod · spor sekmeleri · açık meydan okumalar · etkinlikler · büyük fotoğraf · sorular · yeşil kapanış |
+| Nasıl çalışır | Athlete Showcase | Basamaklı başlık · hero'nun üstüne kayan açık sayfa · dört adım kartı |
+| Puan topla | AA Drink (yalnızca sistem) | Puan hesaplayıcı · büyük kod alanı · beş yöntem · kural listesi |
+| Kulüp | Drift | Kayık başlık · manifesto · çizilen rota · vaat kartları · değer listesi |
+| Hediyeler | True Form | Üç uzun fotoğraf kartı · sekiz hediyelik mağaza · hediye alma penceresi · sorular |
+| Meydan okumalar | Bölünmüş hero | Metin paneli ve fotoğraf · ilerleme satırları · zaman çizelgesi · liderlik tablosu bandı |
+| Etkinlikler | Kolaj | Üç fotoğraf · etkinlik türleri · takvim boş durumu |
+| SSS | Okuma sayfası | Arama · konu menüsü · gruplu sorular |
+| Katıl | Onboarding ekranları | Kayıt paneli · üç telefon ekranı |
+| Hesabım | — | Yeşil bakiye kartı · antrenman onayı · hediyelerim · puan hareketleri |
+| KVKK | Okuma sayfası | Düz metin |
+
+## Sadelik kuralları (AI slop önlemi)
+- Başlıkta renkli kelime yok; tek istisna ana sayfadaki yeşil "/".
+- Cam efekti yalnızca üst menüde.
+- Metinli düğmede ok yok.
+- Başlık üstü etiket, rakam şeridi, süs çizgisi veya süs ikonu yok. Numara yalnızca gerçek sıralamada.
+- Veri yoksa sahte takvim, sayaç veya ürün kartı çizilmez; kısa bir boş durum mesajı yazılır.
+- Bir fotoğraf sitede en fazla iki kez kullanılır.
+- Kesinleşmeyen özellik yazılmaz; puan kuralı ve hediyeler herzamanaktif.com ile aynı tutulur. Sunucu bağlanana kadar ön izleme notları kalır.
+
+## Hareket
+- Tek fikir logodaki eğik çizgi. Açılış, sayfa geçişi, fotoğraf ve düğme dolgusu aynı eğik kesimi kullanır.
+- İlk giriş: koşucu hız dilimleri hâlinde gelip birleşir, yıldız oturur, harfler yükselir; sonra koşucu fırlar ve perdeyi peşinden çeker. 2,5 sn, oturumda bir kez, yalnızca ana sayfada. Tıklama, kaydırma ya da tuş açılışı hızlandırır, kesmez.
+- Sayfa geçişi: 1,1 sn. Eski sayfa kararıp geride kalır, yeni sayfa altından yerine oturur, aradaki yeşil şerit hızla genişler ve içinden koşucu geçer. Üst menü yerinde kalır, seçili sayfa işareti kayar. Geri tuşunda ters yönde, koşucusuz oynar.
+- Geçişle gelen sayfanın zemini ve fotoğrafı yerindedir; yalnızca yazı ve kartlar oynar. `motion.js` geçiş bitince başlar.
+- Bağlantının üstüne gelince sayfa ve açılış fotoğrafı önceden indirilir.
+- Her sayfanın girişi kendine özgüdür: ana sayfada pencere açılır, Kulüp'te harfler yükselir, Hediyeler'de kartlar dağıtılır, Nasıl çalışır'da satırlar iki yandan gelir.
+- Kaydırma: başlık kelimeleri satırın altından çıkar, fotoğraf eğik açılır ve içinde kayar, çizgiler çizilir, puanlar sayılır, cümleler okudukça yanar.
+- Puan değişince üst menüdeki ve hesaptaki sayı akar.
+- `prefers-reduced-motion` açıkken hiçbiri çalışmaz, içerik gizli kalmaz.
+- Dosyalar: `assets/js/motion.js` (kaydırma), `style.css` v14 bölümü (giriş, geçiş, dokunuş).
+
+## Fotoğraf
+`assets/img/stock/` içindeki görseller **geçici örnektir** (Unsplash), yalnızca önizleme içindir;
+canlıya çıkmadan önce kulübün kendi çekimleriyle değiştirilmelidir.
+
+## Yön bulma
+- Üst menüde dört başlık: Nasıl çalışır?, Puan topla, Hediyeler, Kulüp. Yeni sayfa bir başlığın altına girer (`build.mjs` içindeki `nav`).
+- Menü hiçbir genişlikte kaydırınca kaybolmaz; 860px altında üç çizgi ve sayfa adı görünür.
+- H1 her zaman sayfanın menüdeki adıdır. Slogan başlık olmaz.
+- Ana sayfa bölümlerinin adları menüdeki sayfa adlarıyla aynıdır; her bölüm kendi sayfasına tek düğmeyle gider.
+- Ana sayfada her ekranda tek konu ve kısa metin; koyu, açık ve fotoğraflı zeminler sırayla gelir.
+
+## İç sayfalar (v10)
+- Ana sayfadaki ritim geçerli: her ekranda tek konu, zeminler sırayla değişir.
+- Her sayfa “sıradaki” iki sayfaya büyük bağlantıyla biter (`.next`).
+- Nasıl çalışır?: numaralı adım kartları · örnek koşunun puan hesabı · fotoğraflı davet.
+- Puan topla: beş yol karoları · hediyeye kaç koşu · kurallar.
+- Kulüp: manifesto · vizyon ve misyon · çizilen rota · vaat kartları · değerler.
+- Hediyeler: üç fotoğraf kartı · mağaza · puan yetmezse · sorular.
+- Meydan okumalar: metin paneli ve fotoğraf · açık hedefler · zaman çizelgesi · liderlik tablosu bandı.
+- Etkinlikler: üç fotoğraf · etkinlik türleri · takvim · etkinlik kodu.
+
+## Menü ve ana fikir (v11)
+- Ana fikir her yerde aynı üç adımla anlatılır: Spor yap, Puan topla, Hediyeni seç.
+- Alt sayfalar üst menüde açılır listede görünür. Üye girişi “Giriş yap” ile ayrı durur.
+- Telefonda “Kulübe katıl” altta sabittir; sayfanın kendi düğmesi görünürken çekilir.
+- Düğmeler gittikleri sayfayı söyler: “Hediyelere git”.
+- Hediyelerde puanın yanına kaç koşu ettiği yazılmaz.
+- Üye giriş yaptıysa sayfalardaki “Kulübe katıl” düğmeleri “Hesabıma git” olur.
+
+## Düzen ve erişim sınırları (v13)
+- Kutu ve fotoğraf içindeki yazı kenara en az 20px uzak durur (`--edge`).
+- Fotoğraf üstündeki metnin altında yeterli koyuluk bulunur; kontrast en az 4,5:1.
+- Telefonda her düğme ve bağlantı en az 44px yüksekliktedir.
+- Klavye odağı koyu zeminde yeşil, açık ve yeşil zeminde siyahtır.

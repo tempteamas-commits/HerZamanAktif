@@ -1,0 +1,29 @@
+{
+  "display": {
+    "family": "Gabarito",
+    "file": "/Users/tempteam/.cache/brand-identity/fonts/instances/Gabarito-540b4895ac89b956.ttf",
+    "location": {
+      "wght": 800
+    },
+    "weights": [
+      800
+    ],
+    "features": [
+      "tnum"
+    ]
+  },
+  "text": {
+    "family": "Hanken Grotesk",
+    "file": "/Users/tempteam/.cache/brand-identity/fonts/instances/HankenGrotesk-cb05c3745ddd267d.ttf",
+    "location": {
+      "wght": 400
+    },
+    "weights": [
+      400,
+      600
+    ],
+    "features": [
+      "tnum"
+    ]
+  }
+}

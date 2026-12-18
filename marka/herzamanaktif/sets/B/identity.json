@@ -1,0 +1,270 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "HerZamanAktif",
+    "tagline": "Spor yap, puan kazan, hediyeye dönüştür",
+    "languages": [
+      "tr"
+    ],
+    "doc_lang": "tr",
+    "sector": "Sporu hediyeye çeviren puan sistemi",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "tr": "30 dakikayı aşan her antrenman 10 Aktif Puan. Puanını biriktir, hediyeni seç."
+      },
+      "nav": [
+        "Nasıl çalışır?",
+        "Puan topla",
+        "Hediyeler",
+        "Kulüp"
+      ],
+      "cta": "Kulübe katıl"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "keep",
+      "status": "fixed",
+      "source": "/Users/tempteam/Her Zaman Aktif/assets/brand/vektor/logo-yatay.svg",
+      "sha256": "e62c434cc55e671827db5777f3eacb48792ac44cfcc366fe27a372a21a009301"
+    },
+    "type": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "/Users/tempteam/.cache/brand-identity/fonts/google/ofl/sofiasanscondensed/SofiaSansCondensed[wght].ttf",
+      "sha256": null
+    },
+    "palette": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "source/palette-kept.json",
+      "sha256": null
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "8c8bcfedcaf3c38a270d48285eebade1329571eb8235c2ab8b6ef30947eb35fa"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 2,
+      "info": 6
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.accent-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 1.44,
+        "threshold": 3.0,
+        "message": "light: accent #ffc629 on background #f3f5fb is 1.44:1, below 3.0:1 (accent fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.accent",
+          "from": "#ffc629",
+          "to": "#b2710a",
+          "how": "use accent-600 (same scale)",
+          "ratio_after": 3.66
+        },
+        "roles": [
+          "light.accent",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.36,
+        "threshold": 3.0,
+        "message": "light: border #d1d4de on background #f3f5fb is 1.36:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#d1d4de",
+          "to": "#8b8d97",
+          "how": "darken by OKLCH L -0.22, same hue",
+          "ratio_after": 3.03
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.link-on-text",
+        "component": "palette",
+        "severity": "info",
+        "measured": 2.52,
+        "threshold": 3.0,
+        "message": "dark: link #7297f9 on text #f2f3f5 is 2.52:1, below 3.0:1 (underline links in dark mode (WCAG G183: without underline a link needs 3:1 against body text); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.link",
+          "from": "#7297f9",
+          "to": "#5177ea",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 3.65
+        },
+        "roles": [
+          "dark.link",
+          "dark.text"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.87,
+        "threshold": 3.0,
+        "message": "dark: border #3c414d on background #0c0f18 is 1.87:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#3c414d",
+          "to": "#6e737e",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.03
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-2",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.0,
+        "threshold": 0.9,
+        "message": "#ffc629 sits at the sRGB gamut edge (100% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-2"
+        ]
+      },
+      {
+        "id": "type.display+text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 79,
+        "threshold": null,
+        "message": "Archivo: ~79 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "logo.kept",
+        "component": "logo",
+        "severity": "info",
+        "measured": null,
+        "threshold": null,
+        "message": "kept logo shown as is (logo-yatay.svg); dark: derived one-colour white",
+        "suggested_fix": null
+      },
+      {
+        "id": "cohesion.sets-close",
+        "component": "cohesion",
+        "severity": "warn",
+        "measured": [
+          "A–B"
+        ],
+        "threshold": "2 axes, 2 steps",
+        "message": "sets too alike on the axes: A–B differ by 2+ steps on fewer than 2 axes (heuristic)",
+        "suggested_fix": null
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "B",
+    "name": "Yıldızın Peşinde",
+    "recommended": false,
+    "mechanism": "Koşucunun önündeki yıldız tek sarı noktadır: gece mavisi sahnede göz önce kazanılana gider, geniş ve sağlam harfler sahneyi sakin tutar.",
+    "expression_move": "Her uygulamada yalnızca tek bir güneş sarısı öğe bulunur.",
+    "differs_by": "Derin mavi zemin, Sweatcoin'in açık camgöbeğinden ve MACFit kırmızısından ton ve açıklıkla ayrılır."
+  },
+  "axes": {
+    "quiet_loud": -1,
+    "warm_cool": 2,
+    "premium_accessible": -1
+  },
+  "type": {
+    "pairing_mode": "single-family",
+    "display": {
+      "family": "Archivo",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        800
+      ],
+      "location": {
+        "wght": 800,
+        "wdth": 118
+      },
+      "features": [
+        "tnum"
+      ],
+      "case": "as-is",
+      "tracking": -10,
+      "fallback": "system-ui, sans-serif"
+    },
+    "text": {
+      "family": "Archivo",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400,
+        600
+      ],
+      "location": {
+        "wght": 400,
+        "wdth": 100
+      },
+      "features": [
+        "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+    }
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "concept": "Öne atılan koşucu, tam önünde duran yıldıza uzanır: hareketin karşılığı bir adım ötededir.",
+    "wordmark": {
+      "text": "Her Zaman Aktif",
+      "case": "upper"
+    },
+    "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1
+    },
+    "min_size": {
+      "px": 24,
+      "mm": 8
+    }
+  },
+  "palette_build": {
+    "light_bg": "#F3F5FB"
+  },
+  "card": {
+    "ground": "brand-1"
+  },
+  "defaults_used": [],
+  "rationale": [
+    {
+      "claim": "Sarı yalnızca puan ve hediye anlarına ayrıldığında döngünün karşılık kısmı kendiliğinden öne çıkar.",
+      "evidence": "judgement"
+    }
+  ]
+}

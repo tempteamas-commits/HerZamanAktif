@@ -1,0 +1,13 @@
+# İşletim sistemi
+.DS_Store
+
+# Otomatik test çıktıları ve önbellek
+.taste-skill/
+.cache/
+__pycache__/
+
+# Backend: gizli bilgiler depoya girmez
+.env
+.env.*
+!.env.example
+node_modules/

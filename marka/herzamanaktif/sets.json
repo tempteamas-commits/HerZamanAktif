@@ -1,0 +1,328 @@
+{
+ "schema": "brand-identity/sets@1",
+ "sets": [
+  {
+   "identity": {
+    "set": {
+     "id": "A",
+     "name": "Eğik Çizgi",
+     "recommended": true,
+     "mechanism": "Koşucunun öne eğik gövdesi her şeyi yönetir: yüzeyler aynı açıyla kesilir, dar ve kalın başlıklar hız kazanır, limon yeşili siyahın önüne geçer.",
+     "expression_move": "Limon yeşili vurgu rengi olmaktan çıkar, bütün yüzeyi kaplar.",
+     "differs_by": "Sweatcoin camgöbeği, MACFit kırmızı kullanır; limon yeşili yüzey ikisinden de uzaktır."
+    },
+    "axes": {
+     "quiet_loud": 2,
+     "warm_cool": 1,
+     "premium_accessible": 0
+    },
+    "type": {
+     "pairing_mode": "superfamily",
+     "display": {
+      "family": "Sofia Sans Condensed",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       800
+      ],
+      "location": {
+       "wght": 800
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "upper",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+     },
+     "text": {
+      "family": "Sofia Sans",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       650
+      ],
+      "location": {
+       "wght": 400
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Öne atılan koşucu, tam önünde duran yıldıza uzanır: hareketin karşılığı bir adım ötededir.",
+     "wordmark": {
+      "text": "Her Zaman Aktif",
+      "case": "upper"
+     },
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "light_bg": "#F4F4F0"
+    },
+    "card": {
+     "ground": "brand-1"
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "Site ve sosyal medya takvimi bu renk ve yazı ailesini zaten kullanıyor; geçiş maliyeti en düşük yön.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Eğik Çizgi",
+    "direction": "Limon yeşili yüzey, kömür yazı",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Limon Yeşili",
+      "hex": "#9CF04A",
+      "usage": "ana yüzey, logo zemini",
+      "source": "chosen",
+      "locked": true
+     },
+     {
+      "id": "brand-2",
+      "name": "Kömür",
+      "hex": "#0B0B0B",
+      "usage": "yazı, logo, koyu zemin",
+      "source": "chosen",
+      "locked": true
+     }
+    ]
+   }
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "B",
+     "name": "Yıldızın Peşinde",
+     "recommended": false,
+     "mechanism": "Koşucunun önündeki yıldız tek sarı noktadır: gece mavisi sahnede göz önce kazanılana gider, geniş ve sağlam harfler sahneyi sakin tutar.",
+     "expression_move": "Her uygulamada yalnızca tek bir güneş sarısı öğe bulunur.",
+     "differs_by": "Derin mavi zemin, Sweatcoin'in açık camgöbeğinden ve MACFit kırmızısından ton ve açıklıkla ayrılır."
+    },
+    "axes": {
+     "quiet_loud": -1,
+     "warm_cool": 2,
+     "premium_accessible": -1
+    },
+    "type": {
+     "pairing_mode": "single-family",
+     "display": {
+      "family": "Archivo",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       800
+      ],
+      "location": {
+       "wght": 800,
+       "wdth": 118
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": -10,
+      "fallback": "system-ui, sans-serif"
+     },
+     "text": {
+      "family": "Archivo",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       600
+      ],
+      "location": {
+       "wght": 400,
+       "wdth": 100
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Öne atılan koşucu, tam önünde duran yıldıza uzanır: hareketin karşılığı bir adım ötededir.",
+     "wordmark": {
+      "text": "Her Zaman Aktif",
+      "case": "upper"
+     },
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "light_bg": "#F3F5FB"
+    },
+    "card": {
+     "ground": "brand-1"
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "Sarı yalnızca puan ve hediye anlarına ayrıldığında döngünün karşılık kısmı kendiliğinden öne çıkar.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Yıldızın Peşinde",
+    "direction": "Derin mavi sahne, tek sarı yıldız",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Körfez Mavisi",
+      "hex": "#1A2FBF",
+      "usage": "ana yüzey, logo",
+      "source": "chosen",
+      "locked": true
+     },
+     {
+      "id": "brand-2",
+      "name": "Güneş Sarısı",
+      "hex": "#FFC629",
+      "usage": "yalnızca yıldız, puan ve ana eylem",
+      "source": "chosen",
+      "locked": true
+     }
+    ]
+   }
+  },
+  {
+   "identity": {
+    "set": {
+     "id": "C",
+     "name": "Hediye Paketi",
+     "recommended": false,
+     "mechanism": "Art arda koşan figürler hediye kâğıdı desenine dönüşür: yuvarlak ve dolgun harfler yazının yumuşak köşelerini sürdürür, pembe ve vişne paketin sıcaklığını taşır.",
+     "expression_move": "Koşucu deseni bütün yüzeyi hediye kâğıdı gibi sarar.",
+     "differs_by": "Spor markalarının koyu ve sert dünyasına karşı hediyeden yola çıkar; pembe, Sweatcoin ve MACFit renklerinin dışında kalır."
+    },
+    "axes": {
+     "quiet_loud": 2,
+     "warm_cool": -2,
+     "premium_accessible": 2
+    },
+    "type": {
+     "pairing_mode": "contrast",
+     "display": {
+      "family": "Gabarito",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       800
+      ],
+      "location": {
+       "wght": 800
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": -10,
+      "fallback": "system-ui, sans-serif"
+     },
+     "text": {
+      "family": "Hanken Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+       400,
+       600
+      ],
+      "location": {
+       "wght": 400
+      },
+      "features": [
+       "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+     }
+    },
+    "logo": {
+     "type": "symbol+wordmark",
+     "concept": "Öne atılan koşucu, tam önünde duran yıldıza uzanır: hareketin karşılığı bir adım ötededir.",
+     "wordmark": {
+      "text": "Her Zaman Aktif",
+      "case": "upper"
+     },
+     "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1
+     },
+     "min_size": {
+      "px": 24,
+      "mm": 8
+     }
+    },
+    "palette_build": {
+     "light_bg": "#FFF6F4"
+    },
+    "card": {
+     "ground": "brand-1"
+    },
+    "defaults_used": [],
+    "rationale": [
+     {
+      "claim": "Marka spor kulübü gibi değil, sporun hediyesi gibi görünür; kitlenin bir bölümü pembeyi spora uzak bulabilir.",
+      "evidence": "judgement"
+     }
+    ]
+   },
+   "palette": {
+    "schema": "brand-identity/palette@1",
+    "name": "Hediye Paketi",
+    "direction": "Pembe paket, vişne desen",
+    "brand": [
+     {
+      "id": "brand-1",
+      "name": "Paket Pembesi",
+      "hex": "#FF8FBE",
+      "usage": "ana yüzey, desen zemini",
+      "source": "chosen",
+      "locked": true
+     },
+     {
+      "id": "brand-2",
+      "name": "Vişne",
+      "hex": "#4A0B24",
+      "usage": "yazı, logo, desen",
+      "source": "chosen",
+      "locked": true
+     }
+    ]
+   }
+  }
+ ]
+}

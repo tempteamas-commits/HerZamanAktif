@@ -1,0 +1,607 @@
+{
+  "schema": "brand-identity/logo-build@1",
+  "set": "B",
+  "kept": true,
+  "source": "/Users/tempteam/Her Zaman Aktif/assets/brand/vektor/logo-yatay.svg",
+  "dark_from": "derived one-colour white",
+  "dark_skipped": [],
+  "notes": [],
+  "type": "symbol+wordmark",
+  "font": {},
+  "masters": {
+    "primary": "master-primary.svg",
+    "kept-source": "master-kept-source.svg",
+    "symbol": "master-symbol.svg"
+  },
+  "versions": {
+    "full-color": {
+      "svg": "full-color.svg",
+      "png": "full-color.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#0b0b0b",
+          "area": 919.77
+        }
+      ]
+    },
+    "full-color-dark": {
+      "svg": "full-color-dark.svg",
+      "png": "full-color-dark.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "dark",
+      "ground": null,
+      "ground_role": null,
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#f2f3f5",
+          "area": 919.77
+        }
+      ]
+    },
+    "one-color-dark": {
+      "svg": "one-color-dark.svg",
+      "png": "one-color-dark.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#171c26",
+          "area": 919.77
+        }
+      ]
+    },
+    "one-color-light": {
+      "svg": "one-color-light.svg",
+      "png": "one-color-light.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "dark",
+      "ground": null,
+      "ground_role": null,
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#f2f3f5",
+          "area": 919.77
+        }
+      ]
+    },
+    "on-light-background": {
+      "svg": "on-light-background.svg",
+      "png": "on-light-background.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "light",
+      "ground": "#f3f5fb",
+      "ground_role": "background",
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#0b0b0b",
+          "area": 919.77
+        }
+      ]
+    },
+    "on-dark-background": {
+      "svg": "on-dark-background.svg",
+      "png": "on-dark-background.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "dark",
+      "ground": "#0c0f18",
+      "ground_role": "background",
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#ffffff",
+          "area": 919.77
+        }
+      ]
+    },
+    "on-light-primary": {
+      "svg": "on-light-primary.svg",
+      "png": "on-light-primary.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "light",
+      "ground": "#1a2fbf",
+      "ground_role": "primary",
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#ffffff",
+          "area": 919.77
+        }
+      ]
+    },
+    "on-light-accent": {
+      "svg": "on-light-accent.svg",
+      "png": "on-light-accent.png",
+      "size": [
+        1024,
+        272
+      ],
+      "mode": "light",
+      "ground": "#ffc629",
+      "ground_role": "accent",
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4",
+            "path-5",
+            "path-6",
+            "path-7",
+            "path-8",
+            "path-9",
+            "path-10",
+            "path-11",
+            "path-12",
+            "path-13",
+            "path-14",
+            "path-15",
+            "path-16"
+          ],
+          "hex": "#0b0b0b",
+          "area": 919.77
+        }
+      ]
+    },
+    "favicon-16": {
+      "svg": "favicon-16.svg",
+      "png": "favicon-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#0b0b0b",
+          "area": 187.61
+        }
+      ]
+    },
+    "favicon-32": {
+      "svg": "favicon-32.svg",
+      "png": "favicon-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#0b0b0b",
+          "area": 187.61
+        }
+      ]
+    },
+    "favicon-48": {
+      "svg": "favicon-48.svg",
+      "png": "favicon-48.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#0b0b0b",
+          "area": 187.61
+        }
+      ]
+    },
+    "small-16-one-color-dark": {
+      "svg": "small-16-one-color-dark.svg",
+      "png": "small-16-one-color-dark.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#171c26",
+          "area": 187.61
+        }
+      ]
+    },
+    "small-16-one-color-light": {
+      "svg": "small-16-one-color-light.svg",
+      "png": "small-16-one-color-light.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "dark",
+      "ground": "#0c0f18",
+      "ground_role": "background",
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#f2f3f5",
+          "area": 187.61
+        }
+      ]
+    },
+    "small-32-one-color-dark": {
+      "svg": "small-32-one-color-dark.svg",
+      "png": "small-32-one-color-dark.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#171c26",
+          "area": 187.61
+        }
+      ]
+    },
+    "small-32-one-color-light": {
+      "svg": "small-32-one-color-light.svg",
+      "png": "small-32-one-color-light.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "dark",
+      "ground": "#0c0f18",
+      "ground_role": "background",
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#f2f3f5",
+          "area": 187.61
+        }
+      ]
+    },
+    "symbol-only": {
+      "svg": "symbol-only.svg",
+      "png": "symbol-only.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "light",
+      "ground": null,
+      "ground_role": null,
+      "one_color": false,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#0b0b0b",
+          "area": 187.61
+        }
+      ]
+    },
+    "app-icon-512": {
+      "svg": "app-icon-512.svg",
+      "png": "app-icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "light",
+      "ground": "#1a2fbf",
+      "ground_role": "primary",
+      "one_color": true,
+      "device": null,
+      "parts": [
+        {
+          "role": "raw:#0b0b0b",
+          "ids": [
+            "path-1",
+            "path-2",
+            "path-3",
+            "path-4"
+          ],
+          "hex": "#ffffff",
+          "area": 187.61
+        }
+      ]
+    }
+  },
+  "sources": {
+    "kept": {
+      "sha256": "e62c434cc55e671827db5777f3eacb48792ac44cfcc366fe27a372a21a009301"
+    }
+  },
+  "primary": "kept",
+  "anchors": {},
+  "grounds": [
+    {
+      "mode": "light",
+      "ground": "background",
+      "on": "source colours if >= 3:1, else one colour"
+    },
+    {
+      "mode": "dark",
+      "ground": "background",
+      "on": "source colours if >= 3:1, else one colour"
+    },
+    {
+      "mode": "light",
+      "ground": "primary",
+      "on": "source colours if >= 3:1, else one colour"
+    },
+    {
+      "mode": "light",
+      "ground": "accent",
+      "on": "source colours if >= 3:1, else one colour"
+    }
+  ],
+  "icon_from": "kept symbol parts",
+  "app_icon": {
+    "tile": "primary",
+    "source": "kept symbol parts"
+  },
+  "dark": "/Users/tempteam/Her Zaman Aktif/marka/herzamanaktif/sets/B/logo/build/one-color-light.svg",
+  "measured": {
+    "kept-light": {
+      "ground": "#f3f5fb",
+      "colours": [
+        "#0b0b0b"
+      ],
+      "best_contrast": 18.06
+    },
+    "kept-dark": {
+      "ground": "#0c0f18",
+      "colours": [
+        "#f2f3f5"
+      ],
+      "best_contrast": 17.24
+    }
+  }
+}

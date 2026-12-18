@@ -1,0 +1,283 @@
+{
+  "schema": "brand-identity/competitors@1",
+  "measuredAt": "2026-12-18T13:48:09.418Z",
+  "note": "Measured hex values approximate public websites; roles are unconfirmed proposals.",
+  "sites": [
+    {
+      "url": "https://sweatco.in/",
+      "host": "sweatco.in",
+      "status": "ok",
+      "untrusted_text": {
+        "title": "Sweatcoin: Daha sağlıklı gezegen. Daha sağlıklı, daha varlıklı siz",
+        "description": "Hareket ekonomisinin bir parçası olmak için 200M+ kullanıcımıza katılın. Sweatcoin uygulaması adımlarınızı sweatcoin'lere dönüştürür  –  ürünler ve hizmetlerde harcayabileceğiniz sanal para birimi. Yürümek kazandırır.",
+        "siteName": "Sweatcoin",
+        "font_families": [
+          "Inter",
+          "sans-serif",
+          "SimplonNorm",
+          "-apple-system",
+          "system-ui",
+          "Segoe UI",
+          "Helvetica",
+          "Arial",
+          "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Segoe UI Symbol",
+          "Inconsolata"
+        ],
+        "final_url": "https://sweatco.in/"
+      },
+      "lang": "tr",
+      "themeColor": null,
+      "darkModeSupport": false,
+      "roles": {
+        "background": "#ffffff",
+        "border": "#ffffff",
+        "text": "#001430",
+        "primary": "#3cd6ee",
+        "accent": "#978fff"
+      },
+      "confidence": {
+        "background": 0.97,
+        "border": 0.69,
+        "text": 0.69,
+        "primary": 0.15,
+        "accent": 0.65
+      },
+      "notes": [],
+      "brandColors": [
+        "#3cd6ee",
+        "#978fff"
+      ],
+      "topColors": [
+        {
+          "hex": "#ffffff",
+          "oklch": "oklch(100.0% 0.000 90)",
+          "score": 1029.29,
+          "areaShare": 1,
+          "roles": [
+            "background",
+            "border"
+          ]
+        },
+        {
+          "hex": "#3cd6ee",
+          "oklch": "oklch(80.8% 0.127 210)",
+          "score": 8.22,
+          "areaShare": 0,
+          "roles": [
+            "primary"
+          ]
+        },
+        {
+          "hex": "#aaaaaa",
+          "oklch": "oklch(73.8% 0.000 90)",
+          "score": 2.88,
+          "areaShare": 0,
+          "roles": []
+        },
+        {
+          "hex": "#001430",
+          "oklch": "oklch(19.4% 0.063 255)",
+          "score": 1.74,
+          "areaShare": 0,
+          "roles": [
+            "text"
+          ]
+        },
+        {
+          "hex": "#978fff",
+          "oklch": "oklch(70.6% 0.160 285)",
+          "score": 1.08,
+          "areaShare": 0,
+          "roles": [
+            "accent"
+          ]
+        },
+        {
+          "hex": "#1d1528",
+          "oklch": "oklch(21.5% 0.038 303)",
+          "score": 0.76,
+          "areaShare": 0.001,
+          "roles": []
+        }
+      ],
+      "nHues": 3,
+      "hues": [
+        210,
+        255,
+        285
+      ],
+      "lightnessRange": [
+        0.19,
+        1
+      ],
+      "strategy": "computed",
+      "fonts": {
+        "heading": "Inter, sans-serif",
+        "body": "SimplonNorm, -apple-system, \"system-ui\", \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "paragraph": "Inter, sans-serif",
+        "loaded": [
+          "Inconsolata 800 normal",
+          "Inter 400 normal",
+          "Inter 500 normal",
+          "Inter 600 normal",
+          "Inter 700 normal",
+          "Inter 800 normal",
+          "SimplonNorm normal normal"
+        ]
+      },
+      "screenshot": "competitors/sweatco-in.png"
+    },
+    {
+      "url": "https://www.macfit.com/",
+      "host": "macfit.com",
+      "status": "ok",
+      "untrusted_text": {
+        "title": "MACFit | Türkiye'nin Spor Salonu",
+        "description": "MACFit en iyi fitness ekipmanları, tecrübeli personal trainer'ları, sınırsız grup dersi imkanı ile seni bekliyor! Hemen tıkla",
+        "siteName": "MACFit",
+        "font_families": [
+          "barlow-bold",
+          "Times",
+          "roboto-regular",
+          "roboto-bold",
+          "Lexend"
+        ],
+        "final_url": "https://www.macfit.com/"
+      },
+      "lang": "tr",
+      "themeColor": null,
+      "darkModeSupport": false,
+      "roles": {
+        "background": "#ffffff",
+        "surface": "#f5f7f9",
+        "border": "#cbccd0",
+        "text": "#65666a",
+        "primary": "#df1d2f",
+        "onPrimary": "#ffffff",
+        "link": "#171a1d"
+      },
+      "confidence": {
+        "background": 0.85,
+        "surface": 0.77,
+        "border": 0.53,
+        "text": 0.78,
+        "primary": 0.97,
+        "onPrimary": 0.97,
+        "link": 0.97
+      },
+      "notes": [],
+      "brandColors": [
+        "#df1d2f"
+      ],
+      "topColors": [
+        {
+          "hex": "#ffffff",
+          "oklch": "oklch(100.0% 0.000 90)",
+          "score": 797.78,
+          "areaShare": 0.813,
+          "roles": [
+            "background",
+            "onPrimary"
+          ]
+        },
+        {
+          "hex": "#f5f7f9",
+          "oklch": "oklch(97.5% 0.003 248)",
+          "score": 201.42,
+          "areaShare": 0.2224,
+          "roles": [
+            "surface"
+          ]
+        },
+        {
+          "hex": "#171a1d",
+          "oklch": "oklch(21.6% 0.007 248)",
+          "score": 179.87,
+          "areaShare": 0.1077,
+          "roles": [
+            "link"
+          ]
+        },
+        {
+          "hex": "#65666a",
+          "oklch": "oklch(51.1% 0.006 275)",
+          "score": 147.24,
+          "areaShare": 0,
+          "roles": [
+            "text"
+          ]
+        },
+        {
+          "hex": "#df1d2f",
+          "oklch": "oklch(57.9% 0.222 24)",
+          "score": 9.05,
+          "areaShare": 0.006,
+          "roles": [
+            "primary"
+          ]
+        },
+        {
+          "hex": "#cbccd0",
+          "oklch": "oklch(84.6% 0.006 275)",
+          "score": 5.76,
+          "areaShare": 0,
+          "roles": [
+            "border"
+          ]
+        },
+        {
+          "hex": "#111111",
+          "oklch": "oklch(17.8% 0.000 90)",
+          "score": 5.24,
+          "areaShare": 0,
+          "roles": []
+        },
+        {
+          "hex": "#bdbdbd",
+          "oklch": "oklch(79.8% 0.000 90)",
+          "score": 2.46,
+          "areaShare": 0,
+          "roles": []
+        }
+      ],
+      "nHues": 1,
+      "hues": [
+        24
+      ],
+      "lightnessRange": [
+        0,
+        1
+      ],
+      "strategy": "computed",
+      "fonts": {
+        "heading": "barlow-bold",
+        "body": "Times",
+        "paragraph": "roboto-regular",
+        "loaded": [
+          "barlow-bold bold normal",
+          "roboto-regular normal normal",
+          "roboto-bold bold normal",
+          "Lexend 400 normal",
+          "Lexend 600 normal",
+          "Lexend 700 normal"
+        ]
+      },
+      "screenshot": "competitors/macfit-com.png"
+    }
+  ],
+  "errors": [
+    {
+      "url": "https://www.strava.com/",
+      "host": "strava.com",
+      "status": "blocked",
+      "error": "blocked: challenge-element",
+      "blocked": true,
+      "reason": "challenge-element",
+      "untrusted_text": {
+        "detail": "iframe"
+      }
+    }
+  ]
+}

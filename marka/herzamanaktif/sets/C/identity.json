@@ -1,0 +1,304 @@
+{
+  "schema": "brand-identity/identity@1",
+  "brand": {
+    "name": "HerZamanAktif",
+    "tagline": "Spor yap, puan kazan, hediyeye dönüştür",
+    "languages": [
+      "tr"
+    ],
+    "doc_lang": "tr",
+    "sector": "Sporu hediyeye çeviren puan sistemi",
+    "numbers": true,
+    "copy": {
+      "sentence": {
+        "tr": "30 dakikayı aşan her antrenman 10 Aktif Puan. Puanını biriktir, hediyeni seç."
+      },
+      "nav": [
+        "Nasıl çalışır?",
+        "Puan topla",
+        "Hediyeler",
+        "Kulüp"
+      ],
+      "cta": "Kulübe katıl"
+    }
+  },
+  "components": {
+    "logo": {
+      "mode": "keep",
+      "status": "fixed",
+      "source": "/Users/tempteam/Her Zaman Aktif/assets/brand/vektor/logo-yatay.svg",
+      "sha256": "e62c434cc55e671827db5777f3eacb48792ac44cfcc366fe27a372a21a009301"
+    },
+    "type": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "/Users/tempteam/.cache/brand-identity/fonts/google/ofl/sofiasanscondensed/SofiaSansCondensed[wght].ttf",
+      "sha256": null
+    },
+    "palette": {
+      "mode": "refresh",
+      "status": "proposed",
+      "source": "source/palette-kept.json",
+      "sha256": null
+    }
+  },
+  "derived": [
+    {
+      "file": "card.png",
+      "requires": [
+        "logo",
+        "type",
+        "palette"
+      ],
+      "inputs_sha256": "1b69c34bf213fbbad467893d20513543a1bfc15c80fe279d57af423f637e1c57"
+    }
+  ],
+  "audit": {
+    "schema": "brand-identity/audit@1",
+    "passed": true,
+    "counts": {
+      "gate": 0,
+      "warn": 3,
+      "info": 8
+    },
+    "findings": [
+      {
+        "id": "palette.contrast.light.primary-on-background",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 1.99,
+        "threshold": 3.0,
+        "message": "light: primary #ff8fbe on background #fff6f4 is 1.99:1, below 3.0:1 (primary fill against the page (needs a label or border if lower); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.primary",
+          "from": "#ff8fbe",
+          "to": "#ce538b",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 3.77
+        },
+        "roles": [
+          "light.primary",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.cvd.dark.tritan.primary-accent",
+        "component": "palette",
+        "severity": "warn",
+        "measured": 9.21,
+        "threshold": 10.0,
+        "message": "dark: primary and accent collapse to CIEDE2000 9.2 for tritanopia (#fc95a1 vs #d07e88)",
+        "suggested_fix": {
+          "change": "modes.dark.accent",
+          "from": "#d17c94",
+          "to": "#ce7991",
+          "how": "never carry meaning by colour alone (icon/label); or darken by OKLCH L -0.01, same hue"
+        },
+        "roles": [
+          "dark.primary",
+          "dark.accent"
+        ]
+      },
+      {
+        "id": "palette.contrast.light.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.35,
+        "threshold": 3.0,
+        "message": "light: border #e2d4d1 on background #fff6f4 is 1.35:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.light.border",
+          "from": "#e2d4d1",
+          "to": "#9a8d8b",
+          "how": "darken by OKLCH L -0.22, same hue",
+          "ratio_after": 3.01
+        },
+        "roles": [
+          "light.border",
+          "light.background"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.link-on-text",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.9,
+        "threshold": 3.0,
+        "message": "dark: link #ff8fbe on text #f5f2f3 is 1.90:1, below 3.0:1 (underline links in dark mode (WCAG G183: without underline a link needs 3:1 against body text); WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.link",
+          "from": "#ff8fbe",
+          "to": "#ce538b",
+          "how": "use primary-600 (same scale)",
+          "ratio_after": 3.61
+        },
+        "roles": [
+          "dark.link",
+          "dark.text"
+        ]
+      },
+      {
+        "id": "palette.contrast.dark.border-on-background",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.85,
+        "threshold": 3.0,
+        "message": "dark: border #4b3c42 on background #160c10 is 1.85:1, below 3.0:1 (borders: dividers are exempt, input outlines need 3:1; WCAG 2, no rounding)",
+        "suggested_fix": {
+          "change": "modes.dark.border",
+          "from": "#4b3c42",
+          "to": "#7c6f74",
+          "how": "use neutral-500 (same scale)",
+          "ratio_after": 4.01
+        },
+        "roles": [
+          "dark.border",
+          "dark.background"
+        ]
+      },
+      {
+        "id": "palette.gamut.brand-1",
+        "component": "palette",
+        "severity": "info",
+        "measured": 1.0,
+        "threshold": 0.9,
+        "message": "#ff8fbe sits at the sRGB gamut edge (100% of max chroma); vivid colours like this often fall outside CMYK process gamut: specify Lab D50 + tolerance, check with the printer, consider a spot colour",
+        "suggested_fix": null,
+        "roles": [
+          "brand-1"
+        ]
+      },
+      {
+        "id": "type.display.coverage.tr_Latn.extended",
+        "component": "type",
+        "severity": "info",
+        "measured": "97/103",
+        "threshold": "100% auxiliary + punctuation",
+        "message": "Gabarito lacks Turkish auxiliary/punctuation characters: Ĕ Ĭ Ŏ ĕ ĭ ŏ",
+        "suggested_fix": "fine if the brand never writes them (loanwords, names); else another family"
+      },
+      {
+        "id": "type.display.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 32,
+        "threshold": null,
+        "message": "Gabarito: ~32 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "type.text.web-weight",
+        "component": "type",
+        "severity": "info",
+        "measured": 30,
+        "threshold": null,
+        "message": "Hanken Grotesk: ~30 KB WOFF2 for the brief's characters (one variable file, all weights; estimate)",
+        "suggested_fix": null
+      },
+      {
+        "id": "logo.kept",
+        "component": "logo",
+        "severity": "info",
+        "measured": null,
+        "threshold": null,
+        "message": "kept logo shown as is (logo-yatay.svg); dark: derived one-colour white",
+        "suggested_fix": null
+      },
+      {
+        "id": "cohesion.sets-close",
+        "component": "cohesion",
+        "severity": "warn",
+        "measured": [
+          "A–B"
+        ],
+        "threshold": "2 axes, 2 steps",
+        "message": "sets too alike on the axes: A–B differ by 2+ steps on fewer than 2 axes (heuristic)",
+        "suggested_fix": null
+      }
+    ],
+    "defaults": {
+      "matched": []
+    }
+  },
+  "palette": "palette.json",
+  "set": {
+    "id": "C",
+    "name": "Hediye Paketi",
+    "recommended": false,
+    "mechanism": "Art arda koşan figürler hediye kâğıdı desenine dönüşür: yuvarlak ve dolgun harfler yazının yumuşak köşelerini sürdürür, pembe ve vişne paketin sıcaklığını taşır.",
+    "expression_move": "Koşucu deseni bütün yüzeyi hediye kâğıdı gibi sarar.",
+    "differs_by": "Spor markalarının koyu ve sert dünyasına karşı hediyeden yola çıkar; pembe, Sweatcoin ve MACFit renklerinin dışında kalır."
+  },
+  "axes": {
+    "quiet_loud": 2,
+    "warm_cool": -2,
+    "premium_accessible": 2
+  },
+  "type": {
+    "pairing_mode": "contrast",
+    "display": {
+      "family": "Gabarito",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        800
+      ],
+      "location": {
+        "wght": 800
+      },
+      "features": [
+        "tnum"
+      ],
+      "case": "as-is",
+      "tracking": -10,
+      "fallback": "system-ui, sans-serif"
+    },
+    "text": {
+      "family": "Hanken Grotesk",
+      "source": "google",
+      "license": "OFL-1.1",
+      "weights": [
+        400,
+        600
+      ],
+      "location": {
+        "wght": 400
+      },
+      "features": [
+        "tnum"
+      ],
+      "case": "as-is",
+      "tracking": 0,
+      "fallback": "system-ui, sans-serif"
+    }
+  },
+  "logo": {
+    "type": "symbol+wordmark",
+    "concept": "Öne atılan koşucu, tam önünde duran yıldıza uzanır: hareketin karşılığı bir adım ötededir.",
+    "wordmark": {
+      "text": "Her Zaman Aktif",
+      "case": "upper"
+    },
+    "clear_space": {
+      "unit": "cap-height",
+      "multiple": 1
+    },
+    "min_size": {
+      "px": 24,
+      "mm": 8
+    }
+  },
+  "palette_build": {
+    "light_bg": "#FFF6F4"
+  },
+  "card": {
+    "ground": "brand-1"
+  },
+  "defaults_used": [],
+  "rationale": [
+    {
+      "claim": "Marka spor kulübü gibi değil, sporun hediyesi gibi görünür; kitlenin bir bölümü pembeyi spora uzak bulabilir.",
+      "evidence": "judgement"
+    }
+  ]
+}

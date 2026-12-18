@@ -1,0 +1,48 @@
+{
+  "schema": "brand-identity/brief@1",
+  "brand": "HerZamanAktif",
+  "tagline": "Spor yap, puan kazan, hediyeye dönüştür",
+  "site": null,
+  "languages": [
+    "tr"
+  ],
+  "doc_lang": "tr",
+  "numbers": true,
+  "components": {
+    "logo": "keep",
+    "type": "refresh",
+    "palette": "refresh"
+  },
+  "sources": {
+    "logo": "/Users/tempteam/Her Zaman Aktif/assets/brand/vektor/logo-yatay.svg",
+    "palette": "source/palette-kept.json",
+    "type": "/Users/tempteam/.cache/brand-identity/fonts/google/ofl/sofiasanscondensed/SofiaSansCondensed[wght].ttf"
+  },
+  "sets": 3,
+  "sector": "Sporu hediyeye çeviren puan sistemi",
+  "audience": "Türkiye'de koşan, pedal çeviren, salona giden insanlar",
+  "attributes": [
+    "hareketli",
+    "cömert",
+    "net"
+  ],
+  "competitors": [
+    "Strava",
+    "Nike Run Club",
+    "Sweatcoin",
+    "MACFit"
+  ],
+  "axes": [],
+  "copy": {
+    "sentence": {
+      "tr": "30 dakikayı aşan her antrenman 10 Aktif Puan. Puanını biriktir, hediyeni seç."
+    },
+    "nav": [
+      "Nasıl çalışır?",
+      "Puan topla",
+      "Hediyeler",
+      "Kulüp"
+    ],
+    "cta": "Kulübe katıl"
+  }
+}
