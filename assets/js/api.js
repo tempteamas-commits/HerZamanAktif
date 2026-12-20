@@ -58,6 +58,9 @@
     [/Address not found/i, 'Adres bulunamadı.'],
     [/(STRAVA_[A-Z_]+|DATA_ENCRYPTION_KEY) .*not configured/i, 'Strava bağlantısı henüz açılmadı.'],
     [/(APPLE_[A-Z_]+|GOOGLE_CLIENT_ID).* not configured|verifier is not configured/i, 'Bu giriş yöntemi henüz açılmadı.'],
+    [/Identity ticket is invalid or expired/i, 'Giriş süresi doldu. Lütfen hesabınla yeniden devam et.'],
+    [/Invalid (GOOGLE|APPLE) identity token/i, 'Hesabın doğrulanamadı. Lütfen tekrar dene.'],
+    [/Apple private key is (not available|invalid)|Apple authorization code exchange failed|Apple token endpoint/i, 'Apple ile giriş şu anda tamamlanamıyor. Lütfen biraz sonra tekrar dene.'],
     [/Object storage is not configured/i, 'Görsel depolama henüz yapılandırılmadı.'],
     [/Only JPEG, PNG and WebP|Validation failed \(.*(type|size)/i, 'Görsel JPEG, PNG ya da WebP olmalı ve 5 MB’ı aşmamalı.'],
     [/Image must be at most 5 MB|File too large/i, 'Görsel 5 MB’ı aşmamalı.'],
@@ -189,17 +192,28 @@
     document.head.append(s);
   }));
 
+  const pickProof = (p) => (p?.identityTicket ? { identityTicket: p.identityTicket } : { idToken: p?.idToken });
   const auth = {
-    /** Kimlik token'ıyla giriş. Üye değilse { registered: false } döner; token çağırana kalır, saklanmaz. */
-    async login(provider, idToken) {
+    /**
+     * Hangi giriş yolları açık, Google istemci kimliği ne: { google: { enabled, clientId }, apple: { enabled } }.
+     * Google istemci kimliğinin tek kaynağı backend'dir (API'nin token doğruladığı değerin aynısı).
+     * API'ye ulaşılamazsa null döner; ekran sayfadaki meta değeriyle devam eder.
+     */
+    providers: () => once('providers', () => request('/auth/providers', { auth: false })).catch(() => null),
+    /**
+     * Giriş. proof: Google'dan gelen kimlik token'ı (metin) ya da { identityTicket } (Apple dönüşü).
+     * Üye değilse { registered: false } döner; kanıt çağırana kalır, saklanmaz.
+     */
+    async login(provider, proof) {
+      const body = typeof proof === 'string' ? { provider, idToken: proof } : { provider, ...pickProof(proof) };
       try {
-        const r = await request('/auth/login', { method: 'POST', auth: false, body: { provider, idToken } });
+        const r = await request('/auth/login', { method: 'POST', auth: false, body });
         setTokens(r); changed('oturum');
         dispatchEvent(new CustomEvent('hza:oturum', { detail: { signedIn: true } }));
         return { registered: true, user: r.user };
       } catch (e) { if (e.kind === 'not-registered') return { registered: false }; throw e; }
     },
-    /** data: { provider, idToken, firstName, lastName, birthDate (YYYY-AA-GG), phone, city, sports[] } */
+    /** data: { provider, idToken | identityTicket, firstName, lastName, birthDate (YYYY-AA-GG), phone, city, sports[] } */
     async register(data) {
       const r = await request('/auth/register', { method: 'POST', auth: false, body: data });
       setTokens(r); changed('oturum');
@@ -213,15 +227,15 @@
       ended();
     },
     /** Google Identity Services düğmesini çizer. onToken(idToken) her girişte bir kez çağrılır. */
-    async renderGoogle(el, onToken) {
-      if (!config.googleClientId) throw new HzaError({ status: 503, detail: 'GOOGLE_CLIENT_ID not configured' });
+    async renderGoogle(el, onToken, clientId = config.googleClientId) {
+      if (!clientId) throw new HzaError({ status: 503, detail: 'GOOGLE_CLIENT_ID not configured' });
       const g = await loadGoogle();
-      g.accounts.id.initialize({ client_id: config.googleClientId, callback: (r) => r?.credential && onToken(r.credential), ux_mode: 'popup', context: 'signin', itp_support: true });
+      g.accounts.id.initialize({ client_id: clientId, callback: (r) => r?.credential && onToken(r.credential), ux_mode: 'popup', context: 'signin', itp_support: true });
       g.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: 'tr', width: Math.min(400, el.clientWidth || 320) });
     },
     /** Apple'a yönlendirir. Dönüşte API, tarayıcıyı giris.html#apple=<tek kullanımlık kod> adresine gönderir. */
     async startApple() { const { url } = await request('/auth/apple/authorize', { auth: false }); location.assign(url); },
-    /** Tek kullanımlık kodu Apple kimlik token'ına çevirir: { idToken, identity: { email }, profile: { firstName, lastName } } */
+    /** Tek kullanımlık kodu 30 dakikalık kimlik biletine çevirir: { identityTicket, identity: { email }, profile: { firstName, lastName } } */
     appleExchange: (code) => request('/auth/apple/exchange', { method: 'POST', auth: false, body: { code } }),
   };
 

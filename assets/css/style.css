@@ -1084,6 +1084,8 @@ html.acilis-d .site-header { animation: menu-in .9s var(--ease) calc(var(--t0) +
 .auth-google { min-height: 44px; display: grid; justify-items: center; }
 .auth-google > div { width: 100%; }
 .auth-apple { gap: 10px; } .auth-apple svg { width: 18px; height: 18px; }
+.auth-note { font-size: var(--fs-small); color: var(--paper-ink-2); margin: 0; }
+.auth-note:empty { display: none; }
 .auth-msg { min-height: 1.6em; font-size: var(--fs-small); color: var(--paper-ink-2); }
 .auth-msg[data-tone="error"] { color: var(--err-paper); font-weight: 650; }
 .join__panel .btn.auth-apple { margin-top: 0; }

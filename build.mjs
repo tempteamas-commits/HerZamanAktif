@@ -25,6 +25,8 @@ const config = {
   google: env('GOOGLE_CLIENT_ID'),
 };
 if (!/^https?:\/\//.test(config.api)) throw new Error(`API_BASE_URL geçersiz: ${config.api}`);
+// İsteğe bağlı yedek: site Google istemci kimliğini normalde API'den (GET /auth/providers) alır.
+if (config.google && !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(config.google)) throw new Error('GOOGLE_CLIENT_ID bir Google web istemci kimliği değil (<sayı>-<kimlik>.apps.googleusercontent.com)');
 
 // Stil veya script değişince tarayıcı eski kopyayı kullanmasın diye sürüm damgası.
 const version = createHash('md5')
@@ -101,4 +103,4 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
   fs.writeFileSync(path.join(root, file), html);
   console.log('yazıldı:', file);
 }
-console.log('API:', config.api, '| Google girişi:', config.google ? 'açık' : 'yapılandırılmadı');
+console.log('API:', config.api, '| Google istemci kimliği:', config.google ? 'sayfada yedek olarak var' : "API'den alınacak (GET /auth/providers)");

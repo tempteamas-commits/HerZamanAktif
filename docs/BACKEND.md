@@ -9,7 +9,7 @@ Kök `.env` (örnek: `.env.example`) ya da ortam değişkenleri, `node build.mjs
 | Değişken | Açıklama |
 |---|---|
 | `API_BASE_URL` | Örn. `https://api.herzamanaktif.com/api/v1`. Varsayılan `http://localhost:3000/api/v1`. |
-| `GOOGLE_CLIENT_ID` | Google ile giriş düğmesi. Boşsa düğme "henüz açılmadı" der. |
+| `GOOGLE_CLIENT_ID` | Normalde boş. Site, açık giriş yollarını ve Google istemci kimliğini API'den alır (`GET /auth/providers`). Yalnızca API'ye ulaşılamazsa kullanılacak bir yedektir. |
 
 Backend tarafında `CORS_ORIGINS` sitenin adresini, `PUBLIC_APP_URL` sitenin kök adresini içermeli (aktivasyon e-postası, Strava ve Apple dönüşleri bu adrese yönlenir).
 
@@ -23,7 +23,8 @@ Backend tarafında `CORS_ORIGINS` sitenin adresini, `PUBLIC_APP_URL` sitenin kö
 
 - Tokenlar `localStorage` `hza-oturum` anahtarında (`accessToken`, `refreshToken`, `exp`). Google/Apple ID tokenları hiçbir yere yazılmaz.
 - Erişim tokenının süresi dolmak üzereyse ya da istek `401` dönerse **tek** yenileme yapılır. Aynı sayfadaki eşzamanlı istekler aynı yenilemeyi bekler; sekmeler arasında `navigator.locks` kullanılır. Yenileme başarısızsa oturum silinir ve `hza:oturum` olayı yayınlanır.
-- Apple: callback, `giris.html#apple=<kod>` adresine döner; kod `POST /auth/apple/exchange` ile tokenlara çevrilir ve URL temizlenir.
+- Apple: callback, `giris.html#apple=<kod>` adresine döner; kod `POST /auth/apple/exchange` ile 30 dakikalık bir kimlik biletine (`identityTicket`) çevrilir, URL temizlenir. Bilet yalnızca sayfanın belleğinde tutulur ve login/register'da kullanılır.
+- Google ve Apple kurulumu: `backend/AUTH_SETUP.md`.
 - Aktivasyon: e-postadaki `aktiflestir.html#token=…` bağlantısı açılınca token `sessionStorage`'a alınır ve URL'den silinir.
 
 ## Sipariş idempotency

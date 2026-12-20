@@ -6,6 +6,7 @@ import { JwtService } from '@nestjs/jwt';
 import { AppModule } from '../src/app.module';
 import { IDENTITY_VERIFIERS, IdentityVerifier } from '../src/auth/auth.types';
 import { AppleHandoffStore } from '../src/auth/apple-handoff.store';
+import { IdentityTicketService } from '../src/auth/identity-ticket.service';
 
 // Endpoints and behaviours the web UI relies on (see BACKEND_GAPS.md).
 // Identity tokens are faked here only: "<provider>:<subject>:<email>".
@@ -22,6 +23,7 @@ describe('UI integration contract', () => {
   let app: INestApplication;
   let jwt: JwtService;
   let handoff: AppleHandoffStore;
+  let tickets: IdentityTicketService;
   const prisma = new PrismaClient();
   const run = Date.now();
   const http = () => request(app.getHttpServer());
@@ -32,6 +34,7 @@ describe('UI integration contract', () => {
       .compile();
     jwt = module.get(JwtService);
     handoff = module.get(AppleHandoffStore);
+    tickets = module.get(IdentityTicketService);
     app = module.createNestApplication();
     app.setGlobalPrefix('api/v1');
     app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
@@ -98,9 +101,33 @@ describe('UI integration contract', () => {
   });
 
   it('redeems an Apple handoff code exactly once', async () => {
-    const code = await handoff.put({ idToken: 'APPLE:x:y', identity: { email: 'y', emailVerified: true }, profile: {} });
-    await http().post('/api/v1/auth/apple/exchange').send({ code }).expect(201, { idToken: 'APPLE:x:y', identity: { email: 'y', emailVerified: true }, profile: {} });
+    const value = { identityTicket: 't', identity: { email: 'y', emailVerified: true }, profile: {} };
+    const code = await handoff.put(value);
+    await http().post('/api/v1/auth/apple/exchange').send({ code }).expect(201, value);
     await http().post('/api/v1/auth/apple/exchange').send({ code }).expect(401);
+  });
+
+  it('registers and logs in an Apple member with the server-issued identity ticket', async () => {
+    const identityTicket = await tickets.issue({ provider: 'APPLE', subject: `apple-${run}`, email: `apple.${run}.ui.test`, emailVerified: true });
+    await http().post('/api/v1/auth/login').send({ provider: 'APPLE', identityTicket }).expect(404);
+    const { idToken: _unused, ...form } = registration('x');
+    const created = await http().post('/api/v1/auth/register').send({ ...form, provider: 'APPLE', identityTicket }).expect(201);
+    expect(created.body.user.email).toBe(`apple.${run}.ui.test`);
+    await http().post('/api/v1/auth/login').send({ provider: 'APPLE', identityTicket }).expect(201);
+    // A ticket is bound to its provider, is never an access token, and must come alone.
+    await http().post('/api/v1/auth/login').send({ provider: 'GOOGLE', identityTicket }).expect(401);
+    await http().get('/api/v1/me/profile').set('authorization', `Bearer ${identityTicket}`).expect(401);
+    await http().post('/api/v1/auth/login').send({ provider: 'APPLE', identityTicket, idToken: `APPLE:apple-${run}:x` }).expect(400);
+    await http().post('/api/v1/auth/login').send({ provider: 'APPLE' }).expect(400);
+  });
+
+  it('publishes which sign-in methods are open, without secrets', async () => {
+    const { body } = await http().get('/api/v1/auth/providers').expect(200);
+    expect(Object.keys(body).sort()).toEqual(['apple', 'google']);
+    expect(typeof body.google.enabled).toBe('boolean');
+    expect(body.google.enabled ? body.google.clientId : null).toBe(body.google.clientId);
+    expect(Object.keys(body.apple)).toEqual(['enabled']);
+    expect(JSON.stringify(body)).not.toMatch(/BEGIN|PRIVATE|secret|p8/i);
   });
 
   it('sends a cancelled Apple sign-in back to the sign-in page', async () => {

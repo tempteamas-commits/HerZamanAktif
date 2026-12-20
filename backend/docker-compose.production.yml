@@ -1,3 +1,9 @@
+# Production stack. Settings: .env.production (copy .env.production.example; never commit it).
+# The Apple Sign in with Apple key (.p8) is mounted as a Docker secret, read-only, at
+# /run/secrets/apple_auth_key. It is never copied into the image (see .dockerignore).
+#   mkdir -p secrets && cp /secure/place/AuthKey_<KEYID>.p8 secrets/apple_auth_key.p8
+#   sudo chown root:1000 secrets/apple_auth_key.p8 && sudo chmod 0440 secrets/apple_auth_key.p8
+# (uid/gid 1000 is the `node` user the API runs as.)
 services:
   migrate:
     build: { context: ., target: build }
@@ -9,6 +15,10 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env.production
+    environment:
+      NODE_ENV: production
+      APPLE_PRIVATE_KEY_PATH: /run/secrets/apple_auth_key
+    secrets: [apple_auth_key]
     ports: ["3000:3000"]
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -26,4 +36,7 @@ services:
     command: ["redis-server","--appendonly","yes"]
     volumes: [club_redis:/data]
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 10s, timeout: 5s, retries: 10 }
+secrets:
+  apple_auth_key:
+    file: ./secrets/apple_auth_key.p8
 volumes: { club_postgres: {}, club_redis: {} }

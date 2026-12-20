@@ -1,7 +1,16 @@
 node_modules
 dist
 coverage
-.env
 .git
 work
 outputs
+.shots
+# Secrets must never enter the image (the build stage copies the whole folder).
+.env
+.env.*
+!.env.example
+!.env.production.example
+secrets
+*.p8
+*.pem
+*.key

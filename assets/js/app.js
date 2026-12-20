@@ -110,30 +110,42 @@
     const params = new URLSearchParams(location.search);
     const next = safeNext(params.get('sonra')) || 'hesabim.html';
     const steps = (at) => `<ol class="steps" aria-label="Üyelik adımları">${['Hesap', 'Profil', 'Strava bağlantısı', 'Tamamlandı'].map((s, i) => `<li${i === at ? ' aria-current="step"' : ''}${i < at ? ' class="is-done"' : ''}><span>${i + 1}</span>${s}</li>`).join('')}</ol>`;
-    let pending = null; // { provider, idToken, email, profile }
+    let pending = null; // { provider, proof: { idToken } | { identityTicket }, email, profile }
     const msg = (html, tone = 'info') => { const m = $('[data-auth-msg]', authBox); if (m) { m.innerHTML = html; m.dataset.tone = tone; } };
+    const off = (label) => `<button class="btn btn--line-dark btn--block" type="button" disabled>${label}</button>`;
 
     const choose = () => {
       authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}
         <div class="auth-providers">
-          <div class="auth-google" data-google>${HZA.config.googleClientId ? '' : '<button class="btn btn--line-dark btn--block" type="button" disabled>Google ile devam et</button>'}</div>
-          <button class="btn btn--dark btn--block auth-apple" type="button" data-apple><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.12zM13.79 4.97c.72-.87 1.2-2.07 1.07-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.46z"/></svg>Apple ile devam et</button>
+          <div class="auth-google" data-google>${off('Google ile devam et')}</div>
+          <button class="btn btn--dark btn--block auth-apple" type="button" data-apple disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.12zM13.79 4.97c.72-.87 1.2-2.07 1.07-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.46z"/></svg>Apple ile devam et</button>
         </div>
-        <p class="auth-msg" role="status" aria-live="polite" data-auth-msg>${HZA.config.googleClientId ? '' : 'Google girişi bu ortamda henüz yapılandırılmadı.'}</p>`;
-      const g = $('[data-google]', authBox);
-      if (HZA.config.googleClientId) HZA.auth.renderGoogle(g, (t) => withToken('GOOGLE', t)).catch((e) => { g.innerHTML = '<button class="btn btn--line-dark btn--block" type="button" disabled>Google ile devam et</button>'; msg(esc(e.message), 'error'); });
-      $('[data-apple]', authBox).addEventListener('click', (e) => busy(e.currentTarget, () => HZA.auth.startApple().catch((err) => msg(esc(err.message), 'error'))));
+        <p class="auth-note" data-auth-note></p>
+        <p class="auth-msg" role="status" aria-live="polite" data-auth-msg></p>`;
+      const g = $('[data-google]', authBox), apple = $('[data-apple]', authBox);
+      const notes = [];
+      const note = (t) => { notes.push(t); $('[data-auth-note]', authBox).textContent = notes.join(' '); };
+      apple.addEventListener('click', (e) => busy(e.currentTarget, () => HZA.auth.startApple().catch((err) => msg(esc(err.message), 'error'))));
+      // Backend hangi girişleri sunuyorsa onlar açılır. Google istemci kimliği de oradan gelir.
+      HZA.auth.providers().then((pv) => {
+        if (!authBox.contains(g)) return; // ekran bu arada değişti
+        const googleId = pv ? pv.google.clientId : HZA.config.googleClientId;
+        if (googleId) HZA.auth.renderGoogle(g, (t) => withToken('GOOGLE', { idToken: t }, { email: emailOf(t) }), googleId).catch((e) => { g.innerHTML = off('Google ile devam et'); msg(esc(e.message), 'error'); });
+        else note('Google ile giriş henüz açılmadı.');
+        if (!pv || pv.apple.enabled) apple.disabled = false;
+        else note('Apple ile giriş henüz açılmadı.');
+      });
     };
 
     // Google kimlik token'ındaki e-posta yalnızca formda göstermek için okunur; doğrulamayı backend yapar.
     const emailOf = (t) => { try { return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))).email || ''; } catch { return ''; } };
 
-    const withToken = async (provider, idToken, extra = {}) => {
+    const withToken = async (provider, proof, extra = {}) => {
       msg('Giriş yapılıyor…');
       try {
-        const r = await HZA.auth.login(provider, idToken);
+        const r = await HZA.auth.login(provider, proof);
         if (r.registered) { location.replace(next); return; }
-        pending = { provider, idToken, email: extra.email || emailOf(idToken), profile: extra.profile || {} };
+        pending = { provider, proof, email: extra.email || '', profile: extra.profile || {} };
         register();
       } catch (e) { msg(esc(e.message), 'error'); }
     };
@@ -166,12 +178,12 @@
         if (bad.length || !sports.length) { errBox.innerHTML = errorBox({ message: !sports.length && !bad.length ? 'En az bir spor seç.' : 'Lütfen işaretli alanları doldur.' }); (bad[0] || f.querySelector('[name=sports]')).focus(); return; }
         busy(e.submitter, async () => {
           try {
-            await HZA.auth.register({ provider: pending.provider, idToken: pending.idToken, firstName: fd.get('firstName').trim(), lastName: fd.get('lastName').trim(), birthDate: fd.get('birthDate'), phone: fd.get('phone').trim(), city: fd.get('city'), sports });
+            await HZA.auth.register({ provider: pending.provider, ...pending.proof, firstName: fd.get('firstName').trim(), lastName: fd.get('lastName').trim(), birthDate: fd.get('birthDate'), phone: fd.get('phone').trim(), city: fd.get('city'), sports });
             pending = null;
             location.replace(next === 'hesabim.html' ? 'hesabim.html?yeni=1' : next);
           } catch (err) {
             if (err.kind === 'auth') { pending = null; choose(); msg('Giriş süresi doldu. Lütfen hesabınla yeniden devam et.', 'error'); return; }
-            if (/Account already registered/.test(err.message) || err.status === 409 && /zaten üyesin/.test(err.message)) { const t = pending; pending = null; return withToken(t.provider, t.idToken); }
+            if (/Account already registered/.test(err.message) || err.status === 409 && /zaten üyesin/.test(err.message)) { const t = pending; pending = null; return withToken(t.provider, t.proof, { email: t.email, profile: t.profile }); }
             errBox.innerHTML = errorBox(err);
             (err.fields || []).forEach((n) => f.elements[n]?.setAttribute?.('aria-invalid', 'true'));
             errBox.querySelector('[role=alert]')?.focus?.();
@@ -192,7 +204,7 @@
         else {
           msg('Apple hesabın doğrulanıyor…');
           HZA.auth.appleExchange(h.get('apple'))
-            .then((r) => withToken('APPLE', r.idToken, { email: r.identity?.email, profile: r.profile }))
+            .then((r) => withToken('APPLE', { identityTicket: r.identityTicket }, { email: r.identity?.email, profile: r.profile }))
             .catch((e) => msg(esc(e.kind === 'auth' ? 'Apple girişinin süresi doldu. Lütfen tekrar dene.' : e.message), 'error'));
         }
       }

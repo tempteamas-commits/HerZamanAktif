@@ -5,15 +5,24 @@ import { PrismaService } from '../prisma/prisma.service';
 import { IDENTITY_VERIFIERS, IdentityVerifier } from './auth.types';
 import type { SportType } from '@prisma/client';
 import { createHash,randomBytes } from 'crypto';
+import { IdentityTicketService } from './identity-ticket.service';
 
-export type RegisterInput={idToken:string;firstName:string;lastName:string;birthDate:Date;phone:string;city:string;sports:SportType[]};
+/** A sign-in proof: the provider's ID token, or a server-issued identity ticket (Apple web flow). Exactly one. */
+export type IdentityProof={idToken?:string;identityTicket?:string};
+
+export type RegisterInput=IdentityProof&{firstName:string;lastName:string;birthDate:Date;phone:string;city:string;sports:SportType[]};
 @Injectable()
 export class AuthService{
-  constructor(private readonly prisma:PrismaService,private readonly jwt:JwtService,@Inject(IDENTITY_VERIFIERS) private readonly verifiers:IdentityVerifier[]){}
-  async register(provider:'GOOGLE'|'APPLE',input:RegisterInput){
+  constructor(private readonly prisma:PrismaService,private readonly jwt:JwtService,@Inject(IDENTITY_VERIFIERS) private readonly verifiers:IdentityVerifier[],private readonly tickets:IdentityTicketService){}
+  private async identify(provider:'GOOGLE'|'APPLE',proof:IdentityProof){
+    if(!!proof.idToken===!!proof.identityTicket)throw new BadRequestException('Send exactly one of idToken or identityTicket');
+    if(proof.identityTicket)return this.tickets.verify(proof.identityTicket,provider);
     const verifier=this.verifiers.find((v:any)=>v.provider===provider);
     if(!verifier) throw new BadRequestException(`${provider} verifier is not configured`);
-    const identity=await verifier.verify(input.idToken);
+    return verifier.verify(proof.idToken!);
+  }
+  async register(provider:'GOOGLE'|'APPLE',input:RegisterInput){
+    const identity=await this.identify(provider,input);
     if(!identity.emailVerified) throw new UnauthorizedException('Verified email required');
     const age=new Date().getUTCFullYear()-input.birthDate.getUTCFullYear()-((new Date().getUTCMonth()<input.birthDate.getUTCMonth()||new Date().getUTCMonth()===input.birthDate.getUTCMonth()&&new Date().getUTCDate()<input.birthDate.getUTCDate())?1:0);
     if(age<18) throw new BadRequestException('Minimum age is 18');
@@ -25,10 +34,8 @@ export class AuthService{
     catch(error){if(error instanceof Prisma.PrismaClientKnownRequestError&&error.code==='P2002')throw new ConflictException('Email already registered with another sign-in method');throw error;}
     return {...await this.issueSession(user.id),user};
   }
-  async login(provider:'GOOGLE'|'APPLE',idToken:string){
-    const verifier=this.verifiers.find((v:any)=>v.provider===provider);
-    if(!verifier)throw new BadRequestException(`${provider} verifier is not configured`);
-    const identity=await verifier.verify(idToken);
+  async login(provider:'GOOGLE'|'APPLE',proof:IdentityProof|string){
+    const identity=await this.identify(provider,typeof proof==='string'?{idToken:proof}:proof);
     const auth=await this.prisma.authIdentity.findUnique({where:{provider_providerSubject:{provider,providerSubject:identity.subject}},include:{user:true}});
     // 404 is safe here: it needs a provider-signed token for this identity, so it cannot enumerate accounts.
     if(!auth)throw new NotFoundException('Account not registered');
