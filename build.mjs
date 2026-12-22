@@ -23,7 +23,11 @@ const attr = (v) => String(v).replace(/[&"<>]/g, (c) => ({ '&': '&amp;', '"': '&
 const config = {
   api: env('API_BASE_URL', 'http://localhost:3000/api/v1').replace(/\/+$/, ''),
   google: env('GOOGLE_CLIENT_ID'),
+  // Sitenin yayındaki kök adresi (örn. https://herzamanaktif.com). Verilirse paylaşım görseli mutlak adresle yazılır,
+  // canonical, robots.txt ve sitemap.xml üretilir. Boşsa yalnızca göreli paylaşım görseli yazılır.
+  site: env('SITE_URL').replace(/\/+$/, ''),
 };
+if (config.site && !/^https:\/\//.test(config.site)) throw new Error(`SITE_URL https:// ile başlamalı: ${config.site}`);
 if (!/^https?:\/\//.test(config.api)) throw new Error(`API_BASE_URL geçersiz: ${config.api}`);
 // İsteğe bağlı yedek: site Google istemci kimliğini normalde API'den (GET /auth/providers) alır.
 if (config.google && !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(config.google)) throw new Error('GOOGLE_CLIENT_ID bir Google web istemci kimliği değil (<sayı>-<kimlik>.apps.googleusercontent.com)');
@@ -75,6 +79,16 @@ const subHtml = (page) => {
   return `<nav class="subnav" aria-label="${item[1]} sayfaları">${item[2].map(([s, l]) => link(s, l, page)).join('')}</nav>`;
 };
 
+// Fotoğraflara telefon için küçük sürümler eklenir (assets/img/foto/800 ve /1200; üretim: docs/README notu).
+// Kapak fotoğrafı ekranı kaplar; diğerleri telefonda tam, geniş ekranda en fazla yarım genişliktedir.
+const fotoDir = path.join(root, 'assets/img/foto');
+const responsive = (html) => html.replace(/<img\b([^>]*?)\ssrc="assets\/img\/foto\/([a-z0-9-]+)\.webp"([^>]*)>/g, (all, a, name, b) => {
+  if (/srcset=/.test(all) || !fs.existsSync(path.join(fotoDir, '800', `${name}.webp`))) return all;
+  const set = `assets/img/foto/800/${name}.webp 800w, assets/img/foto/1200/${name}.webp 1200w, assets/img/foto/${name}.webp 1800w`;
+  const sizes = /fetchpriority="high"/.test(all) ? '100vw' : /inline-pic/.test(a) ? '160px' : '(max-width: 640px) 100vw, 50vw';
+  return `<img${a} src="assets/img/foto/${name}.webp" srcset="${set}" sizes="${sizes}"${b}>`;
+});
+
 const pagesDir = path.join(root, 'src/pages');
 // Her sayfanın açılış fotoğrafları: bağlantının üstüne gelince önceden indirilir, geçiş boş sayfaya açılmaz.
 const covers = Object.fromEntries(fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).map((f) =>
@@ -85,7 +99,10 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
   if (!m) throw new Error(`${file}: <!--meta {...} --> başlığı yok`);
   const meta = JSON.parse(m[1]);
   const page = file.replace(/\.html$/, '');
-  const body = src.slice(m[0].length).replace(/^/gm, '    ').trimEnd();
+  const body = responsive(src.slice(m[0].length)).replace(/^/gm, '    ').trimEnd();
+  const og = `${config.site ? config.site + '/' : ''}assets/img/paylas/${page}.jpg`;
+  const head = [`<meta property="og:image" content="${attr(og)}">`, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
+    .concat(config.site ? [`<link rel="canonical" href="${attr(config.site + (page === 'index' ? '/' : `/${page}.html`))}">`] : []).join('\n  ');
   const html = layout
     .replaceAll('{{TITLE}}', meta.title)
     .replaceAll('{{DESC}}', meta.desc)
@@ -99,8 +116,14 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
     .replace('{{NAV}}', navHtml(page))
     .replace('{{NAV_MOBILE}}', mobileHtml(page))
     .replace('{{SUBNAV}}', subHtml(page))
+    .replace('{{HEAD}}', head)
     .replace('{{BODY}}', body);
   fs.writeFileSync(path.join(root, file), html);
   console.log('yazıldı:', file);
+}
+if (config.site) {
+  const pages = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html') && !['yonetim.html', 'hesabim.html', 'aktiflestir.html'].includes(f));
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((f) => `  <url><loc>${config.site}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nDisallow: /yonetim.html\nDisallow: /hesabim.html\nDisallow: /aktiflestir.html\nSitemap: ${config.site}/sitemap.xml\n`);
 }
 console.log('API:', config.api, '| Google istemci kimliği:', config.google ? 'sayfada yedek olarak var' : "API'den alınacak (GET /auth/providers)");

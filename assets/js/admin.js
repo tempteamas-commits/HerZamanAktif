@@ -69,7 +69,7 @@
         <h3 class="h3">Puan geçmişi</h3>
         ${table({ label: 'Puan geçmişi', cols: ['Hareket', 'Tarih', 'Puan'] }, u.ledger.map((h) => `<tr>${td('Hareket', esc(L.ledger[h.type]))}${td('Tarih', U.dateTime(h.createdAt))}${td('Puan', U.signed(h.amount))}</tr>`), 'Puan hareketi yok.')}
         <h3 class="h3">Siparişler</h3>
-        ${table({ label: 'Siparişler', cols: ['No', 'Ödül', 'Tarih', 'Durum'] }, u.orders.map((o) => `<tr>${td('No', U.shortId(o.id))}${td('Ödül', esc(o.reward?.name))}${td('Tarih', U.date(o.createdAt))}${td('Durum', U.badge(U.ORD_TONE[o.status], L.order[o.status]))}</tr>`), 'Sipariş yok.')}`;
+        ${table({ label: 'Siparişler', cols: ['No', 'Hediye', 'Tarih', 'Durum'] }, u.orders.map((o) => `<tr>${td('No', U.shortId(o.id))}${td('Hediye', esc(o.reward?.name))}${td('Tarih', U.date(o.createdAt))}${td('Durum', U.badge(U.ORD_TONE[o.status], L.order[o.status]))}</tr>`), 'Sipariş yok.')}`;
     }
     const users = await HZA.admin.users();
     return `<h2 class="display">Kullanıcılar</h2><p class="small muted">Son 200 üye.</p>
@@ -117,9 +117,9 @@
   const siparisler = async () => {
     const list = await HZA.admin.orders();
     return `<h2 class="display">Siparişler</h2><p class="small muted">Son 200 sipariş.</p>
-      ${table({ label: 'Siparişler', cols: ['No', 'Üye', 'Ödül', 'Puan', 'Tarih', 'Teslimat', 'Durum', ''] }, list.map((o) => {
+      ${table({ label: 'Siparişler', cols: ['No', 'Üye', 'Hediye', 'Puan', 'Tarih', 'Teslimat', 'Durum', ''] }, list.map((o) => {
         const s = o.shippingAddress || {}, nx = NEXT[o.status];
-        return `<tr>${td('No', U.shortId(o.id))}${td('Üye', `${esc(o.user?.firstName)} ${esc(o.user?.lastName)}<br><span class="small muted">${esc(o.user?.email)}</span>`)}${td('Ödül', esc(o.reward?.name))}${td('Puan', U.num(o.pointsSpent))}${td('Tarih', U.date(o.createdAt))}
+        return `<tr>${td('No', U.shortId(o.id))}${td('Üye', `${esc(o.user?.firstName)} ${esc(o.user?.lastName)}<br><span class="small muted">${esc(o.user?.email)}</span>`)}${td('Hediye', esc(o.reward?.name))}${td('Puan', U.num(o.pointsSpent))}${td('Tarih', U.date(o.createdAt))}
           ${td('Teslimat', `${esc(s.recipientName)} · ${esc(s.phone)}<br><span class="small muted">${esc(s.line1)}, ${esc(s.district)}/${esc(s.city)} ${esc(s.postalCode || '')}</span>${o.trackingNumber ? `<br><span class="small">${esc(o.cargoCompany)} · ${esc(o.trackingNumber)}</span>` : ''}`)}
           ${td('Durum', U.badge(U.ORD_TONE[o.status], L.order[o.status]))}
           ${td('', !nx ? '' : shipping === o.id ? `<form class="ship" data-ship="${esc(o.id)}" novalidate><div class="field"><label for="k-${esc(o.id)}">Kargo firması</label><input id="k-${esc(o.id)}" name="cargoCompany" required></div><div class="field"><label for="t-${esc(o.id)}">Takip numarası</label><input id="t-${esc(o.id)}" name="trackingNumber" required></div><div class="actions"><button class="btn btn--sm btn--light" type="submit">Kargoya ver</button><button class="btn btn--sm btn--ghost" type="button" data-ship-cancel>Vazgeç</button></div></form>`

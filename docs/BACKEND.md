@@ -9,6 +9,7 @@ Kök `.env` (örnek: `.env.example`) ya da ortam değişkenleri, `node build.mjs
 | Değişken | Açıklama |
 |---|---|
 | `API_BASE_URL` | Örn. `https://api.herzamanaktif.com/api/v1`. Varsayılan `http://localhost:3000/api/v1`. |
+| `SITE_URL` | Sitenin yayındaki kök adresi, örn. `https://herzamanaktif.com`. Verilirse paylaşım görselleri mutlak adresle yazılır; `canonical`, `robots.txt` ve `sitemap.xml` üretilir. |
 | `GOOGLE_CLIENT_ID` | Normalde boş. Site, açık giriş yollarını ve Google istemci kimliğini API'den alır (`GET /auth/providers`). Yalnızca API'ye ulaşılamazsa kullanılacak bir yedektir. |
 
 Backend tarafında `CORS_ORIGINS` sitenin adresini, `PUBLIC_APP_URL` sitenin kök adresini içermeli (aktivasyon e-postası, Strava ve Apple dönüşleri bu adrese yönlenir).
@@ -60,3 +61,9 @@ node build.mjs && python3 serve.py
 ```
 
 Bu sunucuda kimlik tokenı `GOOGLE:<sub>:<eposta>` biçimindedir. Eksik endpoint'ler ve kararlar: `backend/BACKEND_GAPS.md`.
+
+## Arayüz dili
+
+Ziyaretçinin gördüğü metinlerde **"hediye"** kullanılır, "ödül" kullanılmaz (API alan adları `reward` olarak kalabilir). Hitap "sen".
+
+Sunucuya ulaşılamazsa (ağ hatası, zaman aşımı, 5xx) mağaza ve ana sayfa, herzamanaktif.com'daki mevcut hediyeleri puansız **örnek katalog** olarak gösterir (`app.js`, `ORNEK`); sipariş açılmaz.

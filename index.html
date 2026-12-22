@@ -12,11 +12,15 @@
   <meta property="og:description" content="Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç. Koşu, bisiklet, padel ve fitness için bir yaşam kulübü.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="assets/img/paylas/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=1654f629">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=6895b950">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -108,7 +112,7 @@
     
     <section class="hero-c" data-enter aria-labelledby="hero-baslik">
       <div class="hero-c__frame">
-        <img class="fill settle" src="assets/img/foto/kordon-ikili-kosu.webp" alt="Kordon'da yan yana koşan iki kişi" fetchpriority="high">
+        <img class="fill settle" src="assets/img/foto/kordon-ikili-kosu.webp" srcset="assets/img/foto/800/kordon-ikili-kosu.webp 800w, assets/img/foto/1200/kordon-ikili-kosu.webp 1200w, assets/img/foto/kordon-ikili-kosu.webp 1800w" sizes="100vw" alt="Kordon'da yan yana koşan iki kişi" fetchpriority="high">
         <div class="hero-c__copy">
           <h1 id="hero-baslik" class="display rise" style="--d:1"><span>Birlikte</span><span>daha ileri<span class="slash">/</span></span></h1>
           <p class="lead rise" style="--d:2"><strong>Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</strong> Koşu, bisiklet, padel ve fitness için bir kulüp.</p>
@@ -121,6 +125,7 @@
           <ul class="sports-row" aria-label="Sporlar">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m6 21 3.5-6 3 2.5V22M9.5 15l1.5-5.5 4 2 2.5 3M11 9.5 8 11l-2 3"/></svg>Koşu</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9 12 16.5h-6.5M14 6h2.5"/></svg>Bisiklet</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a6 6 0 0 1 0 8.5 6 6 0 0 1-8.5-8.5 6 6 0 0 1 8.5 0ZM7.4 12.6 3 17l1.5 1.5 4.4-4.4"/><circle cx="18.5" cy="18" r="2"/></svg>Padel</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>Fitness</li>
           </ul>
           <p>Sporu, sosyalleşmeyi ve düzenli hareketi bir araya getiren yaşam kulübü.</p>
@@ -136,9 +141,10 @@
           <a class="btn btn--dark" href="nasil-calisir.html">Adımlara git</a>
         </div>
         <ol class="steps3">
-          <li><h3>Spor yap</h3><p>Google ya da Apple ile üye ol, Strava hesabını bağla ve uygun aktiviteni tamamla.</p></li>
-          <li><h3>Puan topla</h3><p>Hareket süresi 30 dakikayı aşan uygun aktivite e-postana 1 puanlık hak getirir. Hakkını yedi gün içinde aktifleştir.</p></li>
-          <li><h3>Hediyeni seç</h3><p>Puanının yettiği ödülü al, adresine gelsin.</p></li>
+          <li><h3>Strava’yı bağla, sporunu yap</h3><p>Google ya da Apple ile üye ol, Strava hesabını bağla. Koşu, bisiklet, padel ve fitness aktivitelerin kendiliğinden gelir.</p></li>
+          <li><h3>Hak e-postası gelir</h3><p>Hareket süresi 30 dakikayı aşan aktivite için e-postana 1 puanlık hak gelir. Günde en fazla iki aktivite sayılır.</p></li>
+          <li><h3>Yedi gün içinde aktifleştir</h3><p>E-postadaki bağlantıyı açtığında hak, Aktif Puan olarak bakiyene eklenir.</p></li>
+          <li><h3>Hediyeni seç</h3><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></li>
         </ol>
       </div>
     </section>
@@ -154,10 +160,10 @@
     </section>
     
     <section class="spot" aria-labelledby="h-puan">
-      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/park-barfiks.webp" alt="Parktaki barda barfiks çeken bir adam" loading="lazy"></div>
+      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/park-barfiks.webp" srcset="assets/img/foto/800/park-barfiks.webp 800w, assets/img/foto/1200/park-barfiks.webp 1200w, assets/img/foto/park-barfiks.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Parktaki barda barfiks çeken bir adam" loading="lazy"></div>
       <div class="spot__text">
-        <h2 id="h-puan" class="display display--1">Puan topla</h2>
-        <p class="lead">Strava’dan gelen uygun aktiviten 1 puanlık hak olur. E-postandaki bağlantıyla hakkını yedi gün içinde aktifleştirdiğinde puan bakiyene eklenir.</p>
+        <h2 id="h-puan" class="display display--1">Puanın hep gözünün önünde</h2>
+        <p class="lead">Hangi aktivitenin sayıldığını, aktifleştirme bekleyen haklarını ve bakiyeni Hesabım’da görürsün. Kuralların tamamı tek sayfada.</p>
         <a class="btn btn--primary" href="puan-topla.html">Kurallara git</a>
       </div>
     </section>
@@ -165,7 +171,7 @@
     <section class="section" aria-labelledby="tempo-baslik">
       <div class="wrap">
         <h2 id="tempo-baslik" class="inline-statement">
-          <b>Herkesin bir temposu var.</b> Kimi sabah erkenden koşar, <span class="inline-pic"><img src="assets/img/foto/sirt-kosu.webp" alt="" loading="lazy"></span> kimi hafta sonu pedal çevirir, <span class="inline-pic"><img src="assets/img/foto/kordon-mola.webp" alt="" loading="lazy"></span> kimi salonda kendi rekorunu kovalar. <span class="inline-pic"><img src="assets/img/foto/kettlebell-eller.webp" alt="" loading="lazy"></span> <b>Burada hepsine yer var.</b>
+          <b>Herkesin bir temposu var.</b> Kimi sabah erkenden koşar, <span class="inline-pic"><img src="assets/img/foto/sahil-sprint.webp" srcset="assets/img/foto/800/sahil-sprint.webp 800w, assets/img/foto/1200/sahil-sprint.webp 1200w, assets/img/foto/sahil-sprint.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy"></span> kimi hafta sonu pedal çevirir, <span class="inline-pic"><img src="assets/img/foto/kordon-mola.webp" srcset="assets/img/foto/800/kordon-mola.webp 800w, assets/img/foto/1200/kordon-mola.webp 1200w, assets/img/foto/kordon-mola.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy"></span> kimi salonda kendi rekorunu kovalar. <span class="inline-pic"><img src="assets/img/foto/kettlebell-eller.webp" srcset="assets/img/foto/800/kettlebell-eller.webp 800w, assets/img/foto/1200/kettlebell-eller.webp 1200w, assets/img/foto/kettlebell-eller.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy"></span> <b>Burada hepsine yer var.</b>
         </h2>
       </div>
     </section>
@@ -181,34 +187,37 @@
         </div>
     
         <div class="tabpanel" role="tabpanel" id="panel-kosu" aria-labelledby="tab-kosu">
-          <div class="p-card"><img class="fill" src="assets/img/foto/kosu-adim.webp" alt="Sahil yolunda koşan birinin bacakları" loading="lazy"><h3 class="p-card__text">Yol koşusu</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/sokak-tepeden.webp" alt="Ağaçlı bir caddede koşan biri, yukarıdan" loading="lazy"><h3 class="p-card__text">Şehir koşusu</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/cam-patika.webp" alt="Körfeze bakan çamlık patikada yokuş koşan bir kadın" loading="lazy"><h3 class="p-card__text">Patika koşusu</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/merdiven.webp" alt="Taş merdivenleri koşarak çıkan birinin bacakları" loading="lazy"><h3 class="p-card__text">Merdiven antrenmanı</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/kosu-adim.webp" srcset="assets/img/foto/800/kosu-adim.webp 800w, assets/img/foto/1200/kosu-adim.webp 1200w, assets/img/foto/kosu-adim.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Sahil yolunda koşan birinin bacakları" loading="lazy"><h3 class="p-card__text">Yol koşusu</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/sokak-tepeden.webp" srcset="assets/img/foto/800/sokak-tepeden.webp 800w, assets/img/foto/1200/sokak-tepeden.webp 1200w, assets/img/foto/sokak-tepeden.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Ağaçlı bir caddede koşan biri, yukarıdan" loading="lazy"><h3 class="p-card__text">Şehir koşusu</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/cam-patika.webp" srcset="assets/img/foto/800/cam-patika.webp 800w, assets/img/foto/1200/cam-patika.webp 1200w, assets/img/foto/cam-patika.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Körfeze bakan çamlık patikada yokuş koşan bir kadın" loading="lazy"><h3 class="p-card__text">Patika koşusu</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/merdiven.webp" srcset="assets/img/foto/800/merdiven.webp 800w, assets/img/foto/1200/merdiven.webp 1200w, assets/img/foto/merdiven.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Taş merdivenleri koşarak çıkan birinin bacakları" loading="lazy"><h3 class="p-card__text">Merdiven antrenmanı</h3></div>
         </div>
     
         <div class="tabpanel" role="tabpanel" id="panel-bisiklet" aria-labelledby="tab-bisiklet" hidden>
-          <div class="p-card"><img class="fill" src="assets/img/foto/bisiklet-kopru.webp" alt="Sahil bisiklet yolunda sıra halinde dört bisikletçi, yukarıdan" loading="lazy"><h3 class="p-card__text">Grup sürüşü</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/bostanli-bisiklet.webp" alt="Sahil bisiklet yolunda pedal çeviren bir kadın" loading="lazy"><h3 class="p-card__text">Sahil sürüşü</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/kordon-mola.webp" alt="Bisikletini taş duvara yaslayıp su içen bir bisikletçi" loading="lazy"><h3 class="p-card__text">Şehir içi sürüş</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/cam-yokus-bisiklet.webp" alt="Çam ormanındaki yokuşu ayakta çıkan bir bisikletçi" loading="lazy"><h3 class="p-card__text">Salon bisikleti</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/bisiklet-kopru.webp" srcset="assets/img/foto/800/bisiklet-kopru.webp 800w, assets/img/foto/1200/bisiklet-kopru.webp 1200w, assets/img/foto/bisiklet-kopru.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Sahil bisiklet yolunda sıra halinde dört bisikletçi, yukarıdan" loading="lazy"><h3 class="p-card__text">Grup sürüşü</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/bostanli-bisiklet.webp" srcset="assets/img/foto/800/bostanli-bisiklet.webp 800w, assets/img/foto/1200/bostanli-bisiklet.webp 1200w, assets/img/foto/bostanli-bisiklet.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Sahil bisiklet yolunda pedal çeviren bir kadın" loading="lazy"><h3 class="p-card__text">Sahil sürüşü</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/kordon-mola.webp" srcset="assets/img/foto/800/kordon-mola.webp 800w, assets/img/foto/1200/kordon-mola.webp 1200w, assets/img/foto/kordon-mola.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Bisikletini taş duvara yaslayıp su içen bir bisikletçi" loading="lazy"><h3 class="p-card__text">Şehir içi sürüş</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/cam-yokus-bisiklet.webp" srcset="assets/img/foto/800/cam-yokus-bisiklet.webp 800w, assets/img/foto/1200/cam-yokus-bisiklet.webp 1200w, assets/img/foto/cam-yokus-bisiklet.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Çam ormanındaki yokuşu ayakta çıkan bir bisikletçi" loading="lazy"><h3 class="p-card__text">Yokuş sürüşü</h3></div>
         </div>
     
-        <div class="tabpanel tabpanel--note" role="tabpanel" id="panel-padel" aria-labelledby="tab-padel" hidden>
-          <p class="lead">Padel maçların da sayılır. Bu bölümün fotoğrafları kulübün kendi çekimleriyle eklenecek.</p>
+        <div class="tabpanel" role="tabpanel" id="panel-padel" aria-labelledby="tab-padel" hidden>
+          <div class="p-card"><img class="fill" src="assets/img/foto/padel-smac.webp" srcset="assets/img/foto/800/padel-smac.webp 800w, assets/img/foto/1200/padel-smac.webp 1200w, assets/img/foto/padel-smac.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Açık hava padel kortunda smaç atan bir kadın, alttan" loading="lazy"><h3 class="p-card__text">Smaç</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/padel-havadan.webp" srcset="assets/img/foto/800/padel-havadan.webp 800w, assets/img/foto/1200/padel-havadan.webp 1200w, assets/img/foto/padel-havadan.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Çamların yanındaki padel kortunda çiftler maçı, yukarıdan" loading="lazy"><h3 class="p-card__text">Çiftler maçı</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/padel-kayis.webp" srcset="assets/img/foto/800/padel-kayis.webp 800w, assets/img/foto/1200/padel-kayis.webp 1200w, assets/img/foto/padel-kayis.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Padel kortunda topa uzanan bir oyuncunun bacakları ve raketi" loading="lazy"><h3 class="p-card__text">Savunma</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/padel-vole.webp" srcset="assets/img/foto/800/padel-vole.webp 800w, assets/img/foto/1200/padel-vole.webp 1200w, assets/img/foto/padel-vole.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Denize bakan padel kortunda filede vole yapan bir kadın, arkadan" loading="lazy"><h3 class="p-card__text">Filede vole</h3></div>
         </div>
     
         <div class="tabpanel" role="tabpanel" id="panel-fitness" aria-labelledby="tab-fitness" hidden>
-          <div class="p-card"><img class="fill" src="assets/img/foto/kettlebell-salinim.webp" alt="Çimde kettlebell sallayan bir kadın" loading="lazy"><h3 class="p-card__text">Ağırlık</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/sahil-halat.webp" alt="Deniz kenarındaki çimde savaş halatı çalışan bir adam" loading="lazy"><h3 class="p-card__text">Kondisyon</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/barfiks-alttan.webp" alt="Barfiks çeken bir adam, tam alttan" loading="lazy"><h3 class="p-card__text">Barfiks</h3></div>
-          <div class="p-card"><img class="fill" src="assets/img/foto/kordon-sinav.webp" alt="Kordon çiminde şınav çeken bir kadın" loading="lazy"><h3 class="p-card__text">Şınav</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/kettlebell-salinim.webp" srcset="assets/img/foto/800/kettlebell-salinim.webp 800w, assets/img/foto/1200/kettlebell-salinim.webp 1200w, assets/img/foto/kettlebell-salinim.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Çimde kettlebell sallayan bir kadın" loading="lazy"><h3 class="p-card__text">Ağırlık</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/sahil-halat.webp" srcset="assets/img/foto/800/sahil-halat.webp 800w, assets/img/foto/1200/sahil-halat.webp 1200w, assets/img/foto/sahil-halat.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Deniz kenarındaki çimde savaş halatı çalışan bir adam" loading="lazy"><h3 class="p-card__text">Kondisyon</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/barfiks-alttan.webp" srcset="assets/img/foto/800/barfiks-alttan.webp 800w, assets/img/foto/1200/barfiks-alttan.webp 1200w, assets/img/foto/barfiks-alttan.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Barfiks çeken bir adam, tam alttan" loading="lazy"><h3 class="p-card__text">Barfiks</h3></div>
+          <div class="p-card"><img class="fill" src="assets/img/foto/kordon-sinav.webp" srcset="assets/img/foto/800/kordon-sinav.webp 800w, assets/img/foto/1200/kordon-sinav.webp 1200w, assets/img/foto/kordon-sinav.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Kordon çiminde şınav çeken bir kadın" loading="lazy"><h3 class="p-card__text">Şınav</h3></div>
         </div>
       </div>
     </section>
     
     <section class="spot spot--flip" aria-labelledby="h-etkin">
-      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/cember-esneme.webp" alt="Koşu sonrası çimde çember olup esneyen bir grup, yukarıdan" loading="lazy"></div>
+      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/cember-esneme.webp" srcset="assets/img/foto/800/cember-esneme.webp 800w, assets/img/foto/1200/cember-esneme.webp 1200w, assets/img/foto/cember-esneme.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Koşu sonrası çimde çember olup esneyen bir grup, yukarıdan" loading="lazy"></div>
       <div class="spot__text">
         <h2 id="h-etkin" class="display display--1">Etkinlikler</h2>
         <p class="lead">Grup koşuları, bisiklet sürüşleri ve antrenman buluşmaları planlıyoruz. İlk tarih belli olunca duyuracağız.</p>
@@ -263,7 +272,7 @@
           <div>
             <p class="site-footer__label">Kulüp</p>
             <ul>
-              <li><a class="link" href="kulup.html">Hakkımızda</a></li>
+              <li><a class="link" href="kulup.html">Kulüp</a></li>
               <li><a class="link" href="etkinlikler.html">Etkinlikler</a></li>
               <li><a class="link" href="sss.html">Sık sorulanlar</a></li>
             </ul>
@@ -286,18 +295,18 @@
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 HerZamanAktif</p>
-        <p>Fotoğraflar geçici örnek görsellerdir; kulübün kendi fotoğraflarıyla değiştirilecek.</p>
+        <p>Fotoğraflar yapay zekâyla üretilmiş örnek görsellerdir; kulübün kendi çekimleriyle değiştirilecek.</p>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=1654f629" defer></script>
-  <script src="assets/js/api.js?v=1654f629" defer></script>
-  <script src="assets/js/app.js?v=1654f629" defer></script>
-  <script src="assets/js/admin.js?v=1654f629" defer></script>
-  <script src="assets/js/motion.js?v=1654f629" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6895b950" defer></script>
+  <script src="assets/js/api.js?v=6895b950" defer></script>
+  <script src="assets/js/app.js?v=6895b950" defer></script>
+  <script src="assets/js/admin.js?v=6895b950" defer></script>
+  <script src="assets/js/motion.js?v=6895b950" defer></script>
 </body>
 </html>

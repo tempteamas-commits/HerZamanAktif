@@ -39,7 +39,7 @@
 
   /* Telefon: alttaki düğme, sayfanın kendi "Kulübe katıl" düğmesi görünürken çekilir */
   const stick = $('[data-stick]');
-  const ownCtas = $$('main a.btn[href="katil.html"]');
+  const ownCtas = [...$$('main a.btn[href="katil.html"]'), ...$$('.site-footer')];
   if (stick) {
     const update = () => stick.classList.toggle('is-away', ownCtas.some((a) => { const r = a.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }));
     addEventListener('scroll', update, { passive: true });

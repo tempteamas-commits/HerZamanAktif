@@ -22,7 +22,7 @@
       NO_LONGER_ELIGIBLE: 'Aktivite güncellendi ve artık koşulları sağlamıyor.',
     },
     order: { RECEIVED: 'Sipariş alındı', PREPARING: 'Hazırlanıyor', SHIPPED: 'Kargoya verildi', DELIVERED: 'Teslim edildi', CANCELLED: 'İptal edildi' },
-    ledger: { ACTIVITY_EARN: 'Aktivite puanı', ORDER_SPEND: 'Ödül siparişi', ORDER_REFUND: 'Sipariş iptal iadesi', ACTIVITY_REVERSAL: 'Aktivite düzeltmesi' },
+    ledger: { ACTIVITY_EARN: 'Aktivite puanı', ORDER_SPEND: 'Hediye siparişi', ORDER_REFUND: 'Sipariş iptal iadesi', ACTIVITY_REVERSAL: 'Aktivite düzeltmesi' },
     userStatus: { ACTIVE: 'Aktif', SUSPENDED: 'Askıya alındı', CLOSED: 'Kapatıldı' },
     rewardStatus: { ACTIVE: 'Yayında', INACTIVE: 'Yayında değil', REMOVED: 'Kaldırıldı' },
     role: { SUPER_ADMIN: 'Süper yönetici', USER_MANAGER: 'Kullanıcı yönetimi', PRODUCT_MANAGER: 'Ürün yönetimi', ORDER_MANAGER: 'Sipariş yönetimi', ANALYST: 'Analiz' },
@@ -33,7 +33,7 @@
   /* ---------- Hatalar ---------- */
   // Backend'in teknik mesajı kullanıcıya gösterilmez; durum koduna ve bilinen mesajlara göre Türkçe metin üretilir.
   const KNOWN = [
-    [/Insufficient points/i, 'Bu ödül için yeterli puanın bulunmuyor.'],
+    [/Insufficient points/i, 'Bu hediye için yeterli puanın bulunmuyor.'],
     [/Minimum age is 18/i, 'Üyelik için 18 yaşını doldurmuş olman gerekiyor.'],
     [/Address used by an order/i, 'Bu adres bir siparişte kullanıldığı için silinemiyor. Bilgilerini düzenleyebilirsin.'],
     [/Shipped orders cannot be cancelled/i, 'Kargoya verilen sipariş iptal edilemez.'],
@@ -53,7 +53,7 @@
     [/Cannot remove the last Super Admin/i, 'Son süper yöneticinin yetkisi kaldırılamaz.'],
     [/Cargo company and tracking number/i, 'Kargoya vermek için kargo firması ve takip numarası gerekli.'],
     [/Order cannot move from/i, 'Sipariş bu duruma geçirilemiyor. Liste yenilendi, tekrar bak.'],
-    [/Reward not found/i, 'Bu ödül artık mağazada değil.'],
+    [/Reward not found/i, 'Bu hediye artık mağazada değil.'],
     [/Order not found/i, 'Sipariş bulunamadı.'],
     [/Address not found/i, 'Adres bulunamadı.'],
     [/(STRAVA_[A-Z_]+|DATA_ENCRYPTION_KEY) .*not configured/i, 'Strava bağlantısı henüz açılmadı.'],
@@ -79,7 +79,7 @@
     constructor({ status = 0, kind, detail = '', requestId = '' }) {
       const text = [].concat(detail).join(' ');
       const known = KNOWN.find(([re]) => re.test(text));
-      super(kind === 'network' ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.'
+      super(kind === 'network' ? (typeof navigator !== 'undefined' && navigator.onLine === false ? 'İnternet bağlantın yok gibi görünüyor. Bağlanınca tekrar dene.' : 'Şu anda sunucumuza ulaşamıyoruz. Birazdan tekrar dene.')
         : kind === 'timeout' ? 'Sunucu zamanında yanıt vermedi. Lütfen tekrar dene.'
         : known ? known[1] : byStatus(status));
       this.name = 'HzaError';
@@ -257,7 +257,7 @@
     async activate(token) { const r = await request('/me/points/activate', { method: 'POST', body: { token } }); changed('puan'); return r; },
   };
 
-  /* ---------- Ödüller (herkese açık) ---------- */
+  /* ---------- Hediyeler (herkese açık) ---------- */
   const rewards = {
     list: () => once('rewards', () => request('/rewards', { auth: false })),
     get: (id) => request(`/rewards/${encodeURIComponent(id)}`, { auth: false }),

@@ -487,5 +487,53 @@
    "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
   },
   "surum": 2
+ },
+ {
+  "name": "padel-smac",
+  "surum": 1,
+  "not": "Açık hava padel kortu, alttan smaç; kadın, gri tişört, çamlar",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "padel-havadan",
+  "surum": 1,
+  "not": "Padel kortu tam tepeden, dört oyuncu, sert gölgeler",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "padel-kayis",
+  "surum": 1,
+  "not": "Ayak bileği hizası, topa uzanan bacaklar ve raket; üst %18 kırpıldı",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "padel-vole",
+  "surum": 1,
+  "not": "Denize bakan kortta filede vole, arkadan",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
  }
 ]

@@ -109,7 +109,7 @@
     const tl = once(s, 'top 75%');
     const cells = $$(':scope > div', s);
     tl.fromTo(cells, { clipPath: SHUT }, { clipPath: OPEN, duration: 1.1, ease: 'expo.inOut', stagger: 0.3, clearProps: 'clipPath' }, 0);
-    cells.forEach((c, i) => { const d = $('dd', c); count(d, Number(d.textContent), tl, 0.5 + i * 0.35); });
+    cells.forEach((c, i) => { const d = $('dd', c); const v = d.textContent.trim(); if (/^\d+$/.test(v)) count(d, Number(v), tl, 0.5 + i * 0.35); });
   });
   const total = $('[data-total]');
   if (total && !gecisli) {

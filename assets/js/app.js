@@ -36,6 +36,18 @@
   const placeholder = `<span class="ph" aria-hidden="true"><img src="assets/brand/amblem-siyah.png" alt=""></span>`;
   const rewardPic = (r, w = 600, h = 500) => (r?.imageUrl ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.name)}" loading="lazy" width="${w}" height="${h}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph'}))">` : placeholder);
 
+  // Sunucuya ulaşılamazsa (önizleme, bakım) herzamanaktif.com'daki mevcut hediyeler örnek olarak gösterilir.
+  // Puan değerleri yeni kurallarla belirlenecek; bu yüzden puan yazılmaz ve sipariş açılmaz.
+  const ORNEK = [
+    ['corap-seti', 'Spor Çorap Seti', null], ['havlu', 'Mikrofiber Spor Havlusu', null],
+    ['matara', 'Termal Spor Matara', 'CYCLING'], ['bel-cantasi', 'Koşu Bel Çantası', 'RUNNING'],
+    ['kosu-yelegi', 'Koşu Yeleği', 'RUNNING'], ['bisiklet-kaski', 'Aero Bisiklet Kaskı', 'CYCLING'],
+    ['dambil', 'Ayarlanabilir Dambıl', 'FITNESS'], ['spor-bileklik', 'Akıllı Spor Bileklik', 'FITNESS'],
+  ].map(([id, name, sp]) => ({ id, name, sport: sp, imageUrl: `assets/img/hediye/${id}.webp` }));
+  const offline = (e) => ['network', 'timeout', 'server'].includes(e?.kind);
+  const ornekNot = '<li class="gifts__note" role="note"><strong>Örnek katalog.</strong> Mağazaya şu anda ulaşamıyoruz; kulübün mevcut hediyelerinden örnekler gösteriliyor. Puan değerleri yakında. <button class="link" type="button" data-retry>Yeniden dene</button></li>';
+  const ornekKart = (r) => `<li class="gift gift--ornek"><div class="gift__pic">${rewardPic(r)}</div><div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points">${r.sport ? esc(sport(r.sport)) + ' · ' : ''}Puan değeri yakında</p></div></li>`;
+
   // Canlı bildirim alanı: işlem sonuçları ekran okuyucuya duyurulur.
   const live = (() => { const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.append(el); let t; return (text, tone = 'ok') => { el.textContent = text; el.dataset.tone = tone; el.classList.add('is-on'); clearTimeout(t); t = setTimeout(() => el.classList.remove('is-on'), 5000); }; })();
 
@@ -233,15 +245,15 @@
     if (!list.length) grid.innerHTML = Array.from({ length: 4 }, () => '<li class="gift gift--skel" aria-hidden="true"><div class="gift__pic"></div><div class="gift__text"><i></i><i></i></div></li>').join('');
     try {
       const [rewards, m] = await Promise.all([HZA.rewards.list(), memberState()]);
-      list = rewards;
+      list = rewards; $('[data-sort]').disabled = false;
       bal.innerHTML = m.kind === 'member' ? `Bakiyen <strong class="${m.balance < 0 ? 'is-negative' : ''}">${num(m.balance)} Aktif Puan</strong>`
         : m.kind === 'onboarding' ? '<a class="link" href="hesabim.html">Sipariş için üyeliğini tamamla</a>'
         : `<a class="link" href="${loginHref('hediyeler.html')}">Giriş yap</a> ya da <a class="link" href="katil.html">kulübe katıl</a>`;
       const dir = $('[data-sort]').value === 'azalan' ? -1 : 1;
       const shownList = rewards.filter((r) => sportFilter === 'ALL' || r.sport === sportFilter).sort((a, b) => (a.pointsCost - b.pointsCost) * dir);
-      count.textContent = `${shownList.length} ödül`;
-      if (!rewards.length) { grid.innerHTML = '<li class="empty">Ödül kataloğu hazırlanıyor. Yakında burada olacak.</li>'; return; }
-      if (!shownList.length) { grid.innerHTML = '<li class="empty">Bu sporda henüz ödül yok. Başka bir spor seç.</li>'; return; }
+      count.textContent = `${shownList.length} hediye`;
+      if (!rewards.length) { grid.innerHTML = '<li class="empty">Hediye kataloğu hazırlanıyor. Yakında burada olacak.</li>'; return; }
+      if (!shownList.length) { grid.innerHTML = '<li class="empty">Bu sporda henüz hediye yok. Başka bir spor seç.</li>'; return; }
       grid.innerHTML = shownList.map((r) => {
         const short = m.kind === 'member' && m.balance < r.pointsCost;
         const label = m.kind !== 'member' ? 'İncele' : short ? `${num(r.pointsCost - m.balance)} puan daha` : 'Puanla al';
@@ -252,6 +264,13 @@
         </li>`;
       }).join('');
     } catch (e) {
+      if (offline(e)) {
+        const shown = ORNEK.filter((r) => sportFilter === 'ALL' || r.sport === sportFilter);
+        count.textContent = `${shown.length} örnek hediye`;
+        bal.textContent = ''; $('[data-sort]').disabled = true;
+        grid.innerHTML = ornekNot + (shown.length ? shown.map(ornekKart).join('') : '<li class="empty">Bu sporda örnek hediye yok. Başka bir spor seç.</li>');
+        return;
+      }
       count.textContent = '';
       grid.innerHTML = `<li class="empty">${errorBox(e, true)}</li>`;
     } finally { grid.removeAttribute('aria-busy'); }
@@ -281,7 +300,7 @@
     let m;
     try { m = await memberState(); } catch (e) { dialog.innerHTML = shell(r, `${intro(r)}${errorBox(e)}`); return; }
     if (m.kind === 'guest') {
-      dialog.innerHTML = shell(r, `${intro(r)}<p>Ödül kataloğu herkese açık. Sipariş vermek için üye olman gerekiyor.</p>
+      dialog.innerHTML = shell(r, `${intro(r)}<p>Hediye kataloğu herkese açık. Sipariş vermek için üye olman gerekiyor.</p>
         <div class="claim__actions"><a class="btn btn--dark" href="katil.html?sonra=${encodeURIComponent(`hediyeler.html?hediye=${r.id}`)}">Üye ol</a><a class="btn btn--line-dark" href="${loginHref(`hediyeler.html?hediye=${r.id}`)}">Giriş yap</a></div>`);
       return;
     }
@@ -291,7 +310,7 @@
     }
     if (m.balance < r.pointsCost) {
       dialog.innerHTML = shell(r, `${intro(r)}<div class="bar" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, (m.balance / r.pointsCost) * 100))}%"></i></div>
-        <p>Bu ödül için yeterli puanın bulunmuyor. Bakiyen <strong>${num(m.balance)}</strong>, gereken <strong>${num(r.pointsCost)}</strong> puan.</p>
+        <p>Bu hediye için yeterli puanın bulunmuyor. Bakiyen <strong>${num(m.balance)}</strong>, gereken <strong>${num(r.pointsCost)}</strong> puan.</p>
         <div class="claim__actions"><a class="btn btn--dark" href="puan-topla.html">Puan nasıl kazanılır?</a></div>`);
       return;
     }
@@ -327,7 +346,7 @@
     const summary = (a, error) => {
       dialog.innerHTML = shell(r, `<h2 id="claim-title" tabindex="-1">Sipariş özeti</h2>
         <dl class="kv">
-          <div><dt>Ödül</dt><dd>${esc(r.name)}</dd></div>
+          <div><dt>Hediye</dt><dd>${esc(r.name)}</dd></div>
           <div><dt>Puan bedeli</dt><dd>${num(r.pointsCost)}</dd></div>
           <div><dt>Mevcut bakiye</dt><dd>${num(m.balance)}</dd></div>
           <div><dt>İşlem sonrası tahmini bakiye</dt><dd><strong>${num(m.balance - r.pointsCost)}</strong></dd></div>
@@ -395,7 +414,7 @@
     }));
   }
 
-  /* ---------- Seçili ödüller (ana sayfa, puan topla) ---------- */
+  /* ---------- Seçili hediyeler (ana sayfa, puan topla) ---------- */
   const drawFeatured = async () => {
     const box = $('[data-featured]');
     if (!box) return;
@@ -403,8 +422,11 @@
       const all = (await HZA.rewards.list()).slice().sort((a, b) => a.pointsCost - b.pointsCost).slice(0, 4);
       box.innerHTML = all.length ? all.map((r) => `<li><a class="gift" href="hediyeler.html?hediye=${encodeURIComponent(r.id)}"><div class="gift__pic">${rewardPic({ ...r, name: '' }, 600, 550)}</div>
         <div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points"><strong>${num(r.pointsCost)}</strong> Aktif Puan</p></div></a></li>`).join('')
-        : '<li class="empty">Ödül kataloğu hazırlanıyor. Yakında burada olacak.</li>';
-    } catch { box.innerHTML = '<li class="empty">Ödüller şu anda yüklenemedi. <a class="link" href="hediyeler.html">Mağazaya git</a></li>'; }
+        : '<li class="empty">Hediye kataloğu hazırlanıyor. Yakında burada olacak.</li>';
+    } catch {
+      box.innerHTML = ORNEK.slice(2, 6).map((r) => `<li><a class="gift" href="hediyeler.html#magaza"><div class="gift__pic">${rewardPic({ ...r, name: '' }, 600, 550)}</div>
+        <div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points">Puan değeri yakında</p></div></a></li>`).join('');
+    }
   };
 
   /* =====================================================================
@@ -494,7 +516,7 @@
     return `<li class="order">
       <div class="order__pic">${o.reward?.imageUrl ? `<img src="${esc(o.reward.imageUrl)}" alt="" width="72" height="60" loading="lazy">` : placeholder}</div>
       <div class="order__main">
-        <h3>${esc(o.reward?.name || 'Ödül')}</h3>
+        <h3>${esc(o.reward?.name || 'Hediye')}</h3>
         <p>No ${shortId(o.id)} · ${date(o.createdAt)} · ${num(o.pointsSpent)} puan</p>
         ${timeline(o)}
         ${o.cargoCompany || o.trackingNumber ? `<p class="small">Kargo: ${esc(o.cargoCompany || '')}${o.trackingNumber ? ` · Takip no: <strong>${esc(o.trackingNumber)}</strong>` : ''}</p>` : ''}
@@ -550,7 +572,7 @@
               <h1>Merhaba, ${esc(p.firstName)}</h1>
               <p class="acc-card__num" data-balance-num>${num(d.balance)}</p><p>Aktif Puan</p>
               ${neg ? '<p class="acc-card__note">Bakiyen eksiye düştü. Bir aktivitenin sağlayıcı tarafından silinmesi ya da geçersiz hale gelmesi nedeniyle bakiye düzeltmesi yapılmış olabilir.</p>' : ''}
-              <a class="btn btn--dark btn--block" href="hediyeler.html#magaza">Ödüllere git</a>
+              <a class="btn btn--dark btn--block" href="hediyeler.html#magaza">Hediyelere git</a>
             </div>
             ${stravaCard(p, st)}
             ${sideNav(p)}
@@ -573,7 +595,7 @@
             </section>
             <section aria-labelledby="siparislerim" class="acc-sec">
               <h2 id="siparislerim" class="display">Siparişlerim</h2>
-              ${d.orders.length ? `<ul class="orders">${d.orders.map(orderRow).join('')}</ul>` : '<p class="muted">Henüz bir ödül siparişin yok. <a class="link" href="hediyeler.html#magaza">Ödüllere git</a></p>'}
+              ${d.orders.length ? `<ul class="orders">${d.orders.map(orderRow).join('')}</ul>` : '<p class="muted">Henüz bir hediye siparişin yok. <a class="link" href="hediyeler.html#magaza">Hediyelere git</a></p>'}
             </section>
             ${addressSection(addrs, addrEditing)}
             ${profileSection(p)}
@@ -657,13 +679,13 @@
     const view = (title, body, actions = '') => { act.innerHTML = `<h1 id="sayfa-baslik" tabindex="-1">${title}</h1>${body}${actions ? `<div class="actions">${actions}</div>` : ''}`; $('#sayfa-baslik', act).focus(); };
     const run = async () => {
       if (!token) return view('Aktivasyon bağlantısı bulunamadı', '<p class="sub">E-postandaki bağlantıyı yeniden açmayı dene. Bağlantı her hak için bir kez kullanılır.</p>', '<a class="btn btn--dark" href="hesabim.html">Hesabıma git</a>');
-      if (!HZA.me.signedIn()) return view('Puanını aktifleştir', '<p class="sub">Hakkını puana çevirmek için hesabına giriş yap. Girişten sonra bu sayfaya döneceksin.</p>', `<a class="btn btn--dark" href="${loginHref('aktiflestir.html')}">Giriş yap</a>`);
+      if (!HZA.me.signedIn()) return view('Hakkını aktifleştir', '<p class="sub">Hakkını puana çevirmek için hesabına giriş yap. Girişten sonra bu sayfaya döneceksin.</p>', `<a class="btn btn--dark" href="${loginHref('aktiflestir.html')}">Giriş yap</a>`);
       act.innerHTML = `<h1 id="sayfa-baslik">Puanın aktifleştiriliyor</h1>${loading('Puanın aktifleştiriliyor…')}`;
       try {
         await HZA.me.activate(token);
         done();
         const bal = await HZA.me.balance().catch(() => null);
-        view('1 puan bakiyene eklendi', `<p class="sub">Tebrikler, hakkın puana dönüştü.${bal !== null ? ` Güncel bakiyen <strong>${num(bal)} Aktif Puan</strong>.` : ''}</p>`, '<a class="btn btn--dark" href="hediyeler.html#magaza">Ödüllere git</a><a class="btn btn--line-dark" href="hesabim.html">Hesabıma git</a>');
+        view('1 puan bakiyene eklendi', `<p class="sub">Tebrikler, hakkın puana dönüştü.${bal !== null ? ` Güncel bakiyen <strong>${num(bal)} Aktif Puan</strong>.` : ''}</p>`, '<a class="btn btn--dark" href="hediyeler.html#magaza">Hediyelere git</a><a class="btn btn--line-dark" href="hesabim.html">Hesabıma git</a>');
         if (!calm) act.classList.add('is-win');
         header();
       } catch (e) {
@@ -684,7 +706,7 @@
   const draw = () => { header(); drawStore(); drawFeatured(); drawAccount(); };
   addEventListener('hza:oturum', draw);
   draw();
-  // Ana sayfadan ya da girişten seçilen ödül, mağazada penceresiyle açılır.
+  // Ana sayfadan ya da girişten seçilen hediye, mağazada penceresiyle açılır.
   const wanted = new URLSearchParams(location.search).get('hediye');
   if (grid && wanted) addEventListener('load', () => setTimeout(() => { $('#magaza').scrollIntoView({ behavior: 'instant' }); openClaim(wanted, wanted); }, 80));
   if (acc && /^#[\w-]+$/.test(location.hash)) {

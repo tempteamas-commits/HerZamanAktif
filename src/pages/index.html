@@ -27,6 +27,7 @@
       <ul class="sports-row" aria-label="Sporlar">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m6 21 3.5-6 3 2.5V22M9.5 15l1.5-5.5 4 2 2.5 3M11 9.5 8 11l-2 3"/></svg>Koşu</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9 12 16.5h-6.5M14 6h2.5"/></svg>Bisiklet</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.5a6 6 0 0 1 0 8.5 6 6 0 0 1-8.5-8.5 6 6 0 0 1 8.5 0ZM7.4 12.6 3 17l1.5 1.5 4.4-4.4"/><circle cx="18.5" cy="18" r="2"/></svg>Padel</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>Fitness</li>
       </ul>
       <p>Sporu, sosyalleşmeyi ve düzenli hareketi bir araya getiren yaşam kulübü.</p>
@@ -42,9 +43,10 @@
       <a class="btn btn--dark" href="nasil-calisir.html">Adımlara git</a>
     </div>
     <ol class="steps3">
-      <li><h3>Spor yap</h3><p>Google ya da Apple ile üye ol, Strava hesabını bağla ve uygun aktiviteni tamamla.</p></li>
-      <li><h3>Puan topla</h3><p>Hareket süresi 30 dakikayı aşan uygun aktivite e-postana 1 puanlık hak getirir. Hakkını yedi gün içinde aktifleştir.</p></li>
-      <li><h3>Hediyeni seç</h3><p>Puanının yettiği ödülü al, adresine gelsin.</p></li>
+      <li><h3>Strava’yı bağla, sporunu yap</h3><p>Google ya da Apple ile üye ol, Strava hesabını bağla. Koşu, bisiklet, padel ve fitness aktivitelerin kendiliğinden gelir.</p></li>
+      <li><h3>Hak e-postası gelir</h3><p>Hareket süresi 30 dakikayı aşan aktivite için e-postana 1 puanlık hak gelir. Günde en fazla iki aktivite sayılır.</p></li>
+      <li><h3>Yedi gün içinde aktifleştir</h3><p>E-postadaki bağlantıyı açtığında hak, Aktif Puan olarak bakiyene eklenir.</p></li>
+      <li><h3>Hediyeni seç</h3><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></li>
     </ol>
   </div>
 </section>
@@ -62,8 +64,8 @@
 <section class="spot" aria-labelledby="h-puan">
   <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/park-barfiks.webp" alt="Parktaki barda barfiks çeken bir adam" loading="lazy"></div>
   <div class="spot__text">
-    <h2 id="h-puan" class="display display--1">Puan topla</h2>
-    <p class="lead">Strava’dan gelen uygun aktiviten 1 puanlık hak olur. E-postandaki bağlantıyla hakkını yedi gün içinde aktifleştirdiğinde puan bakiyene eklenir.</p>
+    <h2 id="h-puan" class="display display--1">Puanın hep gözünün önünde</h2>
+    <p class="lead">Hangi aktivitenin sayıldığını, aktifleştirme bekleyen haklarını ve bakiyeni Hesabım’da görürsün. Kuralların tamamı tek sayfada.</p>
     <a class="btn btn--primary" href="puan-topla.html">Kurallara git</a>
   </div>
 </section>
@@ -71,7 +73,7 @@
 <section class="section" aria-labelledby="tempo-baslik">
   <div class="wrap">
     <h2 id="tempo-baslik" class="inline-statement">
-      <b>Herkesin bir temposu var.</b> Kimi sabah erkenden koşar, <span class="inline-pic"><img src="assets/img/foto/sirt-kosu.webp" alt="" loading="lazy"></span> kimi hafta sonu pedal çevirir, <span class="inline-pic"><img src="assets/img/foto/kordon-mola.webp" alt="" loading="lazy"></span> kimi salonda kendi rekorunu kovalar. <span class="inline-pic"><img src="assets/img/foto/kettlebell-eller.webp" alt="" loading="lazy"></span> <b>Burada hepsine yer var.</b>
+      <b>Herkesin bir temposu var.</b> Kimi sabah erkenden koşar, <span class="inline-pic"><img src="assets/img/foto/sahil-sprint.webp" alt="" loading="lazy"></span> kimi hafta sonu pedal çevirir, <span class="inline-pic"><img src="assets/img/foto/kordon-mola.webp" alt="" loading="lazy"></span> kimi salonda kendi rekorunu kovalar. <span class="inline-pic"><img src="assets/img/foto/kettlebell-eller.webp" alt="" loading="lazy"></span> <b>Burada hepsine yer var.</b>
     </h2>
   </div>
 </section>
@@ -97,11 +99,14 @@
       <div class="p-card"><img class="fill" src="assets/img/foto/bisiklet-kopru.webp" alt="Sahil bisiklet yolunda sıra halinde dört bisikletçi, yukarıdan" loading="lazy"><h3 class="p-card__text">Grup sürüşü</h3></div>
       <div class="p-card"><img class="fill" src="assets/img/foto/bostanli-bisiklet.webp" alt="Sahil bisiklet yolunda pedal çeviren bir kadın" loading="lazy"><h3 class="p-card__text">Sahil sürüşü</h3></div>
       <div class="p-card"><img class="fill" src="assets/img/foto/kordon-mola.webp" alt="Bisikletini taş duvara yaslayıp su içen bir bisikletçi" loading="lazy"><h3 class="p-card__text">Şehir içi sürüş</h3></div>
-      <div class="p-card"><img class="fill" src="assets/img/foto/cam-yokus-bisiklet.webp" alt="Çam ormanındaki yokuşu ayakta çıkan bir bisikletçi" loading="lazy"><h3 class="p-card__text">Salon bisikleti</h3></div>
+      <div class="p-card"><img class="fill" src="assets/img/foto/cam-yokus-bisiklet.webp" alt="Çam ormanındaki yokuşu ayakta çıkan bir bisikletçi" loading="lazy"><h3 class="p-card__text">Yokuş sürüşü</h3></div>
     </div>
 
-    <div class="tabpanel tabpanel--note" role="tabpanel" id="panel-padel" aria-labelledby="tab-padel" hidden>
-      <p class="lead">Padel maçların da sayılır. Bu bölümün fotoğrafları kulübün kendi çekimleriyle eklenecek.</p>
+    <div class="tabpanel" role="tabpanel" id="panel-padel" aria-labelledby="tab-padel" hidden>
+      <div class="p-card"><img class="fill" src="assets/img/foto/padel-smac.webp" alt="Açık hava padel kortunda smaç atan bir kadın, alttan" loading="lazy"><h3 class="p-card__text">Smaç</h3></div>
+      <div class="p-card"><img class="fill" src="assets/img/foto/padel-havadan.webp" alt="Çamların yanındaki padel kortunda çiftler maçı, yukarıdan" loading="lazy"><h3 class="p-card__text">Çiftler maçı</h3></div>
+      <div class="p-card"><img class="fill" src="assets/img/foto/padel-kayis.webp" alt="Padel kortunda topa uzanan bir oyuncunun bacakları ve raketi" loading="lazy"><h3 class="p-card__text">Savunma</h3></div>
+      <div class="p-card"><img class="fill" src="assets/img/foto/padel-vole.webp" alt="Denize bakan padel kortunda filede vole yapan bir kadın, arkadan" loading="lazy"><h3 class="p-card__text">Filede vole</h3></div>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="panel-fitness" aria-labelledby="tab-fitness" hidden>

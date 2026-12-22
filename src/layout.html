@@ -12,10 +12,11 @@
   <meta property="og:description" content="{{DESC}}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
+  {{HEAD}}
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css?v={{V}}">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
@@ -109,7 +110,7 @@
           <div>
             <p class="site-footer__label">Kulüp</p>
             <ul>
-              <li><a class="link" href="kulup.html">Hakkımızda</a></li>
+              <li><a class="link" href="kulup.html">Kulüp</a></li>
               <li><a class="link" href="etkinlikler.html">Etkinlikler</a></li>
               <li><a class="link" href="sss.html">Sık sorulanlar</a></li>
             </ul>
@@ -132,14 +133,14 @@
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 HerZamanAktif</p>
-        <p>Fotoğraflar geçici örnek görsellerdir; kulübün kendi fotoğraflarıyla değiştirilecek.</p>
+        <p>Fotoğraflar yapay zekâyla üretilmiş örnek görsellerdir; kulübün kendi çekimleriyle değiştirilecek.</p>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
   <script src="assets/js/main.js?v={{V}}" defer></script>
   <script src="assets/js/api.js?v={{V}}" defer></script>
   <script src="assets/js/app.js?v={{V}}" defer></script>

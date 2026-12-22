@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hediyeler — HerZamanAktif</title>
-  <meta name="description" content="Uygun aktivitelerinden biriken Aktif Puanlarını ödül mağazasında kullan. Katalog herkese açık.">
+  <meta name="description" content="Uygun aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Katalog herkese açık.">
   <meta name="theme-color" content="#0B0B0B">
   <meta name="hza-api" content="http://localhost:3000/api/v1">
   <meta name="hza-google-client" content="">
   <meta property="og:title" content="Hediyeler — HerZamanAktif">
-  <meta property="og:description" content="Uygun aktivitelerinden biriken Aktif Puanlarını ödül mağazasında kullan. Katalog herkese açık.">
+  <meta property="og:description" content="Uygun aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Katalog herkese açık.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="assets/img/paylas/hediyeler.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700..900&family=Sofia+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=1654f629">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/sofia-sans-condensed-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=6895b950">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -99,22 +103,22 @@
           <div>
             <h1 id="sayfa-baslik" class="display rise" style="--d:1">Hediyeler</h1>
           </div>
-          <p class="lead rise" style="--d:2">Katalog herkese açık. Üyeysen biriken Aktif Puanlarınla istediğin ödülü al.</p>
+          <p class="lead rise" style="--d:2">Katalog herkese açık. Üyeysen biriken Aktif Puanlarınla istediğin hediyeyi al.</p>
         </div>
         <div class="tf-cards">
           <a class="tf-card rise" style="--d:2" href="nasil-calisir.html">
-            <img class="fill" src="assets/img/foto/kosu-adim.webp" alt="Sahil yolunda koşan birinin bacakları" fetchpriority="high">
+            <img class="fill" src="assets/img/foto/kosu-adim.webp" srcset="assets/img/foto/800/kosu-adim.webp 800w, assets/img/foto/1200/kosu-adim.webp 1200w, assets/img/foto/kosu-adim.webp 1800w" sizes="100vw" alt="Sahil yolunda koşan birinin bacakları" fetchpriority="high">
             <div><h2>Spor yap</h2><p>Koş, pedal çevir, padel oyna ya da antrenman yap.</p></div>
             <span class="tf-btn">Adımlara git</span>
           </a>
           <a class="tf-card rise" style="--d:3" href="puan-topla.html">
-            <img class="fill" src="assets/img/foto/camlik-alan.webp" alt="Çamlıktaki açıklıkta kettlebell, ip ve şınavla çalışan üç kişi, yukarıdan" fetchpriority="high">
+            <img class="fill" src="assets/img/foto/camlik-alan.webp" srcset="assets/img/foto/800/camlik-alan.webp 800w, assets/img/foto/1200/camlik-alan.webp 1200w, assets/img/foto/camlik-alan.webp 1800w" sizes="100vw" alt="Çamlıktaki açıklıkta kettlebell, ip ve şınavla çalışan üç kişi, yukarıdan" fetchpriority="high">
             <div><h2>Puan topla</h2><p>Uygun her aktivite 1 puanlık hak getirir.</p></div>
             <span class="tf-btn">Puan toplamaya git</span>
           </a>
           <a class="tf-card rise" style="--d:4" href="#magaza">
-            <img class="fill" src="assets/img/foto/kettlebell-eller.webp" alt="Kettlebell tutan tebeşirli eller, göğe karşı" fetchpriority="high">
-            <div><h2>Hediyeni seç</h2><p>Puanının yettiği ödülü al, adresine gelsin.</p></div>
+            <img class="fill" src="assets/img/foto/kettlebell-eller.webp" srcset="assets/img/foto/800/kettlebell-eller.webp 800w, assets/img/foto/1200/kettlebell-eller.webp 1200w, assets/img/foto/kettlebell-eller.webp 1800w" sizes="100vw" alt="Kettlebell tutan tebeşirli eller, göğe karşı" fetchpriority="high">
+            <div><h2>Hediyeni seç</h2><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></div>
             <span class="tf-btn">Mağazaya git</span>
           </a>
         </div>
@@ -142,12 +146,12 @@
           </div>
         </div>
         <ul class="gifts" data-store></ul>
-        <noscript><p>Ödülleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
+        <noscript><p>Hediyeleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
       </div>
     </section>
     
     <section class="spot spot--flip" aria-labelledby="yetmez-baslik">
-      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/kordon-sinav.webp" alt="Kordon çiminde şınav çeken bir kadın" loading="lazy"></div>
+      <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/kordon-sinav.webp" srcset="assets/img/foto/800/kordon-sinav.webp 800w, assets/img/foto/1200/kordon-sinav.webp 1200w, assets/img/foto/kordon-sinav.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Kordon çiminde şınav çeken bir kadın" loading="lazy"></div>
       <div class="spot__text">
         <h2 id="yetmez-baslik" class="display display--1">Puanın henüz yetmiyor mu?</h2>
         <p class="lead">Uygun her aktivite 1 puanlık hak getirir. Hakkını e-postadaki bağlantıyla yedi gün içinde aktifleştir.</p>
@@ -161,11 +165,11 @@
         <div class="faq">
           <details>
             <summary>Hangi hediyeleri alabilirim?</summary>
-            <div class="faq__answer"><p>Üyeliğini tamamladıysan puanının yettiği her ödülü alabilirsin. Siparişte tek ürün seçilir; sepet yoktur.</p></div>
+            <div class="faq__answer"><p>Üyeliğini tamamladıysan puanının yettiği her hediyeyi alabilirsin. Siparişte tek ürün seçilir; sepet yoktur.</p></div>
           </details>
           <details>
             <summary>Hediyemi alınca puanıma ne olur?</summary>
-            <div class="faq__answer"><p>Ödülün puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
+            <div class="faq__answer"><p>Hediyenin puanı bakiyenden düşer. Kalan puanların hesabında durur.</p></div>
           </details>
           <details>
             <summary>Siparişimi iptal edebilir miyim?</summary>
@@ -205,7 +209,7 @@
           <div>
             <p class="site-footer__label">Kulüp</p>
             <ul>
-              <li><a class="link" href="kulup.html">Hakkımızda</a></li>
+              <li><a class="link" href="kulup.html">Kulüp</a></li>
               <li><a class="link" href="etkinlikler.html">Etkinlikler</a></li>
               <li><a class="link" href="sss.html">Sık sorulanlar</a></li>
             </ul>
@@ -228,18 +232,18 @@
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 HerZamanAktif</p>
-        <p>Fotoğraflar geçici örnek görsellerdir; kulübün kendi fotoğraflarıyla değiştirilecek.</p>
+        <p>Fotoğraflar yapay zekâyla üretilmiş örnek görsellerdir; kulübün kendi çekimleriyle değiştirilecek.</p>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=1654f629" defer></script>
-  <script src="assets/js/api.js?v=1654f629" defer></script>
-  <script src="assets/js/app.js?v=1654f629" defer></script>
-  <script src="assets/js/admin.js?v=1654f629" defer></script>
-  <script src="assets/js/motion.js?v=1654f629" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js?v=6895b950" defer></script>
+  <script src="assets/js/api.js?v=6895b950" defer></script>
+  <script src="assets/js/app.js?v=6895b950" defer></script>
+  <script src="assets/js/admin.js?v=6895b950" defer></script>
+  <script src="assets/js/motion.js?v=6895b950" defer></script>
 </body>
 </html>
