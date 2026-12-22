@@ -43,7 +43,7 @@ python3 serve.py
 
 ## Bekleyen gerçek içerikler
 
-- Fotoğraflar: `assets/img/stock/` altındakiler geçicidir.
+- Fotoğraflar: `assets/img/foto/` altındakiler Higgsfield ile üretilmiş yapay zekâ görselleridir (Socials görsel kuralları, İzmir). Gerçek üye fotoğrafı gibi tanıtılmazlar; kulübün kendi çekimleri gelince değiştirilmeli.
 - Logo: `assets/brand/` içindeki PNG'ler logo görselinden kesilmiş **geçici** dosyalardır; vektör (SVG) logolar gelince değiştirilmeli.
 - Kesin yeşil renk kodu ve marka fontları.
 - Etkinlik takvimi ve iletişim kanalı. Sitede “Taslak” etiketi ya da boş durum olarak görünürler.
@@ -52,7 +52,7 @@ python3 serve.py
 ## v3 notları
 - Tasarım kararları: `DESIGN.md`.
 - Fontlar: Sofia Sans Condensed + Sofia Sans (Google Fonts).
-- Fotoğraflar `assets/img/stock/` altında geçici örneklerdir; gerçek görseller gelince aynı dosya adlarıyla değiştirilebilir.
+- Fotoğraflar `assets/img/foto/` altındadır; promptlar `docs/gorsel-promptlari.json` dosyasında. Gerçek çekimler aynı dosya adlarıyla değiştirilebilir.
 
 ## Sunucu (backend)
 `backend/` klasöründe NestJS + PostgreSQL + Redis API'si var (`backend/README.md`). Site ona `assets/js/api.js` ile bağlanır.

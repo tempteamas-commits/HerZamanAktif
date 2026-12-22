@@ -1,0 +1,491 @@
+[
+ {
+  "index": 0,
+  "name": "hero-gun-batimi",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "16:9",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the ground at 20 cm at the edge of the Kordon seafront path, 24mm. Two runners have just passed the camera and run away from it along the path, seen from behind and slightly from the side, mid-stride, one foot in the air, placed in the right third, medium size. A huge deep blue sky fills the upper two thirds and the whole left side. The calm sea on the left, a row of palms far ahead. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 1,
+  "name": "fitness-barfiks",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the ground right beside an outdoor pull-up bar in a pine park, 24mm, looking steeply up. A man in a yellow T-shirt, seen from the side and below, at the top of a pull-up with his chin above the bar, knees bent and ankles crossed, body tense. Only the bar, the man, pine branches and deep blue sky in frame. No other people. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 2,
+  "name": "sprint-pist",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera at 20 cm above a short grass field by the sea, 28mm, out-of-focus grass in the foreground. A woman in a coral top and black shorts sprints across the frame at full speed, mid-stride, body leaning forward, full body in the left-centre. Sea and distant hills, deep blue sky above. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 3,
+  "name": "kosu-yol",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the asphalt at shoe height, 28mm. The two legs of one runner mid-stride, running from right to left: both shoes point left, the rear foot pushes off with the heel lifted, the front foot is about to land. Plain coral running shoes without any marks. Cropped at the knees. A long palm shadow across the path, the sea as a blue band behind. No other people. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 4,
+  "name": "sehir-kosu",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 10 m above, looking straight down on a quiet tree-lined street in Alsancak at midday. One runner in a red top crosses the frame mid-stride, small. The sun is high: the runner's shadow and every tree shadow fall in exactly the same direction, short and crisp. Plain asphalt, crowns of plane trees at the frame edges. No cars, no signs. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 5,
+  "name": "tepe-kosu",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera low behind a trail runner, 28mm. A woman in an orange top runs up a stony pine trail away from the camera toward a ridge, seen from behind, mid-stride, one foot kicking up a little dust. Pines frame the trail, deep blue sky ahead, the bay of Izmir far below at the side. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 6,
+  "name": "merdiven",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on a stone step at 20 cm, 24mm, looking up a long sunlit stone staircase in an old Izmir neighbourhood. A runner in black shorts runs up the steps away from the camera, seen from behind, cropped at the waist: two legs, one foot on a higher step, the other pushing off, calves tense, plain grey shoes. Deep blue sky at the top of the stairs. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 7,
+  "name": "bisiklet-grup",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 8 m above on a footbridge, looking down at 60 degrees, 28mm, deep focus. Four road cyclists in single-colour jerseys (yellow, red, white, blue) ride in a line inside the red seaside bike lane, each about 5 percent of the frame, long graphic shadows. The car road beside it is empty. Grass strip and the sea along one side. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 8,
+  "name": "bisiklet-sahil",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera at 40 cm beside the seaside bike lane in Bostanli, 24mm, looking up. A woman on a road bike in a yellow cycling jersey and black cycling shorts passes, side view, both feet on the pedals at the crank under the saddle, one pedal down and one up, hands on the handlebar, correct bicycle frame. The bay, a ferry far away and deep blue sky behind. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 9,
+  "name": "bisiklet-duvar",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera at eye level close to the old Kordon stone seawall, 35mm. A road bike leans on the wall; its rider sits on the wall beside it drinking from a bottle, cropped at the shoulders, legs and cycling shoes in frame. The sea behind, hard sun, clean blue sky. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 10,
+  "name": "spin-sinifi",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera low at the edge of a winding road through a pine forest, 28mm. A cyclist in a red jersey climbs the slope toward the camera standing on the pedals, full body, effort visible. Pines on both sides, a strip of deep blue sky above. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 11,
+  "name": "fitness-deadlift",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the grass at 20 cm, 3 m away, 24mm, looking up. A woman in a mint-green top lifts a heavy kettlebell from the ground in a deadlift, back straight, at the top of the lift, full body, side view. Pine trees and deep blue sky behind, out-of-focus grass in the foreground. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 12,
+  "name": "halat",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the grass at 30 cm, 24mm. A man in a black tank top whips two heavy battle ropes. Both ropes run from his hands along the grass to an anchor post a few metres away, waves rolling along their whole length, every end held or anchored. Side view on a seaside lawn, the sea and deep blue sky behind. Nobody else. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 13,
+  "name": "barfiks-sb",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "2:3",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the ground directly under an outdoor pull-up bar, looking straight up. A man mid pull-up above the lens, seen from below: soles of his shoes and bent knees toward the camera, torso and bent arms rising to the bar, face hidden by the steep angle. The bar crosses the frame against deep blue sky with pine branches at the edges. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 14,
+  "name": "sinav",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 3 m above, looking straight down at the Kordon lawn. A woman in a coral top at the bottom of a push-up, small in the frame, her hard crisp shadow beside her on bright green grass, the edge of the stone promenade along one side. Nobody else. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 15,
+  "name": "grup-siluet",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Drone 15 m above, looking straight down at a seaside lawn. Six people stand in a loose circle doing standing quad stretches after a run, each small in the frame, long hard shadows across bright green grass, a strip of the stone promenade at one edge. Everyone standing. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 16,
+  "name": "kosu-cayir",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera low in tall dry grass on a hill above the sea, 28mm, foreground grass blurred. A single runner in a white T-shirt runs along the ridge, small but clear in the frame. Pines, the blue bay below, a vast deep blue sky. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 17,
+  "name": "halter-sb",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Close-up from below, 50 cm, 35mm. Two chalked hands side by side, each with five clear fingers, wrapped around the handle of a black kettlebell at the top of a swing, thumbs over the fingers, forearms tense. Plain deep blue sky behind. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 18,
+  "name": "grup-antrenman",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera at knee height beside a dirt path in a pine park, 28mm. Three friends do walking lunges in a row, moving away from the camera, seen from behind and the side, each with the front knee bent and the back knee lowered toward the ground. Dappled hard sun, pine trunks, blue sky between the trees. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 19,
+  "name": "salon-kablo",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Close side view at 60 cm, 35mm. Arms and torso of a woman in a yellow tank top pulling a red resistance band looped around the iron seafront railing, the band stretched taut, forearms tense, her face out of frame above. The sea and deep blue sky behind. Nobody else. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 20,
+  "name": "salon",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 12 m above, looking straight down at a clearing in a pine park. Three people scattered across the grass doing different exercises: one swings a kettlebell, one jumps rope, one does a burpee. One mat and two kettlebells in use, nothing lined up. Long hard pine shadows cross the scene. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 21,
+  "name": "start-blok",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera on the asphalt at shoe level, 24mm. Feet and calves of three runners starting a run side by side on the seafront path, each runner with two legs in frame, plain bright shoes (yellow, red, green) without marks. Dry asphalt, hard low sun, long shadows, palms soft behind. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 22,
+  "name": "pist-havadan",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "16:9",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Drone view 40 m above the Izmir seafront promenade, looking straight down. A curving walkway, a strip of grass with palms and the deep blue sea meet in clean diagonal lines. A handful of runners and one cyclist appear tiny, each with a long shadow. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 23,
+  "name": "ayakkabi-bagla",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Close-up from slightly below, 35mm. A runner's forearm and hand tapping a plain black sports watch to start a run, a shoulder in a black tank top at the frame edge, face out of frame. Palm fronds and deep blue sky behind, hard sun on the skin. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 24,
+  "name": "ayakkabi-dambil",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine film grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 6 m above, looking straight down on green grass. A woman in a coral top does a deep lunge holding two dumbbells, small in the frame, her long hard shadow stretching across the lawn. Fit, real Mediterranean-looking people aged 25-40 in plain single-colour sportswear without logos. Caught mid-action, no posing, nobody looks at the camera. No text, no logos, no numbers, no signs.",
+   "medias": [
+    {
+     "role": "image_references",
+     "value": "d73e10b5-bf9b-4ec1-896b-12073c1f118e"
+    },
+    {
+     "role": "image_references",
+     "value": "8b1135ef-2763-43c5-8d3e-8ec6a01d6204"
+    },
+    {
+     "role": "image_references",
+     "value": "7222655b-8fb9-4f49-aff6-c23633f29776"
+    },
+    {
+     "role": "image_references",
+     "value": "cfe92923-8653-4038-adca-187c2cec2b82"
+    }
+   ]
+  }
+ },
+ {
+  "index": 25,
+  "name": "bar-yakin",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Close-up from below at 50 cm, 35mm. Two hands gripping a galvanised outdoor bar, each with five clear fingers wrapped over the bar and thumbs under it, chalk on the palms. A plain black sports watch on one wrist, its face turned away so the screen is not visible. Green T-shirt fabric behind, deep blue sky. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 26,
+  "name": "mekik",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera 4 m above, looking straight down. A woman in a mint-green top mid sit-up on a dark mat on bright green grass, alone, her crisp shadow beside her. Nobody else in frame. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 27,
+  "name": "saat-bar",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera low, 24mm, looking up. A runner in a sleeveless orange top raises a forearm toward the sky to glance at a plain black sports watch, the watch face tilted away and not readable. One arm, one hand with five fingers, natural skin with light sweat. Pine branches at one edge, deep blue sky. Nobody else. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ },
+ {
+  "index": 28,
+  "name": "yoga-gunbatimi",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "prompt": "Copy only the photographic look of the reference images: real documentary sports photo on 35mm film, natural saturated colours, hard direct sunlight, deep cobalt-blue sky, fine grain. Do not copy their places or people. New scene in Izmir, Turkey: Camera at waist height inside a small group, 24mm. Three friends right after a run on the Kordon catch their breath: one bent over with hands on knees, one with hands on hips, one laughing, seen from the side and behind, cut off by the frame edges, a forearm close in the foreground. Faces only partly visible, natural, not looking at the camera. Warm late-afternoon sun, the sea behind. Real amateur athletes, not models: ordinary fit bodies, natural skin, unstyled hair. Nobody poses or looks at the camera; faces turned away, in profile or out of frame. No bystanders standing and watching. Plain unbranded clothes and shoes. Correct anatomy: two arms, two legs, five fingers per hand, feet pointing the way the body moves. No text, no logos, no numbers, no signs.",
+   "medias": "4 stil referansı (Socials p03, p04, p16, p20)"
+  },
+  "surum": 2
+ }
+]

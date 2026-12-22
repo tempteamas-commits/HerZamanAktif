@@ -429,7 +429,7 @@
 
   const signedOut = () => `<div class="acc-out"><div class="acc-out__text"><h1 class="display display--1">Hesabım</h1><p class="lead">Puanların, aktivitelerin ve siparişlerin burada. Görmek için giriş yap.</p>
     <div class="actions"><a class="btn btn--primary" href="giris.html">Giriş yap</a><a class="btn btn--ghost" href="katil.html">Kulübe katıl</a></div></div>
-    <div class="acc-out__pic"><img class="fill" src="assets/img/stock/salon.jpg" alt="Ağırlıkların dizili olduğu bir spor salonu"></div></div>`;
+    <div class="acc-out__pic"><img class="fill" src="assets/img/foto/camlik-alan.webp" alt="Çamlıktaki açıklıkta kettlebell, ip ve şınavla çalışan üç kişi, yukarıdan"></div></div>`;
 
   const stravaCard = (p, st) => {
     const c = p.sportConnection, on = c && !c.disconnectedAt;

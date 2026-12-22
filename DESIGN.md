@@ -62,8 +62,10 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 - Dosyalar: `assets/js/motion.js` (kaydırma), `style.css` v14 bölümü (giriş, geçiş, dokunuş).
 
 ## Fotoğraf
-`assets/img/stock/` içindeki görseller **geçici örnektir** (Unsplash), yalnızca önizleme içindir;
-canlıya çıkmadan önce kulübün kendi çekimleriyle değiştirilmelidir.
+`assets/img/foto/` içindeki görseller Higgsfield (Nano Banana Pro, beğenilen Socials kareleri stil referansı) ile üretildi ve
+`sosyal-medya/gorseller/begenilenler/ANALIZ.md` kurallarına uyar: açık hava, sert güneş, koyu mavi gök, alttan ya da tepeden kamera,
+tek net hareket, kıyafette tek sıcak renk, logo ve yazı yok, İzmir doğası. Yapay zekâ görselidir; gerçek üye gibi tanıtılmaz.
+Kulübün kendi çekimleri gelince aynı dosya adlarıyla değiştirilmelidir. Promptlar: `docs/gorsel-promptlari.json`.
 
 ## Yön bulma
 - Üst menüde dört başlık: Nasıl çalışır?, Puan topla, Hediyeler, Kulüp. Yeni sayfa bir başlığın altına girer (`build.mjs` içindeki `nav`).
