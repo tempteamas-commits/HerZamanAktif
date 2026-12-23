@@ -153,7 +153,7 @@
   $$('.mini-acc').forEach((m) => {
     const tl = once(m, 'top 82%');
     const dolu = $$('.cz .is-dolu', m);
-    const yol = m.matches('.mini-acc--yol'); // sipariş paneli: sayı yok, adımlar tek tek dolar
+    const yol = m.matches('.mini-acc--yol'); // "4 yol" paneli: sayaç yok, çizgiler tek tek dolar
     if (!yol) count($('.mini-acc__num', m), dolu.length, tl, 0.2);
     tl.from(dolu, { backgroundColor: yol ? 'rgba(255,255,255,.14)' : 'rgba(11,11,11,.16)', duration: 0.25, ease: 'none', stagger: yol ? 0.26 : 0.07, clearProps: 'backgroundColor' }, 0.2);
   });

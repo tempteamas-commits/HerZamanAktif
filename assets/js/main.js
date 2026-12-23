@@ -72,6 +72,8 @@
   const onScroll = () => {
     const y = scrollY;
     header?.classList.toggle('is-scrolled', y > 24);
+    // Logo: sayfanın başında yazı, aşağıda yalnızca ikon. Sınırda gidip gelmesin diye iki ayrı eşik var.
+    if (y > 90) header?.classList.add('is-ikon'); else if (y < 40) header?.classList.remove('is-ikon');
     header?.classList.toggle('is-down', y > 200 && y > lastY && (!menu || menu.hidden)); // yalnızca alt sekmeler çekilir, menü hep görünür
     lastY = y;
   };

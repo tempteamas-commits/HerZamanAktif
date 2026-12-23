@@ -21,7 +21,7 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 
 ## Tipografi
 - Tek aile: **Unageo**. Başlık 500, cümle düzeni, harf aralığı -.035em; metin 400; düğme ve etiket 500. Büyük harfli başlık ve 600 üstü kalınlık kullanılmaz.
-- Logo: aynı ekranda ya yatay yazı ya ikon. Masaüstünde menü yazı, altlık ikon; telefonda iç sayfalarda menü ikon, altlık yazı.
+- Logo: aynı ekranda ya yatay yazı ya ikon. Menüde sayfanın başında yatay yazı, kaydırınca ikon; yukarı dönünce yazı geri gelir. Altlıkta yalnızca ikon.
 - Ölçek: ana sayfa h1 ≤ 108px · sayfa h1 ≤ 144px · h2 ≤ 64px · kart başlığı ≤ 44px · gövde 17px · küçük 15px.
 - Başlıkların üstünde küçük "etiket" (eyebrow) yok.
 
@@ -45,7 +45,6 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 - Metinli düğmede ok yok.
 - Başlık üstü etiket, rakam şeridi, süs çizgisi veya süs ikonu yok. Numara yalnızca gerçek sıralamada.
 - Veri yoksa sahte sayaç veya ürün kartı çizilmez; kısa bir boş durum mesajı yazılır. Etkinlik takvimi kullanıcı kararıyla örnek veriyle doludur ve “Örnek program” notunu taşır.
-- Footer’da logo sırayla ikon ve yatay yazı olur; ikisi aynı anda görünmez.
 - Hesabım → Puan ekle: üstte alınmayı bekleyen puanlar, altta dört yol kartı. Açılmamış yol “Yakında” etiketiyle durur.
 - Giriş yap: tam ekran fotoğraf, solda başlık, sağda giriş düğmeleri. Üyelik formu açılınca panel koyu zemine oturur, telefonda fotoğraf kalkar.
 - Bölüm başlıkları solda durur. Tıklanmayan fotoğraf fareyle büyümez.
