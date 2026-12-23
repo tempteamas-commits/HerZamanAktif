@@ -88,4 +88,4 @@ Yeni `LedgerType` değerleri: `PHOTO_EARN`, `CODE_EARN`, `CHALLENGE_BONUS`, `INV
 
 Ziyaretçinin gördüğü metinlerde **"hediye"** kullanılır, "ödül" kullanılmaz (API alan adları `reward` olarak kalabilir). Hitap "sen".
 
-Sunucuya ulaşılamazsa (ağ hatası, zaman aşımı, 5xx) mağaza ve ana sayfa, herzamanaktif.com'daki mevcut hediyeleri puansız **örnek katalog** olarak gösterir (`app.js`, `ORNEK`); sipariş açılmaz.
+Sunucuya ulaşılamazsa (ağ hatası, zaman aşımı, 5xx) mağaza ve ana sayfa, seçilen markalı hediyeleri puansız **örnek katalog** olarak gösterir (`app.js`, `ORNEK`); sipariş açılmaz. Görseller temsilîdir (yapay zekâ, logosuz). Gerçek katalog girilirken ad, marka ve modeli birlikte taşır (“Nike Pegasus 41 Koşu Ayakkabısı”); izinsiz marka fotoğrafı ya da logosu yüklenmez.

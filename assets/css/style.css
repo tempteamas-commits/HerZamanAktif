@@ -1855,7 +1855,7 @@ body, body[data-page="index"] { --space: clamp(112px, 12vw, 192px); }
 /* Hediyeler: kartın tamamı tıklanır; son satırda tek kart kalmaz */
 .gift__ac { position: absolute; inset: 0; z-index: 1; border-radius: var(--r-card); font-size: 0; cursor: pointer; }
 @media (hover: hover) { .gift:has(.gift__ac):hover h3 { text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; } }
-@media (min-width: 961px) { [data-store]:has(> .gift:nth-child(4n+1):last-child):not(:has(> .gift:only-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 961px) { [data-store]:has(> .gift:nth-child(4n+1):last-child):not(:has(> .gift:only-child)):not(:has(> .gifts__note)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ==================== v10 · Footer, ikinci panel, yerel yönetici girişi ==================== */
 /* Footer: logo sırayla ikon ve yatay yazı olur; ikisi aynı anda görünmez. Üzerine gelince durur. */
@@ -1979,3 +1979,7 @@ body:has(.ornek-serit) .site-footer { padding-bottom: 96px; }
 .site-header.is-ikon .logo-ikon { opacity: 1; transform: none; transition-delay: .08s; }
 @media (prefers-reduced-motion: reduce) { .site-header .brand img { transition: none; } }
 @media (hover: hover) { a.mini-acc { transition: background-color .3s; } a.mini-acc:hover { background: color-mix(in srgb, var(--bg-4) 88%, #fff); } }
+
+/* ==================== v15 · Markalı hediyeler ==================== */
+.gifts__alt { margin-top: 40px; max-width: none; text-wrap: balance; color: var(--ink-2); font-size: var(--fs-small); }
+.gift { grid-template-columns: minmax(0, 1fr); min-width: 0; } .gift--ornek .gift__points { white-space: normal; }

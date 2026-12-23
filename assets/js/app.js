@@ -36,16 +36,16 @@
   const placeholder = `<span class="ph" aria-hidden="true"><img src="assets/brand/amblem-siyah.png" alt=""></span>`;
   const rewardPic = (r, w = 600, h = 500) => (r?.imageUrl ? `<img src="${esc(r.imageUrl)}" alt="${esc(r.name)}" loading="lazy" width="${w}" height="${h}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph'}))">` : placeholder);
 
-  // Sunucuya ulaşılamazsa (önizleme, bakım) herzamanaktif.com'daki mevcut hediyeler örnek olarak gösterilir.
+  // Sunucuya ulaşılamazsa (önizleme, bakım) seçilen hediyeler örnek olarak gösterilir. Görseller temsilîdir; marka fotoğrafı değildir.
   // Puan değerleri yeni kurallarla belirlenecek; bu yüzden puan yazılmaz ve sipariş açılmaz.
   const ORNEK = [
-    ['corap-seti', 'Spor Çorap Seti', null], ['havlu', 'Mikrofiber Spor Havlusu', null],
-    ['matara', 'Termal Spor Matara', 'CYCLING'], ['bel-cantasi', 'Koşu Bel Çantası', 'RUNNING'],
-    ['kosu-yelegi', 'Koşu Yeleği', 'RUNNING'], ['bisiklet-kaski', 'Aero Bisiklet Kaskı', 'CYCLING'],
-    ['dambil', 'Ayarlanabilir Dambıl', 'FITNESS'], ['spor-bileklik', 'Akıllı Spor Bileklik', 'FITNESS'],
+    ['corap', 'Nike Running Lightweight Çorap', 'RUNNING'], ['suluk', 'Nike Hyperfuel Suluk', 'CYCLING'],
+    ['tisort', 'Under Armour Tech 2.0 Tişört', 'FITNESS'], ['spor-cantasi', 'adidas Tiro League Spor Çantası', 'FITNESS'],
+    ['kask', 'Van Rysel RoadR 500 Kask', 'CYCLING'], ['padel-raketi', 'adidas Drive 3.2 Padel Raketi', 'PADEL'],
+    ['kosu-ayakkabisi', 'Nike Pegasus 41 Koşu Ayakkabısı', 'RUNNING'], ['saat', 'Garmin Forerunner 70 Saat', 'RUNNING'],
   ].map(([id, name, sp]) => ({ id, name, sport: sp, imageUrl: `assets/img/hediye/${id}.webp` }));
   const offline = (e) => ['network', 'timeout', 'server'].includes(e?.kind);
-  const ornekNot = '<li class="gifts__note" role="note"><strong>Örnek katalog.</strong> Mağazaya şu anda ulaşamıyoruz; kulübün mevcut hediyelerinden örnekler gösteriliyor. Puan değerleri yakında. <button class="link" type="button" data-retry>Yeniden dene</button></li>';
+  const ornekNot = '<li class="gifts__note" role="note"><strong>Örnek katalog.</strong> Mağazaya şu anda ulaşamıyoruz; planlanan hediyelerden örnekler gösteriliyor. Puan değerleri yakında. <button class="link" type="button" data-retry>Yeniden dene</button></li>';
   const ornekKart = (r) => `<li class="gift gift--ornek"><div class="gift__pic">${rewardPic(r)}</div><div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points">${r.sport ? esc(sport(r.sport)) + ' · ' : ''}Puan değeri yakında</p></div></li>`;
 
   /** Puan sayacı: her puan bir eğik çizgi. Uzun hedefte çizgiler okunmaz, tek çubuğa döner. */
@@ -564,7 +564,7 @@
         <div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points"><strong>${num(r.pointsCost)}</strong> Aktif Puan</p></div></a></li>`).join('')
         : '<li class="empty">Hediye kataloğu hazırlanıyor. Yakında burada olacak.</li>';
     } catch {
-      box.innerHTML = ORNEK.slice(2, 6).map((r) => `<li><a class="gift" href="hediyeler.html#magaza"><div class="gift__pic">${rewardPic({ ...r, name: '' }, 600, 550)}</div>
+      box.innerHTML = ORNEK.slice(3, 7).map((r) => `<li><a class="gift" href="hediyeler.html#magaza"><div class="gift__pic">${rewardPic({ ...r, name: '' }, 600, 550)}</div>
         <div class="gift__text"><h3>${esc(r.name)}</h3><p class="gift__points">Puan değeri yakında</p></div></a></li>`).join('');
     }
   };

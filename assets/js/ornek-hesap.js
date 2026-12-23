@@ -1,20 +1,20 @@
 /* HerZamanAktif — örnek hesap (yalnızca yerel inceleme).
    Giriş sayfasındaki "Yönetici olarak gir" düğmesi bu dosyayla çalışır. Site localhost dışında açılırsa
    dosya hiçbir şey yapmaz: düğme çizilmez, oturum açılmaz. Gerçek sunucuya istek gitmez, gerçek yetki vermez.
-   Kayıtlar uydurmadır ve yalnızca bu tarayıcıda durur (localStorage: hza-ornek). Hediye puanları örnektir. */
+   Kayıtlar uydurmadır ve yalnızca bu tarayıcıda durur (localStorage: hza-ornek-2). Hediye puanları örnektir. */
 (() => {
   if (!window.HZA || !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
-  const KEY = 'hza-ornek', JETON = 'ornek-hesap', GUN = 864e5;
+  const KEY = 'hza-ornek-2', JETON = 'ornek-hesap', GUN = 864e5;
   const once = (g) => new Date(Date.now() - g * GUN).toISOString();
   const kopya = (x) => JSON.parse(JSON.stringify(x ?? null));
   const kimlik = (o) => o + Math.random().toString(16).slice(2, 10);
   Object.assign(HZA.labels.ledger, { ORNEK_YUKLEME: 'Örnek puan yüklemesi' });
 
   const kur = () => {
-    const hediye = [['corap-seti', 'Spor Çorap Seti', null, 8, 'Üç çift spor çorabı.'], ['havlu', 'Mikrofiber Spor Havlusu', null, 10, 'Hafif, çabuk kuruyan havlu.'],
-      ['matara', 'Termal Spor Matara', 'CYCLING', 12, 'Soğuğu koruyan, sızdırmaz matara.'], ['bel-cantasi', 'Koşu Bel Çantası', 'RUNNING', 20, 'Telefon ve anahtar için bel çantası.'],
-      ['kosu-yelegi', 'Koşu Yeleği', 'RUNNING', 45, 'Suluk cepli koşu yeleği.'], ['bisiklet-kaski', 'Aero Bisiklet Kaskı', 'CYCLING', 90, 'Havalandırmalı bisiklet kaskı.'],
-      ['dambil', 'Ayarlanabilir Dambıl', 'FITNESS', 160, 'Ağırlığı ayarlanabilen dambıl.'], ['spor-bileklik', 'Akıllı Spor Bileklik', 'FITNESS', 240, 'Nabız ve süre takibi yapan bileklik.'],
+    const hediye = [['corap', 'Nike Running Lightweight Çorap', 'RUNNING', 8, 'Bir çift ince koşu çorabı.'], ['suluk', 'Nike Hyperfuel Suluk', 'CYCLING', 12, 'Sıkılabilen, sızdırmaz kapaklı suluk.'],
+      ['tisort', 'Under Armour Tech 2.0 Tişört', 'FITNESS', 20, 'Hafif, çabuk kuruyan antrenman tişörtü.'], ['spor-cantasi', 'adidas Tiro League Spor Çantası', 'FITNESS', 45, 'Orta boy, terli eşyalar için ayrı bölmeli çanta.'],
+      ['kask', 'Van Rysel RoadR 500 Kask', 'CYCLING', 60, 'Havalandırmalı yol bisikleti kaskı.'], ['padel-raketi', 'adidas Drive 3.2 Padel Raketi', 'PADEL', 90, 'Padele yeni başlayanlara uygun raket.'],
+      ['kosu-ayakkabisi', 'Nike Pegasus 41 Koşu Ayakkabısı', 'RUNNING', 160, 'Her gün koşmaya uygun yol ayakkabısı.'], ['saat', 'Garmin Forerunner 70 Saat', 'RUNNING', 240, 'Koşu için GPS’li akıllı saat.'],
     ].map(([id, name, sport, pointsCost, description]) => ({ id, name, sport, pointsCost, description, status: 'ACTIVE', imageUrl: `assets/img/hediye/${id}.webp` }));
     const adres = { id: 'adres1', title: 'Ev', recipientName: 'Yönetici Hesabı', phone: '05000000000', city: 'İzmir', district: 'Karşıyaka', line1: 'Örnek Sokak', postalCode: '' };
     // 20 puanlık aktivite, 20 puanlık iki sipariş: yüklenen 500 puan bakiyede kalır.
@@ -23,7 +23,7 @@
     const bekleyen = { id: 'a-yeni', sport: 'RUNNING', status: 'PENDING', startedAt: once(0.2), activityDay: once(0.2).slice(0, 10), movingTimeSeconds: 2520 };
     const kisa = { id: 'a-kisa', sport: 'CYCLING', status: 'INELIGIBLE', startedAt: once(0.9), activityDay: once(0.9).slice(0, 10), movingTimeSeconds: 1140, ineligibilityReason: 'MOVING_TIME_NOT_OVER_1800' };
     const siparis = (id, r, status, g, ek) => ({ id, rewardId: r.id, reward: r, status, createdAt: once(g), updatedAt: once(Math.max(0.5, g - 2)), pointsSpent: r.pointsCost, shippingAddress: adres, cargoCompany: 'Örnek Kargo', trackingNumber: ek, cancelledAt: null });
-    const orders = [siparis('5e2a91c4', hediye[2], 'SHIPPED', 3, 'ORNEK-0002'), siparis('b07d33f8', hediye[0], 'DELIVERED', 16, 'ORNEK-0001')];
+    const orders = [siparis('5e2a91c4', hediye[1], 'SHIPPED', 3, 'ORNEK-0002'), siparis('b07d33f8', hediye[0], 'DELIVERED', 16, 'ORNEK-0001')];
     return {
       t: Date.now(), hediye, adresler: [adres], aktivite: [bekleyen, kisa, ...aktivite], orders,
       hak: [{ id: 'hak1', token: 'ornek-baglanti', expiresAt: new Date(Date.now() + 6 * GUN).toISOString(), activity: bekleyen }],
