@@ -36,6 +36,24 @@
   // Yeni üye: hesap boş başlar, Strava adımı bekler.
   const yeniUye = (p) => ({ ...kur(), yeni: true, adresler: [], aktivite: [], orders: [], hak: [], defter: [],
     profil: { id: 'yeni-uye', status: 'ACTIVE', ...p, adminRoles: [], onboardingCompletedAt: null, sportConnection: null } });
+  /* Strava dışındaki puan yolları. Eski kayıtlarda bu alanlar olmayabilir; ilk kullanımda eklenir. */
+  const KODLAR = { 'HZA-ETKINLIK': 2, 'HZA-KULUP': 2 };
+  const bugun = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+  const ek = (s) => { s.foto ||= []; s.kod ||= []; s.davet ||= { code: 'HZAORNEK', points: 5, joined: s.yeni ? 0 : 1, earned: 0 }; return s; };
+  const gunlukSayi = (s, gun) => s.aktivite.filter((a) => a.activityDay === gun && ['PENDING', 'ACTIVATED'].includes(a.status)).length;
+  const seri = (s) => ({ id: 'fitness-180', title: '180 dakika fitness', sport: 'FITNESS', points: 5, unit: 'dk', target: 180, endsAt: new Date(s.t + 7 * GUN).toISOString(), completedAt: s.seriBitti || null,
+    progress: Math.min(180, Math.floor(s.aktivite.filter((a) => a.sport === 'FITNESS' && a.status === 'ACTIVATED' && new Date(a.startedAt) > s.t - 14 * GUN).reduce((n, a) => n + a.movingTimeSeconds, 0) / 60)) });
+  const seriBak = (s) => { if (!s.seriBitti && seri(s).progress >= 180) { s.seriBitti = new Date().toISOString(); s.defter.push({ id: kimlik('d'), type: 'CHALLENGE_BONUS', amount: 5, createdAt: s.seriBitti }); } };
+  const puanAl = (s, h) => {
+    s.hak = s.hak.filter((x) => x !== h); s.aktivite.find((a) => a.id === h.activity.id).status = 'ACTIVATED';
+    s.defter.push({ id: kimlik('d'), type: 'ACTIVITY_EARN', amount: 1, createdAt: new Date().toISOString() }); seriBak(s);
+  };
+  // Strava'dan yeni bir aktivite gelmiş gibi: üye "Puanımı al" adımını istediği kadar deneyebilir.
+  const aktiviteGelsin = () => {
+    const s = ek(oku()), gun = bugun(), dolu = gunlukSayi(s, gun) >= 2, dal = ['RUNNING', 'CYCLING', 'PADEL', 'FITNESS'][s.aktivite.length % 4];
+    const a = { id: kimlik('a'), sport: dal, status: dolu ? 'INELIGIBLE' : 'PENDING', startedAt: new Date(Date.now() - 45 * 6e4).toISOString(), activityDay: gun, movingTimeSeconds: 2460, ...(dolu ? { ineligibilityReason: 'DAILY_LIMIT' } : {}) };
+    s.aktivite.unshift(a); if (!dolu) s.hak.push({ id: kimlik('hak'), token: kimlik('ornek-'), expiresAt: new Date(Date.now() + 7 * GUN).toISOString(), activity: a }); yaz(s);
+  };
   let bellek = null;
   const oku = () => { try { bellek = JSON.parse(localStorage.getItem(KEY)) || bellek; } catch { /* bellekten sürer */ } return (bellek ||= kur()); };
   const yaz = (s) => { bellek = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* bellekte kalır */ } };
@@ -45,7 +63,7 @@
 
   const cevap = async (yol, { method = 'GET', body } = {}) => {
     await new Promise((ok) => setTimeout(ok, 120));
-    const s = oku(), simdi = new Date().toISOString(), p = yol.split('/').filter(Boolean).map(decodeURIComponent), ucu = `${method} ${yol}`;
+    const s = ek(oku()), simdi = new Date().toISOString(), p = yol.split('/').filter(Boolean).map(decodeURIComponent), ucu = `${method} ${yol}`;
     const bakiye = () => s.defter.reduce((n, d) => n + d.amount, 0);
     const bul = (dizi, id, ad) => dizi.find((x) => x.id === id) || hata(404, `${ad} not found`);
     const don = (x) => { yaz(s); return kopya(x); };
@@ -71,9 +89,23 @@
       case 'GET /me/dashboard': return don({ balance: bakiye(), pendingActivations: s.hak, activities: s.aktivite, pointHistory: s.defter, orders: s.orders });
       case 'POST /me/points/activate': {
         const h = s.hak.find((x) => x.token === body?.token) || hata(400, 'Activation already used');
-        s.hak = s.hak.filter((x) => x !== h); s.aktivite.find((a) => a.id === h.activity.id).status = 'ACTIVATED';
-        s.defter.push({ id: kimlik('d'), type: 'ACTIVITY_EARN', amount: 1, createdAt: simdi }); return don({ ok: true });
+        puanAl(s, h); return don({ ok: true });
       }
+      case 'GET /me/earn': return don({ photo: { points: 1, items: s.foto.map(({ image, ...f }) => f) }, code: { perDay: 2 }, invite: s.davet, challenges: [seri(s)] });
+      case 'POST /me/codes': {
+        const kod = String(body.code || '').trim().toLocaleUpperCase('en-US').replace(/[İI]/g, 'I').replace('Ü', 'U'), puan = KODLAR[kod] || hata(404, 'Points code not found');
+        if (s.kod.some((k) => k.kod === kod)) hata(409, 'Points code already used');
+        if (s.kod.filter((k) => k.gun === bugun()).length >= 2) hata(409, 'Daily code limit reached');
+        s.kod.push({ kod, gun: bugun() }); s.defter.push({ id: kimlik('d'), type: 'CODE_EARN', amount: puan, createdAt: simdi }); return don({ points: puan });
+      }
+      case 'POST /me/photos': {
+        if (!(Number(body.minutes) > 30)) hata(400, 'Photo activity too short');
+        if (body.day > bugun() || new Date(body.day) < Date.now() - 8 * GUN) hata(400, 'Photo activity too old');
+        if (s.foto.some((f) => f.day === body.day && f.sport === body.sport && f.status !== 'REJECTED')) hata(409, 'Photo already sent');
+        const f = { id: kimlik('f'), sport: body.sport, day: body.day, minutes: Number(body.minutes), image: body.image, status: 'REVIEW', createdAt: simdi }; s.foto.unshift(f); return don({ id: f.id, status: f.status });
+      }
+      case 'POST /me/invite': return null;
+      case 'GET /admin/photos': return don(s.foto.filter((f) => f.status === 'REVIEW').map((f) => ({ ...f, user: { firstName: s.profil.firstName, lastName: s.profil.lastName } })));
       case 'GET /me/addresses': return don(s.adresler);
       case 'POST /me/addresses': { const a = { id: kimlik('adres'), ...body }; s.adresler.push(a); return don(a); }
       case 'GET /rewards': return don(s.hediye.filter((r) => r.status === 'ACTIVE'));
@@ -97,6 +129,16 @@
     }
     const [a, b, id, is] = p;
     if (a === 'rewards') return don(bul(s.hediye, b, 'Reward'));
+    if (a === 'me' && b === 'points' && p[4] === 'activate') { puanAl(s, s.hak.find((x) => x.id === p[3]) || hata(409, 'Activation already used')); return don({ ok: true }); }
+    if (a === 'admin' && b === 'photos') {
+      const f = bul(s.foto, id, 'Photo'); f.status = body.status; delete f.image;
+      if (f.status === 'APPROVED') {
+        if (gunlukSayi(s, f.day) >= 2) hata(409, 'Daily activity limit reached');
+        s.aktivite.unshift({ id: kimlik('a'), sport: f.sport, status: 'ACTIVATED', startedAt: `${f.day}T09:00:00.000Z`, activityDay: f.day, movingTimeSeconds: f.minutes * 60 });
+        s.defter.push({ id: kimlik('d'), type: 'PHOTO_EARN', amount: 1, createdAt: simdi }); seriBak(s);
+      }
+      return don({ id: f.id, status: f.status });
+    }
     if (a === 'me' && b === 'addresses') {
       const x = bul(s.adresler, id, 'Address');
       if (method === 'PATCH') return don(Object.assign(x, body));
@@ -148,10 +190,11 @@
   const serit = () => {
     document.querySelector('.ornek-serit')?.remove();
     if (!oturum()) return;
-    const el = document.createElement('div'), hak = oku().hak[0], yonetir = oku().profil.adminRoles.length;
+    const el = document.createElement('div'), s = oku(), hak = s.hak[0], yonetir = s.profil.adminRoles.length, foto = (s.foto || []).some((f) => f.status === 'REVIEW');
     el.className = 'ornek-serit'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Örnek hesap');
-    el.innerHTML = `<span>Örnek hesap</span>${hak ? `<a href="aktiflestir.html#token=${hak.token}">E-postadaki bağlantı</a>` : ''}${yonetir ? '<a href="yonetim.html#siparisler">Yönetim</a>' : ''}<button type="button">Başa al</button>`;
-    el.querySelector('button').addEventListener('click', () => { sifirla(); location.reload(); });
+    el.innerHTML = `<span>Örnek hesap</span>${hak ? `<a href="aktiflestir.html#token=${hak.token}">E-posta</a>` : ''}${yonetir ? `<a href="yonetim.html#${foto ? 'fotograflar' : 'siparisler'}">${foto ? 'Fotoğraf onayı' : 'Yönetim'}</a>` : ''}${s.profil.onboardingCompletedAt ? '<button type="button" data-gelsin>Aktivite ekle</button>' : ''}<button type="button" data-basa>Başa al</button>`;
+    el.querySelector('[data-gelsin]')?.addEventListener('click', () => { aktiviteGelsin(); location.reload(); });
+    el.querySelector('[data-basa]').addEventListener('click', () => { sifirla(); location.reload(); });
     document.body.append(el);
   };
   addEventListener('hza:oturum', serit); addEventListener('hza:degisti', serit); serit();

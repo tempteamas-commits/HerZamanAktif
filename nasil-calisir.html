@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/unageo-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unageo-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=28f4ea4c">
+  <link rel="stylesheet" href="assets/css/style.css?v=7752daf3">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -73,6 +73,7 @@
       </nav>
       <p class="site-header__here" aria-hidden="true">Nasıl çalışır?</p>
       <a class="site-header__login" href="giris.html" data-login>Giriş yap</a>
+      <a class="site-header__login" href="hesabim.html#puan-ekle" data-uye hidden>Puan ekle</a>
       <a class="btn btn--primary btn--sm site-header__cta" href="katil.html" data-cta>Kulübe katıl</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobil-menu" data-menu-btn>
         <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -93,6 +94,7 @@
     </nav>
     <a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a>
     <a class="btn btn--ghost btn--block" href="giris.html" data-login>Giriş yap</a>
+    <a class="btn btn--ghost btn--block" href="hesabim.html#puan-ekle" data-uye hidden>Puan ekle</a>
   </div>
 
   <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
@@ -126,7 +128,7 @@
           </li>
           <li class="step-card" id="adim-3">
             <div class="step-card__pic"><img src="assets/img/foto/mola-telefon.webp" srcset="assets/img/foto/800/mola-telefon.webp 800w, assets/img/foto/1200/mola-telefon.webp 1200w, assets/img/foto/mola-telefon.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Çimde oturup telefonuna bakan bir koşucu, tepeden" loading="lazy"><span class="step-tag">03</span></div>
-            <div class="step-card__txt"><h3 class="step-card__name">Bağlantıyı aç</h3><p>Uygun her aktivite için <span class="bol-me">e-postana</span> bir bağlantı gelir. Yedi gün içinde aç, 1 puan bakiyene eklensin.</p></div>
+            <div class="step-card__txt"><h3 class="step-card__name">Puanını al</h3><p>Uygun her aktivite 1 puan getirir. Yedi gün içinde hesabından ya da <span class="bol-me">e-postandaki</span> bağlantıdan al.</p></div>
           </li>
           <li class="step-card" id="adim-4">
             <div class="step-card__pic step-card__pic--urun"><img src="assets/img/hediye/matara.webp" alt="Turuncu termal spor matara" loading="lazy"><span class="step-tag">04</span></div>
@@ -138,6 +140,21 @@
     </section>
     </div>
     
+    <section class="section yol4-sec" id="puan-yollari" aria-labelledby="yollar-baslik">
+      <div class="wrap">
+        <div class="band__head">
+          <h2 id="yollar-baslik" class="display display--1">Puan kazanmanın<br>dört yolu</h2>
+          <p class="lead">Hepsi Hesabım’daki “Puan ekle” bölümünde.</p>
+        </div>
+        <ol class="yol4">
+          <li><strong>+1</strong><h3>Spor yap</h3><p>30 dakikayı aşan aktiviten Strava’dan gelir. Kaydetmeyi unuttuysan fotoğrafını gönder, onaylanınca eklenir.</p></li>
+          <li><strong>Koda göre</strong><h3>Kod gir</h3><p>Etkinliklerde ve kampanyalarda aldığın kodu yaz. Kaç puan getireceği koda göre değişir.</p></li>
+          <li><strong>+5</strong><h3>Meydan okuma tamamla</h3><p>Süresi içinde hedefe ulaşınca bonus puan eklenir.</p></li>
+          <li><strong>+5</strong><h3>Arkadaşını davet et</h3><p>Davetinle üye olan arkadaşın ilk Strava puanını alınca sana da puan gelir.</p></li>
+        </ol>
+      </div>
+    </section>
+    
     <section class="section" aria-labelledby="hesap-baslik">
       <div class="wrap">
         <div class="band__head">
@@ -148,7 +165,7 @@
           <div><dt>Koşu, bisiklet, padel ya da fitness</dt><dd>Spor</dd></div>
           <div><dt>Hareket süresi 30 dakikayı aşıyor, durduğun süreler sayılmıyor</dt><dd>Süre</dd></div>
           <div><dt>İstanbul saatine göre günün ilk iki uygun aktivitesinden biri</dt><dd>Gün</dd></div>
-          <div class="sum__total"><dt>Bağlantıyı açınca bakiyende</dt><dd>1 puan</dd></div>
+          <div class="sum__total"><dt>Puanını alınca bakiyende</dt><dd>1 puan</dd></div>
         </dl>
       </div>
     </section>
@@ -161,7 +178,7 @@
         <dl>
           <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.5 3.8-5.5 7-5.5s5.8 2 7 5.5"/></svg>Üyelik</dt><dd>Üyelik <b>18 yaş</b> ve üzeri içindir. Google, Apple ya da e-postayla girilir; profil ve Strava bağlantısıyla tamamlanır.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Günlük sınır</dt><dd>İstanbul saatine göre günün <b>ilk iki</b> uygun aktivitesi hak kazanır. Sonradan silinen bir aktivitenin yerine üçüncü aktivite geriye dönük hak kazanmaz.</dd></div>
-          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Bağlantıyı açma</dt><dd>Uygun her aktivite için e-postana <b>1 puanlık</b> bir bağlantı gelir. <b>Yedi gün</b> içinde açıp giriş yaptığında puan bakiyene eklenir. Süresi geçen bağlantı puana dönüşmez.</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Puanı alma</dt><dd>Uygun her aktivite <b>1 puan</b> getirir. <b>Yedi gün</b> içinde Hesabım’dan ya da e-postana gelen bağlantıdan alırsın. Süresi geçen puan silinir.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Strava’dan önce</dt><dd>Strava hesabını bağlamadan önce yaptığın aktiviteler sayılmaz.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/></svg>Düzeltme</dt><dd>Strava’dan silinen ya da koşulları sağlamaz hale gelen aktivitenin puanı geri alınır. Bakiye bu yüzden eksiye düşebilir.</dd></div>
           <div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Puanlar</dt><dd>Başka hesaba aktarılamaz, paraya çevrilemez. Her siparişte tek hediye seçilir.</dd></div>
@@ -231,12 +248,12 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/api.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/ornek-hesap.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/app.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/admin.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/takvim.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/motion.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/main.js?v=7752daf3" defer></script>
+  <script src="assets/js/api.js?v=7752daf3" defer></script>
+  <script src="assets/js/ornek-hesap.js?v=7752daf3" defer></script>
+  <script src="assets/js/app.js?v=7752daf3" defer></script>
+  <script src="assets/js/admin.js?v=7752daf3" defer></script>
+  <script src="assets/js/takvim.js?v=7752daf3" defer></script>
+  <script src="assets/js/motion.js?v=7752daf3" defer></script>
 </body>
 </html>

@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/unageo-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unageo-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=28f4ea4c">
+  <link rel="stylesheet" href="assets/css/style.css?v=7752daf3">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -73,6 +73,7 @@
       </nav>
       <p class="site-header__here" aria-hidden="true">Sık sorulanlar</p>
       <a class="site-header__login" href="giris.html" data-login>Giriş yap</a>
+      <a class="site-header__login" href="hesabim.html#puan-ekle" data-uye hidden>Puan ekle</a>
       <a class="btn btn--primary btn--sm site-header__cta" href="katil.html" data-cta>Kulübe katıl</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobil-menu" data-menu-btn>
         <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -93,6 +94,7 @@
     </nav>
     <a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a>
     <a class="btn btn--ghost btn--block" href="giris.html" data-login>Giriş yap</a>
+    <a class="btn btn--ghost btn--block" href="hesabim.html#puan-ekle" data-uye hidden>Puan ekle</a>
   </div>
 
   <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
@@ -141,19 +143,19 @@
               </details>
               <details>
                 <summary>Puan nasıl kazanılır?</summary>
-                <div class="faq__answer"><p>Strava’dan gelen uygun her aktivite 1 puan getirir. Uygun aktivite: koşu, bisiklet, padel ya da fitness; hareket süresi 30 dakikayı aşan; İstanbul saatine göre günün ilk iki uygun aktivitesinden biri.</p></div>
+                <div class="faq__answer"><p>Dört yolu var: spor yapmak, kod girmek, meydan okuma tamamlamak ve arkadaşını davet etmek. Hepsi Hesabım’daki “Puan ekle” bölümünde. Uygun her aktivite 1 puan getirir. Uygun aktivite: koşu, bisiklet, padel ya da fitness; hareket süresi 30 dakikayı aşan; İstanbul saatine göre günün ilk iki uygun aktivitesinden biri.</p></div>
               </details>
               <details>
-                <summary>Bağlantıyı açmazsam ne olur?</summary>
-                <div class="faq__answer"><p>Uygun her aktivite için e-postana bir bağlantı gelir. Yedi gün içinde açıp hesabınla giriş yaptığında 1 puan bakiyene eklenir. Süresi geçen bağlantı puana dönüşmez.</p></div>
+                <summary>Puanımı almazsam ne olur?</summary>
+                <div class="faq__answer"><p>Uygun her aktivitenin puanını yedi gün içinde Hesabım’dan ya da e-postana gelen bağlantıdan alman gerekir. Süresi geçen puan silinir.</p></div>
               </details>
               <details>
                 <summary>Strava neden gerekiyor?</summary>
-                <div class="faq__answer"><p>Aktivitenin spor türünü, hareket süresini ve zamanını Strava üzerinden alırız; puanın bu bilgilerle belirlenir. Ham ayrıntılar yedi gün sonra silinir. Bağlantıyı istediğin zaman hesabından kaldırabilirsin; bekleyen bağlantıların kendi son günlerine kadar geçerli kalır.</p></div>
+                <div class="faq__answer"><p>Aktivitenin spor türünü, hareket süresini ve zamanını Strava üzerinden alırız; puanın bu bilgilerle belirlenir. Ham ayrıntılar yedi gün sonra silinir. Bağlantıyı istediğin zaman hesabından kaldırabilirsin; bekleyen puanların kendi son günlerine kadar geçerli kalır.</p></div>
               </details>
               <details>
                 <summary>Strava kullanmadan puan toplayabilir miyim?</summary>
-                <div class="faq__answer"><p>Şimdilik hayır. Üyelik ve puanlar Strava bağlantısıyla çalışır.</p></div>
+                <div class="faq__answer"><p>Üyelik Strava bağlantısıyla tamamlanır. Strava’ya kaydetmeyi unuttuğun bir aktivitenin fotoğrafını son yedi gün içinde gönderebilirsin; kulüp onaylayınca 1 puan eklenir. Kod, meydan okuma ve davet de puan getirir.</p></div>
               </details>
               <details>
                 <summary>Bakiyem neden eksiye düştü?</summary>
@@ -243,12 +245,12 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/api.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/ornek-hesap.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/app.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/admin.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/takvim.js?v=28f4ea4c" defer></script>
-  <script src="assets/js/motion.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/main.js?v=7752daf3" defer></script>
+  <script src="assets/js/api.js?v=7752daf3" defer></script>
+  <script src="assets/js/ornek-hesap.js?v=7752daf3" defer></script>
+  <script src="assets/js/app.js?v=7752daf3" defer></script>
+  <script src="assets/js/admin.js?v=7752daf3" defer></script>
+  <script src="assets/js/takvim.js?v=7752daf3" defer></script>
+  <script src="assets/js/motion.js?v=7752daf3" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* HerZamanAktif — yönetim (yonetim.html).
    Menü, üyenin rollerine göre çizilir; asıl yetki denetimini backend yapar, 403 ayrıca karşılanır.
-   Manuel puan ekleme/çıkarma, sipariş iptali ya da stok yönetimi bilerek yoktur. */
+   Fotoğraf onayı dışında puan elle verilmez; manuel puan ekleme/çıkarma, sipariş iptali ya da stok yönetimi bilerek yoktur. */
 (() => {
   const root = document.querySelector('[data-admin]');
   if (!root) return;
@@ -14,6 +14,7 @@
   const TABS = [
     ['genel', 'Genel bakış', 'ANALYST'],
     ['kullanicilar', 'Kullanıcılar', 'USER_MANAGER'],
+    ['fotograflar', 'Fotoğraflar', 'USER_MANAGER'],
     ['urunler', 'Ürünler', 'PRODUCT_MANAGER'],
     ['siparisler', 'Siparişler', 'ORDER_MANAGER'],
     ['yetkiler', 'Yetkiler', 'SUPER_ADMIN'],
@@ -159,7 +160,17 @@
       ${failed}`;
   };
 
-  const RENDER = { genel, kullanicilar, urunler, siparisler, yetkiler, kuyruklar };
+  /* ---------- Fotoğraf onayı: Strava'ya kaydedilemeyen aktiviteler ---------- */
+  const fotograflar = async () => {
+    const list = await HZA.admin.photos();
+    return `<h2 class="display">Fotoğraf onayı</h2>
+      <p class="muted">Süre ve tarih görünmeli, aktivite 30 dakikayı aşmalı. Onaylanan fotoğraf üyeye 1 puan ekler.</p>
+      ${list.length ? `<ul class="foto-o">${list.map((f) => `<li>${f.image || f.imageUrl ? `<img src="${esc(f.image || f.imageUrl)}" alt="${esc(U.sport(f.sport))} aktivitesinin fotoğrafı">` : ''}
+        <div><h3>${esc(f.user?.firstName || '')} ${esc(f.user?.lastName || '')}</h3><p>${esc(U.sport(f.sport))} · ${esc(U.day(f.day))} · ${U.num(f.minutes)} dk</p>
+        <div class="actions"><button class="btn btn--sm btn--light" type="button" data-foto="${esc(f.id)}" data-karar="APPROVED">Onayla</button><button class="btn btn--sm btn--ghost" type="button" data-foto="${esc(f.id)}" data-karar="REJECTED">Reddet</button></div></div></li>`).join('')}</ul>` : '<p class="muted">Onay bekleyen fotoğraf yok.</p>'}`;
+  };
+
+  const RENDER = { fotograflar, genel, kullanicilar, urunler, siparisler, yetkiler, kuyruklar };
   let tab = null;
   const show = async (focus) => {
     $$('[data-tab]').forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-current', String(on)); if (on) b.parentElement.scrollLeft = b.offsetLeft - 24; }); // telefonda seçili sekme görünür kalır
@@ -188,6 +199,7 @@
     const run = (fn, ok) => U.busy(t, async () => { try { await fn(); if (ok) U.live(ok); await show(); } catch (err) { U.live(err.message, 'error'); if (err.status === 401) start(); } });
     if (t.dataset.tab) { tab = t.dataset.tab; history.replaceState(null, '', `#${tab}`); userDetail = editing = shipping = failedOf = null; return show(true); }
     if (t.matches('[data-retry]')) return show();
+    if (t.dataset.foto) return run(() => HZA.admin.reviewPhoto(t.dataset.foto, t.dataset.karar), t.dataset.karar === 'APPROVED' ? 'Fotoğraf onaylandı, 1 puan eklendi.' : 'Fotoğraf reddedildi.');
     if (t.dataset.user) { userDetail = t.dataset.user; return show(true); }
     if (t.matches('[data-back]')) { userDetail = null; return show(true); }
     if (t.dataset.edit) { editing = t.dataset.edit; await show(); return $('[data-reward] input')?.focus(); }

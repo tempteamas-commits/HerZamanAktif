@@ -93,7 +93,7 @@ const responsive = (html) => html.replace(/<img\b([^>]*?)\ssrc="assets\/img\/fot
 
 const pagesDir = path.join(root, 'src/pages');
 // Birleştirilen sayfalar: eski ad → [yeni sayfa, bölüm]. Kaynakları kalsa da sayfa olarak üretilmez.
-const tasinan = { 'puan-topla': ['nasil-calisir', 'kurallar'] };
+const tasinan = { 'puan-topla': ['nasil-calisir', 'puan-yollari'] };
 const sayfalar = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html') && !(f.replace(/\.html$/, '') in tasinan));
 // Her sayfanın açılış fotoğrafları: bağlantının üstüne gelince önceden indirilir, geçiş boş sayfaya açılmaz.
 const covers = Object.fromEntries(sayfalar.map((f) =>

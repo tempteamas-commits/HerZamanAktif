@@ -11,7 +11,7 @@
   /* ---------- Türkçe etiketler (backend enum değerleri kullanıcıya gösterilmez) ---------- */
   const labels = {
     sport: { RUNNING: 'Koşu', CYCLING: 'Bisiklet', PADEL: 'Padel', FITNESS: 'Fitness' },
-    activity: { PENDING: 'Bağlantı açılmadı', ACTIVATED: 'Puan kazanıldı', EXPIRED: 'Süresi doldu', INELIGIBLE: 'Uygun değil', REVOKED: 'Geri alındı' },
+    activity: { PENDING: 'Puanını al', ACTIVATED: 'Puan kazanıldı', EXPIRED: 'Süresi doldu', INELIGIBLE: 'Uygun değil', REVOKED: 'Geri alındı' },
     // Uygun olmama nedenleri; bilinmeyen kod gelirse genel metin gösterilir.
     reason: {
       DAILY_LIMIT: 'Günün ilk iki uygun aktivitesi zaten sayıldı.',
@@ -22,7 +22,8 @@
       NO_LONGER_ELIGIBLE: 'Aktivite güncellendi ve artık koşulları sağlamıyor.',
     },
     order: { RECEIVED: 'Sipariş alındı', PREPARING: 'Hazırlanıyor', SHIPPED: 'Kargoya verildi', DELIVERED: 'Teslim edildi', CANCELLED: 'İptal edildi' },
-    ledger: { ACTIVITY_EARN: 'Aktivite puanı', ORDER_SPEND: 'Hediye siparişi', ORDER_REFUND: 'Sipariş iptal iadesi', ACTIVITY_REVERSAL: 'Aktivite düzeltmesi' },
+    ledger: { ACTIVITY_EARN: 'Aktivite puanı', ORDER_SPEND: 'Hediye siparişi', ORDER_REFUND: 'Sipariş iptal iadesi', ACTIVITY_REVERSAL: 'Aktivite düzeltmesi', PHOTO_EARN: 'Fotoğraflı aktivite', CODE_EARN: 'Kod', CHALLENGE_BONUS: 'Meydan okuma', INVITE_BONUS: 'Arkadaş daveti' },
+    photo: { REVIEW: 'İnceleniyor', APPROVED: 'Onaylandı', REJECTED: 'Kabul edilmedi' },
     userStatus: { ACTIVE: 'Aktif', SUSPENDED: 'Askıya alındı', CLOSED: 'Kapatıldı' },
     rewardStatus: { ACTIVE: 'Yayında', INACTIVE: 'Yayında değil', REMOVED: 'Kaldırıldı' },
     role: { SUPER_ADMIN: 'Süper yönetici', USER_MANAGER: 'Kullanıcı yönetimi', PRODUCT_MANAGER: 'Ürün yönetimi', ORDER_MANAGER: 'Sipariş yönetimi', ANALYST: 'Analiz' },
@@ -37,8 +38,8 @@
     [/Minimum age is 18/i, 'Üyelik için 18 yaşını doldurmuş olman gerekiyor.'],
     [/Address used by an order/i, 'Bu adres bir siparişte kullanıldığı için silinemiyor. Bilgilerini düzenleyebilirsin.'],
     [/Shipped orders cannot be cancelled/i, 'Kargoya verilen sipariş iptal edilemez.'],
-    [/Activation already used/i, 'Bu bağlantı daha önce açılmış.'],
-    [/Activation expired/i, 'Bu bağlantının yedi günlük süresi dolmuş.'],
+    [/Activation already used/i, 'Bu puan daha önce alınmış.'],
+    [/Activation expired/i, 'Bu puanın yedi günlük süresi dolmuş.'],
     [/no longer eligible/i, 'Bu hak artık geçerli değil. Aktivite silinmiş ya da koşulları sağlamıyor olabilir.'],
     [/Activation not found/i, 'Bu bağlantı bu hesaba ait değil ya da geçersiz.'],
     [/Account not registered/i, 'Bu hesapla henüz üye olunmamış.'],
@@ -57,6 +58,15 @@
     [/Order not found/i, 'Sipariş bulunamadı.'],
     [/Address not found/i, 'Adres bulunamadı.'],
     [/(STRAVA_[A-Z_]+|DATA_ENCRYPTION_KEY) .*not configured/i, 'Strava bağlantısı henüz açılmadı.'],
+    [/Points code not found/i, 'Bu kodu bulamadık. Yazımını kontrol edip tekrar dene.'],
+    [/Points code already used/i, 'Bu kodu daha önce kullandın.'],
+    [/Points code expired/i, 'Bu kodun süresi dolmuş.'],
+    [/Daily code limit/i, 'Bugünkü kod hakkın doldu. Yarın tekrar dene.'],
+    [/Photo activity too short/i, 'Aktivite 30 dakikayı aşmalı.'],
+    [/Photo activity too old/i, 'Yalnızca son yedi günün aktivitesi gönderilebilir.'],
+    [/Daily activity limit/i, 'O gün için iki aktivite zaten sayılmış. Bu fotoğraf puana dönüşemez.'],
+    [/Photo already sent/i, 'Bu gün için aynı spordan bir fotoğraf zaten gönderdin.'],
+    [/Image could not be read/i, 'Bu dosya açılamadı. JPEG, PNG ya da WebP bir fotoğraf seç.'],
     [/Email code is invalid or expired/i, 'Kod hatalı ya da süresi dolmuş. Kontrol et ya da yeni kod iste.'],
     [/(APPLE_[A-Z_]+|GOOGLE_CLIENT_ID|EMAIL_LOGIN).* not configured|verifier is not configured/i, 'Bu giriş yöntemi henüz açılmadı.'],
     [/Identity ticket is invalid or expired/i, 'Giriş süresi doldu. Lütfen hesabınla yeniden devam et.'],
@@ -253,6 +263,15 @@
   };
 
   /* ---------- Üye ---------- */
+  /* Fotoğraf tarayıcıda küçültülür ve yeniden kaydedilir; böylece konum gibi gizli bilgiler (EXIF) hiç gönderilmez. */
+  const kucult = async (file, enBuyuk) => {
+    try {
+      const b = await createImageBitmap(file), k = Math.min(1, enBuyuk / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+      return c;
+    } catch { throw new HzaError({ status: 400, detail: 'Image could not be read' }); }
+  };
   const me = {
     signedIn: () => !!load()?.refreshToken,
     /** Profil + Strava özeti + adminRoles. Oturum yoksa null. */
@@ -267,6 +286,27 @@
     async updateAddress(id, d) { const a = await request(`/me/addresses/${encodeURIComponent(id)}`, { method: 'PATCH', body: d }); changed('adres'); return a; },
     async deleteAddress(id) { await request(`/me/addresses/${encodeURIComponent(id)}`, { method: 'DELETE' }); changed('adres'); },
     /** E-postadaki aktivasyon token'ıyla 1 puanlık hakkı puana çevirir. */
+    /** Bekleyen 1 puanlık hakkı panelden alır; e-postadaki bağlantıya gerek kalmaz. id: dashboard().pendingActivations[].id */
+    async claim(id) { const r = await request(`/me/points/pending-activations/${encodeURIComponent(id)}/activate`, { method: 'POST' }); changed('puan'); return r; },
+    /**
+     * Strava dışındaki puan yolları: { photo, code, invite, challenges }. Açık olmayan yol cevapta bulunmaz.
+     * Uç henüz yoksa ya da ulaşılamazsa null döner; ekran o yolları "Yakında" diye gösterir.
+     */
+    earn: () => once('earn', () => request('/me/earn')).catch((e) => { if (e.status === 401) throw e; return null; }),
+    async redeem(code) { const r = await request('/me/codes', { method: 'POST', body: { code } }); changed('puan'); return r; },
+    /** d: { sport, day (YYYY-AA-GG), minutes, file } */
+    async sendPhoto({ file, ...d }) {
+      let r;
+      if (window.HZA_ORNEK?.acik()) r = await request('/me/photos', { method: 'POST', body: { ...d, image: (await kucult(file, 480)).toDataURL('image/jpeg', 0.7) } });
+      else {
+        const blob = await kucult(file, 1600).then((c) => new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85)));
+        const form = new FormData(); Object.entries(d).forEach(([k, v]) => form.append(k, v)); form.append('file', blob, 'aktivite.jpg');
+        r = await request('/me/photos', { method: 'POST', form, timeout: 60000 });
+      }
+      changed('foto'); return r;
+    },
+    /** Yeni üyenin geldiği davet kodunu bildirir. Üyelikten hemen sonra bir kez çağrılır. */
+    useInvite: (code) => request('/me/invite', { method: 'POST', body: { code } }),
     async activate(token) { const r = await request('/me/points/activate', { method: 'POST', body: { token } }); changed('puan'); return r; },
   };
 
@@ -345,6 +385,9 @@
     deleteImage: (id) => request(`/admin/rewards/${enc(id)}/image`, { method: 'DELETE' }),
     orders: () => request('/admin/orders'),
     updateOrder: (id, d) => request(`/admin/orders/${enc(id)}`, { method: 'PATCH', body: d }),
+    /** Onay bekleyen aktivite fotoğrafları */
+    photos: () => request('/admin/photos'),
+    reviewPhoto: (id, status) => request(`/admin/photos/${enc(id)}`, { method: 'PATCH', body: { status } }).then((r) => { changed('foto'); return r; }),
     queues: () => request('/admin/queues'),
     failedJobs: (q) => request(`/admin/queues/${enc(q)}/failed`),
     retryJob: (q, job) => request(`/admin/queues/${enc(q)}/${enc(job)}/retry`, { method: 'POST' }),

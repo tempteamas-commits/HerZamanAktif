@@ -24,7 +24,7 @@
   const sport = (s) => L.sport[s] || 'Her spor';
   const shortId = (id) => String(id).slice(-8).toUpperCase();
 
-  const CITIES = 'Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartın,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak'.split(',');
+  const CITIES = 'Adana,Adıyaman,Afyonkarahisar,Ağrı,Aksaray,Amasya,Ankara,Antalya,Ardahan,Artvin,Aydın,Balıkesir,Bartin,Batman,Bayburt,Bilecik,Bingöl,Bitlis,Bolu,Burdur,Bursa,Çanakkale,Çankırı,Çorum,Denizli,Diyarbakır,Düzce,Edirne,Elazığ,Erzincan,Erzurum,Eskişehir,Gaziantep,Giresun,Gümüşhane,Hakkari,Hatay,Iğdır,Isparta,İstanbul,İzmir,Kahramanmaraş,Karabük,Karaman,Kars,Kastamonu,Kayseri,Kilis,Kırıkkale,Kırklareli,Kırşehir,Kocaeli,Konya,Kütahya,Malatya,Manisa,Mardin,Mersin,Muğla,Muş,Nevşehir,Niğde,Ordu,Osmaniye,Rize,Sakarya,Samsun,Şanlıurfa,Siirt,Sinop,Şırnak,Sivas,Tekirdağ,Tokat,Trabzon,Tunceli,Uşak,Van,Yalova,Yozgat,Zonguldak'.split(',');
   const cityOptions = (sel) => `<option value="">İl seç</option>${CITIES.map((c) => `<option${c === sel ? ' selected' : ''}>${c}</option>`).join('')}${sel && !CITIES.includes(sel) ? `<option selected>${esc(sel)}</option>` : ''}`;
 
   /* ---------- Ortak parçalar ---------- */
@@ -51,7 +51,7 @@
   /** Puan sayacı: her puan bir eğik çizgi. Uzun hedefte çizgiler okunmaz, tek çubuğa döner. */
   const cizgi = (hedef, dolu, { bekleyen = 0, yeni = false, etiket } = {}) => {
     const d = Math.max(0, Math.min(hedef, dolu)), b = Math.max(0, Math.min(hedef - d, bekleyen));
-    const ad = etiket || `${num(hedef)} puanın ${num(d)} tanesi doldu${b ? `, ${num(b)} puan bağlantıyı açmanı bekliyor` : ''}`;
+    const ad = etiket || `${num(hedef)} puanın ${num(d)} tanesi doldu${b ? `, ${num(b)} puan alınmayı bekliyor` : ''}`;
     if (hedef > 20) return `<div class="cz cz--uzun" role="img" aria-label="${ad}" style="--d:${(d / hedef) * 100}%;--b:${((d + b) / hedef) * 100}%"><i></i></div>`;
     return `<div class="cz${yeni ? ' cz--yeni' : ''}" role="img" aria-label="${ad}">${Array.from({ length: hedef }, (_, k) => `<i class="${k < d ? 'is-dolu' : k < d + b ? 'is-bekler' : ''}${yeni && k === d - 1 ? ' is-son' : ''}" style="--k:${k}"></i>`).join('')}</div>`;
   };
@@ -128,6 +128,7 @@
     const signed = HZA.me.signedIn();
     $$('[data-login]').forEach((a) => { a.hidden = signed; });
     $$('[data-guest]').forEach((el) => { el.hidden = signed; });
+    $$('[data-uye]').forEach((el) => { el.hidden = !signed; });
     $$('main a.btn[href="katil.html"], main a[data-member]').forEach((a) => {
       a.dataset.member = ''; a.href = signed ? 'hesabim.html' : 'katil.html'; a.textContent = signed ? 'Hesabıma git' : 'Kulübe katıl';
     });
@@ -164,6 +165,9 @@
   if (authBox) {
     const params = new URLSearchParams(location.search);
     const next = safeNext(params.get('sonra')) || 'hesabim.html';
+    // Davet kodu Apple dönüşünde kaybolmasın diye sekme içinde tutulur.
+    let davet = (params.get('davet') || '').match(/^[\w-]{3,32}$/)?.[0] || '';
+    try { davet ? sessionStorage.setItem('hza-davet', davet) : (davet = sessionStorage.getItem('hza-davet') || ''); } catch { /* yalnızca bu sayfada */ }
     const ADIMLAR = ['Hesap', 'Profil', 'Strava'];
     const steps = (at) => `<ol class="steps" aria-label="Üyelik adımları">${ADIMLAR.map((s, i) => `<li${i === at ? ' aria-current="step"' : ''}${i < at ? ' class="is-done"' : ''}>${s}</li>`).join('')}</ol>`;
     let pending = null; // { provider, proof: { idToken } | { identityTicket }, email, profile }
@@ -177,7 +181,7 @@
     const choose = () => {
       baslik(ilk);
       const yonetici = authBox.dataset.auth === 'giris' && window.HZA_ORNEK; // yalnızca localhost'ta tanımlıdır
-      authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}
+      authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}${davet && authBox.dataset.auth === 'katil' ? '<p class="auth-davet">Arkadaşın seni davet etti.</p>' : ''}
         ${yonetici ? '<div class="auth-yerel"><button class="btn btn--dark btn--block" type="button" data-yonetici>Yönetici olarak gir</button><p>Örnek hesap, 500 puan. Yalnızca bu bilgisayarda görünür.</p></div>' : ''}
         <div class="auth-providers">
           <div class="auth-google" data-google>${off('Google ile devam et')}</div>
@@ -296,6 +300,7 @@
         busy(e.submitter, async () => {
           try {
             await HZA.auth.register({ provider: pending.provider, ...pending.proof, firstName: fd.get('firstName').trim(), lastName: fd.get('lastName').trim(), birthDate: fd.get('birthDate'), phone: fd.get('phone').trim(), city: fd.get('city'), sports });
+            if (davet) { await HZA.me.useInvite(davet).catch(() => {}); try { sessionStorage.removeItem('hza-davet'); } catch { /* yok */ } }
             pending = null;
             location.replace(next === 'hesabim.html' ? 'hesabim.html?yeni=1' : next);
           } catch (err) {
@@ -575,7 +580,7 @@
       const [d, gifts] = await Promise.all([HZA.me.dashboard(), HZA.rewards.list().catch(() => [])]);
       const u = uyeDurumu(d, gifts), hedef = u.alinir.at(-1) || u.sonraki, b = u.bekleyen.length;
       const yolda = u.siparis && u.siparis.status !== 'DELIVERED' ? u.siparis : null;
-      const soz = b ? `<strong>${num(b)} puanın hazır.</strong> E-postana gelen bağlantıyı aç, bakiyene eklensin.`
+      const soz = b ? `<strong>${num(b)} puanın hazır.</strong> Hesabından al, bakiyene eklensin.`
         : yolda ? `<strong>${SIPARIS_BASLIK[yolda.status]}.</strong> ${esc(yolda.reward?.name || '')}`
         : u.alinir.length ? `<strong>Puanın yetiyor.</strong> ${esc(hedef.name)} seni bekliyor.`
         : hedef ? `<strong>${esc(hedef.name)}</strong> için ${num(hedef.pointsCost - d.balance)} puan kaldı.` : `Bakiyen <strong>${num(d.balance)} Aktif Puan</strong>.`;
@@ -583,7 +588,7 @@
       box.classList.add('hero-uye');
       box.innerHTML = `<h1 id="hero-baslik" class="display"><span>Merhaba,</span><span>${esc(p.firstName)}<span class="slash">/</span></span></h1>
         <div class="hero-uye__durum">${yolda && !b ? cizgi(4, HZA.ORDER_FLOW.indexOf(yolda.status) + 1, { etiket: `Sipariş durumu: ${L.order[yolda.status]}` }) : hedef ? cizgi(hedef.pointsCost, d.balance, { bekleyen: b }) : ''}<p class="lead">${soz}</p></div>
-        <div class="actions"><a class="btn btn--primary" href="${al ? `hediyeler.html?hediye=${encodeURIComponent(hedef.id)}` : 'hesabim.html'}">${al ? 'Hediyeni al' : yolda && !b ? 'Siparişimi takip et' : 'Hesabıma git'}</a><a class="btn btn--ghost" href="hediyeler.html">Hediyelere bak</a></div>`;
+        <div class="actions"><a class="btn btn--primary" href="${al ? `hediyeler.html?hediye=${encodeURIComponent(hedef.id)}` : b ? 'hesabim.html#puan-ekle' : 'hesabim.html'}">${al ? 'Hediyeni al' : b ? 'Puanımı al' : yolda ? 'Siparişimi takip et' : 'Hesabıma git'}</a><a class="btn btn--ghost" href="hediyeler.html">Hediyelere bak</a></div>`;
     } catch { /* veri gelmezse tanıtım ekranı kalır */ } finally { box.classList.remove('is-bekle'); }
   };
 
@@ -655,18 +660,6 @@
     return `<li class="act"><span class="act__ico" aria-hidden="true">${SPORT_ICON[a.sport] || ''}</span><div><h3>${esc(sport(a.sport))}</h3><p>${esc(meta)}</p>${why}</div>${badge(ACT_TONE[a.status] || 'muted', L.activity[a.status] || a.status)}</li>`;
   };
 
-  const pendingCard = (x) => {
-    const left = new Date(x.expiresAt).getTime() - Date.now(), soon = left < 2 * 864e5;
-    const a = x.activity || {};
-    return `<li class="right${soon ? ' right--soon' : ''}">
-      <p class="right__pts"><strong>1</strong> puanlık hak</p>
-      <h3>${esc(sport(a.sport))}</h3>
-      <p>${esc(a.startedAt ? dateTime(a.startedAt) : a.activityDay ? day(a.activityDay) : 'Ayrıntı saklanmıyor')}</p>
-      <p class="right__left">${kalanSure(x.expiresAt)}</p>
-      <p class="right__end">Son gün: ${esc(dateTime(x.expiresAt))}</p>
-    </li>`;
-  };
-
   // Siparişin yolu: dikey çizgi, bulunulan adım vurgulu.
   const yol = (o) => {
     const at = HZA.ORDER_FLOW.indexOf(o.status);
@@ -705,7 +698,7 @@
     const vurgu = b || (u.siparis?.status === 'DELIVERED') ? 'btn--light' : 'btn--primary';
     const yeni = !d.activities.length;
     return `
-      ${b ? `<section class="hazir" aria-labelledby="h-hazir"><div><h2 id="h-hazir">${num(b)} puanın hazır</h2><p>E-postana gelen ${b > 1 ? 'bağlantıları' : 'bağlantıyı'} aç, puan bakiyene eklensin.</p></div><p class="hazir__sure">${b > 1 ? '<span>İlkine</span> ' : ''}${kalanSure(u.bekleyen[0].expiresAt)}</p></section>` : ''}
+      ${b ? `<section class="hazir" aria-labelledby="h-hazir"><div><h2 id="h-hazir">${num(b)} puanın hazır</h2><p>${b > 1 ? 'İlki için ' : ''}${kalanSure(u.bekleyen[0].expiresAt)}</p></div>${b > 1 ? '<button class="btn btn--siyah" type="button" data-sekme-git="puan">Puanlarımı al</button>' : `<button class="btn btn--siyah" type="button" data-al="${esc(u.bekleyen[0].id)}">Puanımı al</button>`}</section>` : ''}
       ${eksi ? '<p class="msg">Bakiyen eksiye düştü. Bir aktivitenin sağlayıcı tarafından silinmesi ya da geçersiz hale gelmesi nedeniyle bakiye düzeltmesi yapılmış olabilir.</p>' : ''}
       ${u.siparis ? siparisKarti(u.siparis, true) : ''}
       ${u.acikSiparis > 1 ? `<p class="ozet__cok"><button class="link" type="button" data-sekme-git="siparis">${num(u.acikSiparis)} açık siparişinin hepsini gör</button></p>` : ''}
@@ -719,18 +712,98 @@
             : yeni ? '' : `<a class="btn ${vurgu}" href="hediyeler.html#magaza">Hediyelere bak</a>`}</div>
       </section>` : ''}
       ${bagli ? '' : `<section class="siradaki"><h2>Strava bağlı değil</h2><p>Yeni aktivitelerin alınmıyor. Puan kazanmaya devam etmek için yeniden bağlan.</p>${st?.configured === false ? '' : '<button class="btn btn--light" type="button" data-act="strava-bagla">Strava’ya bağlan</button>'}</section>`}
-      ${yeni ? (bagli ? `<section class="siradaki"><h2>Sırada ilk sporun var</h2><p>30 dakikayı aşan koşu, bisiklet, padel ya da fitness. Strava’ya kaydet, aktiviten burada görünsün.</p><a class="btn ${vurgu}" href="nasil-calisir.html">Puan nasıl kazanılır?</a></section>` : '')
+      ${yeni ? (bagli ? `<section class="siradaki"><h2>Sırada ilk sporun var</h2><p>30 dakikayı aşan koşu, bisiklet, padel ya da fitness. Strava’ya kaydet, aktiviten burada görünsün.</p><button class="btn ${vurgu}" type="button" data-sekme-git="puan">Puan kazanma yolları</button></section>` : '')
         : `<section class="acc-sec" aria-labelledby="h-son"><div class="acc-sec__bas"><h2 id="h-son" class="display">Son aktivitelerin</h2><button class="link" type="button" data-sekme-git="aktivite">Tümünü gör</button></div><ul class="rows">${d.activities.slice(0, 3).map(activityRow).join('')}</ul></section>`}`;
   };
 
+  /* Puan ekle: üstte alınmayı bekleyen puanlar, altta dört yol. Yolların kuralını ve puanını backend verir;
+     henüz açılmamış yol formsuz, "Yakında" etiketiyle görünür. */
+  const IKON = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const YOL_IKON = { spor: SPORT_ICON.RUNNING, kod: IKON('<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01"/>'),
+    meydan: IKON('<path d="M5 21V4M5 5h11l-2 3.5 2 3.5H5"/>'), davet: IKON('<circle cx="9" cy="8" r="3.4"/><path d="M3 20c.6-3.6 2.9-5.5 6-5.5s5.4 1.9 6 5.5M18.5 8v6M15.5 11h6"/>') };
+  const istGun = (t = Date.now()) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(t));
+  const yolKart = (k, baslik, puan, metin, ic, acik = true) => `<section class="ekle__kart${acik ? '' : ' is-yakinda'}" aria-labelledby="yol-${k}">
+      <div class="ekle__ust"><span class="ekle__ico">${YOL_IKON[k]}</span>${acik ? `<span class="ekle__puan">${puan}</span>` : badge('muted', 'Yakında')}</div>
+      <h3 id="yol-${k}">${baslik}</h3><p>${metin}</p>${acik && ic ? `<div class="ekle__ic">${ic}</div>` : ''}</section>`;
+  const puanHtml = (d, y, p, st) => {
+    const hak = d.pendingActivations.filter((x) => new Date(x.expiresAt) > Date.now()).sort((a, b) => new Date(a.expiresAt) - new Date(b.expiresAt));
+    const bagli = p.sportConnection && !p.sportConnection.disconnectedAt, gun = istGun();
+    const bugun = Math.min(2, d.activities.filter((a) => String(a.activityDay || '').slice(0, 10) === gun && ['PENDING', 'ACTIVATED'].includes(a.status)).length);
+    const foto = y?.photo?.items || [], m = (y?.challenges || [])[0], dv = y?.invite, arti = (n) => `+${num(n)} puan`;
+    return `
+      <section class="acc-sec" aria-labelledby="h-hak">
+        <h2 id="h-hak" class="display">${hak.length ? 'Alınmayı bekleyen puanlar' : 'Bekleyen puanın yok'}</h2>
+        ${hak.length ? `<ul class="rows bekle">${hak.map((x) => { const a = x.activity || {}; return `<li><span class="act__ico" aria-hidden="true">${SPORT_ICON[a.sport] || ''}</span>
+          <div><h3>${esc(sport(a.sport))}</h3><p>${esc(a.startedAt ? dateTime(a.startedAt) : a.activityDay ? day(a.activityDay) : 'Ayrıntı saklanmıyor')}${a.movingTimeSeconds != null ? ` · ${duration(a.movingTimeSeconds)}` : ''}</p><p class="bekle__sure">${kalanSure(x.expiresAt)}</p></div>
+          <button class="btn btn--sm btn--primary" type="button" data-al="${esc(x.id)}" aria-label="${esc(sport(a.sport))} için 1 puanı al">Puanımı al</button></li>`; }).join('')}</ul>`
+          : '<p class="muted">Uygun bir aktiviten olduğunda puanın burada belirir. Yedi gün içinde alman gerekir.</p>'}
+      </section>
+      <section class="acc-sec" aria-labelledby="h-yollar">
+        <h2 id="h-yollar" class="display">Puan kazanmanın dört yolu</h2>
+        <div class="ekle__izgara">
+          ${yolKart('spor', 'Spor yap', '+1 puan', '30 dakikayı aşan koşu, bisiklet, padel ya da fitness. Strava’dan kendiliğinden gelir.', `
+            ${bagli ? `<div class="ekle__durum">${cizgi(2, bugun, { etiket: `Bugün iki aktiviteden ${bugun} tanesi sayıldı` })}<p><strong>${bugun} / 2</strong> bugün sayılan aktivite</p></div>`
+              : st?.configured === false ? '' : '<button class="btn btn--light" type="button" data-act="strava-bagla">Strava’ya bağlan</button>'}
+            ${y?.photo ? `<div class="ekle__foto"><p>Strava’ya kaydedemedin mi?</p><button class="link" type="button" data-foto>Fotoğraf gönder</button></div>` : ''}
+            ${foto.length ? `<ul class="ekle__liste" aria-label="Gönderdiğin fotoğraflar">${foto.slice(0, 3).map((f) => `<li><span>${esc(sport(f.sport))} · ${esc(day(f.day))}</span>${badge({ REVIEW: 'warn', APPROVED: 'ok', REJECTED: 'bad' }[f.status] || 'muted', L.photo[f.status] || f.status)}</li>`).join('')}</ul>` : ''}`)}
+          ${yolKart('kod', 'Kod gir', 'Koda göre', 'Etkinliklerde ve kampanyalarda aldığın kodu yaz, puanı hemen eklensin.', `
+            <form class="ekle__kod" data-kod novalidate><label class="sr-only" for="puan-kod">Kodun</label><input id="puan-kod" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="HZA-" aria-describedby="puan-kod-not"><button class="btn btn--light" type="submit">Puanı ekle</button></form>
+            <p class="ekle__not" id="puan-kod-not" role="status" data-kod-not>${window.HZA_ORNEK?.acik() ? 'Denemek için: HZA-ETKINLIK' : `Her kod bir kez kullanılır${y?.code?.perDay ? `, günde en fazla ${num(y.code.perDay)} kod` : ''}.`}</p>`, !!y?.code)}
+          ${yolKart('meydan', m ? esc(m.title) : 'Meydan okuma tamamla', m ? arti(m.points) : '', m ? `Hedefe ulaşınca bonus puan eklenir. Katılman gerekmez, puanını aldığın aktiviteler sayılır.` : 'Hedefe ulaşınca bonus puan eklenir.', m ? `
+            <div class="ekle__durum">${cizgi(m.target, m.progress, { etiket: `${num(m.target)} ${esc(m.unit)} hedefin ${num(m.progress)} ${esc(m.unit)} kadarı tamam` })}<p><strong>${num(m.progress)} / ${num(m.target)}</strong> ${esc(m.unit)}${m.completedAt ? ' · Tamamlandı' : ` · Son gün ${esc(fmt({ day: 'numeric', month: 'long' }).format(new Date(m.endsAt)))}`}</p></div>` : '', !!m)}
+          ${yolKart('davet', 'Arkadaşını davet et', dv ? arti(dv.points) : '', 'Davetinle üye olan arkadaşın ilk Strava puanını alınca sana puan eklenir.', dv ? `
+            <button class="btn btn--light" type="button" data-davet="${esc(dv.code)}">Davet bağlantını kopyala</button>
+            <p class="ekle__not">${dv.joined ? `${num(dv.joined)} arkadaşın katıldı, ${num(dv.earned)} tanesi puan getirdi.` : 'Henüz davetinle katılan olmadı.'}</p>` : '', !!dv)}
+        </div>
+        <p class="acc-hint"><a class="link" href="nasil-calisir.html#kurallar">Puan kuralları</a></p>
+      </section>`;
+  };
+
+  // Fotoğraf gönderme penceresi
+  const fotoPenceresi = () => {
+    const opener = document.activeElement, dlg = document.createElement('dialog'), gun = istGun(), ilk = istGun(Date.now() - 6 * 864e5);
+    dlg.className = 'modal foto-m'; dlg.setAttribute('aria-labelledby', 'foto-t'); dlg.setAttribute('data-lenis-prevent', '');
+    dlg.innerHTML = `<h2 id="foto-t">Fotoğraf gönder</h2><p>Aktivitenin süresi ve tarihi görünen bir ekran görüntüsü ya da fotoğraf seç. Kulüp inceler, onaylanınca 1 puan eklenir.</p>
+      <form class="foto-f" novalidate>
+        <label class="foto-f__sec"><input class="sr-only" type="file" name="file" accept="image/jpeg,image/png,image/webp" required><span data-on>Fotoğraf seç</span></label>
+        <div class="field"><label for="f-spor">Spor</label><select id="f-spor" name="sport" required><option value="">Seç</option>${Object.entries(L.sport).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-gun">Gün</label><input id="f-gun" name="day" type="date" min="${ilk}" max="${gun}" value="${gun}" required></div>
+        <div class="field"><label for="f-dk">Süre (dakika)</label><input id="f-dk" name="minutes" type="number" inputmode="numeric" min="31" max="1440" step="1" required aria-describedby="f-dk-not"><p class="field__hint" id="f-dk-not">30 dakikayı aşmalı.</p></div>
+        <div data-err></div>
+        <div class="modal__actions"><button class="btn btn--dark" type="submit">Gönder</button><button class="btn btn--line-dark" type="button" data-kapat>Vazgeç</button></div>
+      </form>`;
+    document.body.append(dlg);
+    const f = $('form', dlg), err = $('[data-err]', dlg), kutu = $('.foto-f__sec', dlg), el = f.elements;
+    let url = '';
+    el.file.addEventListener('change', () => {
+      URL.revokeObjectURL(url); const x = el.file.files[0]; kutu.classList.toggle('is-dolu', !!x); kutu.removeAttribute('data-hata');
+      if (!x) { $('[data-on]', kutu).textContent = 'Fotoğraf seç'; return; }
+      url = URL.createObjectURL(x); $('[data-on]', kutu).innerHTML = `<img src="${url}" alt="Seçtiğin fotoğraf"><b>Değiştir</b>`;
+    });
+    f.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); err.innerHTML = ''; });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-kapat]')) dlg.close(); });
+    dlg.addEventListener('close', () => { URL.revokeObjectURL(url); dlg.remove(); window.__lenis?.start(); if (opener?.isConnected) opener.focus({ preventScroll: true }); });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); err.innerHTML = '';
+      const kotu = [...f.querySelectorAll('[required]')].filter((x) => !x.value || !x.validity.valid);
+      f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); kotu.forEach((x) => x.setAttribute('aria-invalid', 'true')); kutu.toggleAttribute('data-hata', kotu.includes(el.file));
+      if (kotu.length) { err.innerHTML = errorBox({ message: kotu.includes(el.file) ? 'Bir fotoğraf seç.' : kotu.includes(el.minutes) && el.minutes.value ? 'Aktivite 30 dakikayı aşmalı.' : kotu.includes(el.day) && el.day.value ? 'Yalnızca son yedi günün aktivitesi gönderilebilir.' : 'Lütfen işaretli alanları doldur.' }); kotu[0].focus(); return; }
+      busy(e.submitter || $('[type=submit]', f), async () => {
+        try { await HZA.me.sendPhoto({ sport: el.sport.value, day: el.day.value, minutes: el.minutes.value, file: el.file.files[0] }); dlg.close(); say('Fotoğrafın gönderildi. Onaylanınca 1 puan eklenecek.'); refreshAccount(true); }
+        catch (ex) { err.innerHTML = errorBox(ex); }
+      });
+    });
+    window.__lenis?.stop(); dlg.showModal();
+  };
+
   // Eski bağlantılar (#siparislerim, #adresler…) doğru sekmeyi açar.
-  const SEKME = { ozet: 'Özet', aktivite: 'Aktiviteler', siparis: 'Siparişler', ayar: 'Ayarlar' };
-  const SEKME_HASH = { '#h-hak': 'aktivite', '#aktiviteler': 'aktivite', '#puanlar': 'aktivite', '#siparislerim': 'siparis', '#adresler': 'ayar', '#profil': 'ayar', '#ayarlar': 'ayar', '#ozet': 'ozet' };
-  const HASH_SEKME = { ozet: '', aktivite: '#aktiviteler', siparis: '#siparislerim', ayar: '#ayarlar' };
+  const SEKME = { ozet: 'Özet', puan: 'Puan ekle', aktivite: 'Aktiviteler', siparis: 'Siparişler', ayar: 'Ayarlar' };
+  const SEKME_HASH = { '#puan-ekle': 'puan', '#h-hak': 'puan', '#aktiviteler': 'aktivite', '#puanlar': 'aktivite', '#siparislerim': 'siparis', '#adresler': 'ayar', '#profil': 'ayar', '#ayarlar': 'ayar', '#ozet': 'ozet' };
+  const HASH_SEKME = { ozet: '', puan: '#puan-ekle', aktivite: '#aktiviteler', siparis: '#siparislerim', ayar: '#ayarlar' };
   let sekme = SEKME_HASH[location.hash] || 'ozet';
   const sekmeAc = (k, odak) => {
     sekme = k;
-    $$('[data-sekme]', acc).forEach((b) => { const on = b.dataset.sekme === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && odak) b.focus({ preventScroll: true }); });
+    $$('[data-sekme]', acc).forEach((b) => { const on = b.dataset.sekme === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) b.parentElement.scrollLeft = b.offsetLeft - 60; if (on && odak) b.focus({ preventScroll: true }); });
     $$('[data-panel]', acc).forEach((el) => { el.hidden = el.dataset.panel !== k; });
     history.replaceState(null, '', location.pathname + location.search + HASH_SEKME[k]);
   };
@@ -778,7 +851,7 @@
       if (!p) { acc.innerHTML = signedOut(); return; }
       if (!p.onboardingCompletedAt) { acc.innerHTML = onboarding(p, st); }
       else {
-        const [d, addrs, gifts] = await Promise.all([HZA.me.dashboard(), HZA.me.addresses(), HZA.rewards.list().catch(() => [])]);
+        const [d, addrs, gifts, yollar] = await Promise.all([HZA.me.dashboard(), HZA.me.addresses(), HZA.rewards.list().catch(() => []), HZA.me.earn()]);
         // Puan hareketleri: her satırda o anki bakiye (en yeniden geriye doğru)
         let run = d.balance;
         const history = d.pointHistory.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map((h) => { const after = run; run -= h.amount; return { ...h, after }; });
@@ -790,11 +863,8 @@
           </header>
           ${noticeHtml()}
           <div class="acc-panel ozet" role="tabpanel" id="panel-ozet" aria-labelledby="sekme-ozet" data-panel="ozet"${sekme === 'ozet' ? '' : ' hidden'}>${ozetHtml(d, gifts, p, st)}</div>
+          <div class="acc-panel ekle" role="tabpanel" id="panel-puan" aria-labelledby="sekme-puan" data-panel="puan"${sekme === 'puan' ? '' : ' hidden'}>${puanHtml(d, yollar, p, st)}</div>
           <div class="acc-panel acc-panel--iki" role="tabpanel" id="panel-aktivite" aria-labelledby="sekme-aktivite" data-panel="aktivite"${sekme === 'aktivite' ? '' : ' hidden'}>
-            ${d.pendingActivations.length ? `<section aria-labelledby="h-hak" class="acc-sec acc-sec--genis">
-              <h2 id="h-hak" class="display">Açılmayı bekleyen bağlantılar</h2>
-              <p class="muted">Her hak için e-postana bir bağlantı gönderilir. Son günden önce açtığında puan bakiyene eklenir.</p><ul class="rights">${d.pendingActivations.map(pendingCard).join('')}</ul>
-            </section>` : ''}
             <section aria-labelledby="aktiviteler" class="acc-sec">
               <h2 id="aktiviteler" class="display">Aktivitelerim</h2>
               <p class="acc-hint">Hareket süresi 30 dakikayı aşmalı, günde ilk iki aktivite sayılır. <a class="link" href="nasil-calisir.html#kurallar">Kurallar</a></p>
@@ -829,7 +899,7 @@
   const refreshAccount = (focus) => { drawAccount(focus); header(); };
 
   acc?.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-act],[data-sekme],[data-sekme-git],[data-kopya],[data-cancel],[data-addr-edit],[data-addr-del],[data-addr-cancel],[data-retry]');
+    const b = e.target.closest('[data-act],[data-al],[data-foto],[data-davet],[data-sekme],[data-sekme-git],[data-kopya],[data-cancel],[data-addr-edit],[data-addr-del],[data-addr-cancel],[data-retry]');
     if (!b) return;
     if (b.dataset.sekme) return sekmeAc(b.dataset.sekme);
     if (b.dataset.sekmeGit) return sekmeGit(b.dataset.sekmeGit);
@@ -838,9 +908,21 @@
       catch { live('Kopyalanamadı. Numarayı seçip kopyalayabilirsin.', 'error'); }
       return;
     }
+    if (b.matches('[data-foto]')) return fotoPenceresi();
+    if (b.dataset.davet) {
+      const url = new URL(`katil.html?davet=${encodeURIComponent(b.dataset.davet)}`, location.href).href;
+      try { await navigator.clipboard.writeText(url); live('Davet bağlantın kopyalandı.'); b.textContent = 'Kopyalandı'; setTimeout(() => { if (b.isConnected) b.textContent = 'Davet bağlantını kopyala'; }, 2200); }
+      catch { b.insertAdjacentHTML('afterend', `<input class="ekle__url" readonly aria-label="Davet bağlantın" value="${esc(url)}">`); b.nextElementSibling.select(); b.hidden = true; }
+      return;
+    }
     notice = null;
     try {
       if (b.matches('[data-retry]')) return drawAccount();
+      if (b.dataset.al) {
+        try { await busy(b, () => HZA.me.claim(b.dataset.al)); say('1 puan bakiyene eklendi.'); }
+        catch (ex) { if (ex.status !== 404) throw ex; say('Puanını şu anda e-postana gelen bağlantıyla alabilirsin.', 'error'); }
+        return refreshAccount(true);
+      }
       if (b.dataset.act === 'cikis') { await busy(b, HZA.auth.logout); location.href = 'index.html'; return; }
       if (b.dataset.act === 'strava-bagla') { await busy(b, HZA.strava.connect); return; }
       if (b.dataset.act === 'strava-kes') {
@@ -870,6 +952,14 @@
   acc?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target, err = $('[data-err]', f);
+    if (f.matches('[data-kod]')) {
+      const alan = f.elements.code, not = $('[data-kod-not]', acc), kod = alan.value.trim(), uyar = (t) => { not.textContent = t; not.dataset.tone = 'error'; alan.setAttribute('aria-invalid', 'true'); alan.focus(); };
+      if (!kod) return uyar('Kodunu yaz.');
+      await busy(e.submitter || $('[type=submit]', f), async () => {
+        try { const r = await HZA.me.redeem(kod); say(r?.points ? `${num(r.points)} puan bakiyene eklendi.` : 'Kodunun puanı bakiyene eklendi.'); refreshAccount(true); } catch (ex) { uyar(ex.message); }
+      });
+      return;
+    }
     if (!checkRequired(f)) { err.innerHTML = errorBox({ message: 'Lütfen işaretli alanları doldur.' }); return; }
     notice = null;
     await busy(e.submitter, async () => {

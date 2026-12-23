@@ -69,6 +69,21 @@ node build.mjs && python3 serve.py
 
 Bu sunucuda kimlik tokenı `GOOGLE:<sub>:<eposta>` biçimindedir. Eksik endpoint'ler ve kararlar: `backend/BACKEND_GAPS.md`.
 
+## Puan ekleme yolları (backend'de henüz yok, eklenecek)
+
+Hesabım'daki **Puan ekle** sekmesi dört yolu gösterir: spor yap (Strava ya da fotoğraf), kod gir, meydan okuma, arkadaş daveti. Puan değerleri herzamanaktif.com'dan alındı (aktivite 1, meydan okuma 5, davet 5); kodun değeri koda göredir. Kararları backend verir, site yalnızca gösterir.
+
+| Uç | Beklenen |
+| --- | --- |
+| `POST /me/points/pending-activations/:id/activate` | Bekleyen hakkı e-posta bağlantısı olmadan panelden alır (`her-zaman-aktif-club.md`, bölüm 4). Kurallar ve hatalar `POST /me/points/activate` ile aynı. Uç yokken (`404`) site üyeyi e-postadaki bağlantıya yönlendirir. |
+| `GET /me/earn` | `{ photo: { points, items: [{ id, sport, day, minutes, status }] }, code: { perDay }, invite: { code, points, joined, earned }, challenges: [{ id, title, points, unit, target, progress, endsAt, completedAt }] }`. Açık olmayan yolun alanı gönderilmez; o kart “Yakında” görünür. Uç hiç yoksa üç kart da “Yakında” olur. |
+| `POST /me/codes` `{ code }` | `{ points }`. Hatalar: `404 Points code not found`, `409 Points code already used`, `409 Points code expired`, `409 Daily code limit reached`. İstek sınırı konmalı. |
+| `POST /me/photos` (multipart: `sport`, `day`, `minutes`, `file`) | `{ id, status: "REVIEW" }`. Hatalar: `400 Photo activity too short`, `400 Photo activity too old` (yedi gün), `409 Photo already sent`. Fotoğraf günde iki aktivite sınırına dahildir. Site görseli küçültür ve konum bilgisini (EXIF) siler; backend yine de doğrulamalı. |
+| `POST /me/invite` `{ code }` | Yeni üyenin geldiği daveti kaydeder. Kendi kodu ve ikinci kod reddedilir. Davet eden, yeni üyenin ilk Strava puanında bir kez 5 puan alır. |
+| `GET /admin/photos`, `PATCH /admin/photos/:id` `{ status: "APPROVED" \| "REJECTED" }` | Onay kuyruğu (`USER_MANAGER`). Kayıtta `imageUrl` ve `user { firstName, lastName }` bulunur. Onayda 1 puan eklenir; sınır doluysa `409 Daily activity limit reached`. |
+
+Yeni `LedgerType` değerleri: `PHOTO_EARN`, `CODE_EARN`, `CHALLENGE_BONUS`, `INVITE_BONUS`.
+
 ## Arayüz dili
 
 Ziyaretçinin gördüğü metinlerde **"hediye"** kullanılır, "ödül" kullanılmaz (API alan adları `reward` olarak kalabilir). Hitap "sen".
