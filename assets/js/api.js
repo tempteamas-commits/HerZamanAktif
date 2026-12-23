@@ -34,6 +34,8 @@
   /* ---------- Hatalar ---------- */
   // Backend'in teknik mesajı kullanıcıya gösterilmez; durum koduna ve bilinen mesajlara göre Türkçe metin üretilir.
   const KNOWN = [
+    [/property sizes? should not exist/i, 'Sunucu beden bilgisini henüz desteklemiyor.'],
+    [/Size (not available|required)/i, 'Bu beden şu anda seçilemiyor. Başka bir beden seç.'],
     [/Insufficient points/i, 'Bu hediye için yeterli puanın bulunmuyor.'],
     [/Minimum age is 18/i, 'Üyelik için 18 yaşını doldurmuş olman gerekiyor.'],
     [/Address used by an order/i, 'Bu adres bir siparişte kullanıldığı için silinemiyor. Bilgilerini düzenleyebilirsin.'],
@@ -326,9 +328,9 @@
      * Tek kullanıcı eylemi = tek Idempotency-Key. Ağ hatası ya da zaman aşımında önce siparişler
      * kontrol edilir; sipariş oluşmamışsa AYNI anahtarla bir kez daha gönderilir (backend çift sipariş açmaz).
      */
-    async create({ rewardId, addressId }, key) {
+    async create({ rewardId, addressId, size }, key) {
       const startedAt = Date.now() - 60000;
-      const post = () => request('/me/orders', { method: 'POST', body: { rewardId, addressId }, headers: { 'Idempotency-Key': key }, timeout: 20000 });
+      const post = () => request('/me/orders', { method: 'POST', body: { rewardId, addressId, ...(size ? { size } : {}) }, headers: { 'Idempotency-Key': key }, timeout: 20000 });
       try { const o = await post(); changed('siparis'); return o; } catch (e) {
         if (e.kind !== 'network' && e.kind !== 'timeout') throw e;
         cache.delete('orders');

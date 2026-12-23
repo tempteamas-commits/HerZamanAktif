@@ -90,6 +90,7 @@
       <div class="field field--wide"><label for="r-acik">Açıklama</label><textarea id="r-acik" name="description" rows="3" required>${esc(r.description)}</textarea></div>
       <div class="field"><label for="r-spor">Spor kategorisi</label><select id="r-spor" name="sport" required>${Object.entries(L.sport).map(([k, v]) => `<option value="${k}"${k === r.sport ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="field"><label for="r-puan">Puan bedeli</label><input id="r-puan" name="pointsCost" type="number" min="1" step="1" inputmode="numeric" required value="${esc(r.pointsCost)}"></div>
+      <div class="field field--wide"><label for="r-beden">Bedenler <span class="opt">(isteğe bağlı)</span></label><input id="r-beden" name="sizes" autocomplete="off" placeholder="S, M, L, XL" value="${esc((r.sizes || []).join(', '))}" aria-describedby="r-beden-not"><p class="small" id="r-beden-not">Virgülle ayır. Boş bırakırsan siparişte beden sorulmaz.</p></div>
       ${r.id ? `<div class="field"><label for="r-durum">Durum</label><select id="r-durum" name="status">${['ACTIVE', 'INACTIVE'].map((k) => `<option value="${k}"${k === r.status ? ' selected' : ''}>${L.rewardStatus[k]}</option>`).join('')}</select></div>` : ''}
       <div class="field--wide" data-err></div>
       <div class="actions field--wide"><button class="btn btn--dark" type="submit">${r.id ? 'Kaydet' : 'Ürünü oluştur'}</button><button class="btn btn--line-dark" type="button" data-cancel-edit>Vazgeç</button></div>
@@ -122,7 +123,7 @@
     return `<h2 class="display">Siparişler</h2><p class="small muted">Son 200 sipariş.</p>
       ${table({ label: 'Siparişler', cols: ['No', 'Üye', 'Hediye', 'Puan', 'Tarih', 'Teslimat', 'Durum', ''] }, list.map((o) => {
         const s = o.shippingAddress || {}, nx = NEXT[o.status];
-        return `<tr>${td('No', U.shortId(o.id))}${td('Üye', `${esc(o.user?.firstName)} ${esc(o.user?.lastName)}<br><span class="small muted">${esc(o.user?.email)}</span>`)}${td('Hediye', esc(o.reward?.name))}${td('Puan', U.num(o.pointsSpent))}${td('Tarih', U.date(o.createdAt))}
+        return `<tr>${td('No', U.shortId(o.id))}${td('Üye', `${esc(o.user?.firstName)} ${esc(o.user?.lastName)}<br><span class="small muted">${esc(o.user?.email)}</span>`)}${td('Hediye', `${esc(o.reward?.name)}${o.size ? `<br><strong class="small">Beden ${esc(o.size)}</strong>` : ''}`)}${td('Puan', U.num(o.pointsSpent))}${td('Tarih', U.date(o.createdAt))}
           ${td('Teslimat', `${[s.recipientName, s.phone].filter(Boolean).map(esc).join(' · ')}<br><span class="small muted">${[s.line1, [s.district, s.city].filter(Boolean).join('/'), s.postalCode].filter(Boolean).map(esc).join(', ')}</span>${o.trackingNumber ? `<br><span class="small">${esc(o.cargoCompany)} · ${esc(o.trackingNumber)}</span>` : ''}`)}
           ${td('Durum', U.badge(U.ORD_TONE[o.status], L.order[o.status]))}
           ${td('', !nx ? '' : shipping === o.id ? `<form class="ship" data-ship="${esc(o.id)}" novalidate><div class="field"><label for="k-${esc(o.id)}">Kargo firması</label><input id="k-${esc(o.id)}" name="cargoCompany" required></div><div class="field"><label for="t-${esc(o.id)}">Takip numarası</label><input id="t-${esc(o.id)}" name="trackingNumber" required></div><div class="actions"><button class="btn btn--sm btn--light" type="submit">Kargoya ver</button><button class="btn btn--sm btn--ghost" type="button" data-ship-cancel>Vazgeç</button></div></form>`
@@ -258,7 +259,9 @@
           f.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
           if (req.length) { req.forEach((el) => el.setAttribute('aria-invalid', 'true')); req[0].focus(); err.innerHTML = U.errorBox({ message: 'Lütfen işaretli alanları doldur.' }); return; }
           const d = { name: f.elements.name.value.trim(), description: f.elements.description.value.trim(), sport: f.elements.sport.value, pointsCost: Number(f.elements.pointsCost.value) };
-          const id = f.dataset.reward;
+          const id = f.dataset.reward, bedenler = [...new Set(f.elements.sizes.value.split(',').map((x) => x.trim()).filter(Boolean))];
+          // Alan backend'e yeni ekleniyor: yalnızca doluysa ya da değiştiyse gönderilir.
+          if (bedenler.length || f.elements.sizes.defaultValue) d.sizes = bedenler;
           if (id === 'new') { const r = await HZA.admin.createReward(d); editing = r.id; U.live('Ürün oluşturuldu. Görsel ekleyebilirsin.'); }
           else { await HZA.admin.updateReward(id, { ...d, status: f.elements.status.value }); editing = null; U.live('Ürün kaydedildi.'); }
           return show();

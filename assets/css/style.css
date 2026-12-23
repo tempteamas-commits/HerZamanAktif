@@ -1983,3 +1983,18 @@ body:has(.ornek-serit) .site-footer { padding-bottom: 96px; }
 /* ==================== v15 · Markalı hediyeler ==================== */
 .gifts__alt { margin-top: 40px; max-width: none; text-wrap: balance; color: var(--ink-2); font-size: var(--fs-small); }
 .gift { grid-template-columns: minmax(0, 1fr); min-width: 0; } .gift--ornek .gift__points { white-space: normal; }
+
+/* ==================== v16 · Beden seçimi ==================== */
+.beden { min-width: 0; margin: 0 0 6px; padding: 0; border: 0; }
+.beden legend { padding: 0; margin-bottom: 8px; font-size: var(--fs-small); font-weight: var(--w-ui); color: var(--ink); }
+.beden__liste { display: flex; flex-wrap: wrap; gap: 8px; }
+.beden label { position: relative; cursor: pointer; }
+.beden input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.beden span { display: grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--alan); color: var(--ink); font-variant-numeric: tabular-nums; transition: background-color .2s, color .2s, border-color .2s; }
+@media (hover: hover) { .beden label:hover span { border-color: var(--ink-2); } }
+.beden input:checked + span { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.beden input:focus-visible + span { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.beden.is-hata span { border-color: var(--bad); }
+.beden__hata { margin-top: 8px; color: var(--bad); font-size: var(--fs-small); } .beden__hata:empty { display: none; }
+/* Sipariş penceresinde ürün kırpılmaz, tamamı görünür */
+@media (min-width: 641px) { .claim__pic { background: #ecedef; } .claim__pic img:not(.ph img) { object-fit: contain; -webkit-mask-image: linear-gradient(transparent calc(50% - 150px), #000 calc(50% - 110px), #000 calc(50% + 110px), transparent calc(50% + 150px)); mask-image: linear-gradient(transparent calc(50% - 150px), #000 calc(50% - 110px), #000 calc(50% + 110px), transparent calc(50% + 150px)); } }

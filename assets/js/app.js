@@ -452,9 +452,14 @@
           <div class="field field--wide"><label for="c-adres">Açık adres</label><textarea id="c-adres" name="line1" rows="2" autocomplete="street-address" required placeholder="Mahalle, cadde, sokak, bina ve daire no"></textarea></div>
           <div class="field field--wide"><label for="c-posta">Posta kodu <span class="opt">(isteğe bağlı)</span></label><input id="c-posta" name="postalCode" inputmode="numeric" autocomplete="postal-code"></div>`;
     dialog.classList.add('claim--form');
+    // Beden yalnızca hediyenin `sizes` listesi doluysa sorulur. Seçim, adres değiştirilip geri dönülünce korunur.
+    const bedenler = Array.isArray(r.sizes) ? r.sizes : [];
+    let beden = bedenler.length === 1 ? bedenler[0] : '';
     const pick = (selected, showNew = !addresses.length, error) => {
-      dialog.innerHTML = shell(r, `${kucuk(r, m.balance - r.pointsCost)}<h2 id="claim-title" tabindex="-1">Nereye gelsin?</h2>
+      dialog.innerHTML = shell(r, `${kucuk(r, m.balance - r.pointsCost)}<h2 id="claim-title" tabindex="-1">${bedenler.length ? 'Beden ve adres' : 'Nereye gelsin?'}</h2>
         <form class="claim__form" data-pick novalidate>
+          ${bedenler.length ? `<fieldset class="field--wide beden" aria-describedby="beden-hata"><legend>Bedenin</legend><div class="beden__liste">
+            ${bedenler.map((b) => `<label><input type="radio" name="size" value="${esc(b)}"${b === beden ? ' checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div><p class="beden__hata" id="beden-hata" role="alert"></p></fieldset>` : ''}
           <fieldset class="field--wide addr-pick"${addresses.length ? '' : ' hidden'}><legend>Teslimat adresi</legend>
             ${addresses.map((a) => `<label class="addr-opt"><input type="radio" name="addressId" value="${esc(a.id)}"${a.id === selected ? ' checked' : ''}><span><strong>${esc(a.title)}</strong><span>${addrLine(a)}</span></span></label>`).join('')}
             <label class="addr-opt"><input type="radio" name="addressId" value="__new"${showNew ? ' checked' : ''}><span><strong>Yeni adres ekle</strong></span></label>
@@ -466,10 +471,12 @@
       const f = $('[data-pick]', dialog), box = $('[data-new]', f);
       const toggle = () => { const isNew = f.elements.addressId.value === '__new'; box.hidden = !isNew; $$('[required]', box).forEach((el) => { el.disabled = !isNew; }); };
       f.addEventListener('change', toggle); toggle();
+      f.addEventListener('change', (e) => { if (e.target.name === 'size') { beden = e.target.value; $('.beden', f).classList.remove('is-hata'); $('#beden-hata', f).textContent = ''; } });
       const ac = () => { $('[data-kimlik]', f).hidden = true; $('[data-bilinen]', f).hidden = false; };
       $('[data-degistir]', f).addEventListener('click', () => { ac(); $('#c-alici', f).focus(); });
       f.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (bedenler.length && !beden) { $('.beden', f).classList.add('is-hata'); $('#beden-hata', f).textContent = 'Devam etmek için bedenini seç.'; $('[name="size"]', f).focus(); return; }
         const v = f.elements.addressId.value;
         if (!v) { $('[data-err]', f).innerHTML = errorBox({ message: 'Bir teslimat adresi seç.' }); return; }
         if (v !== '__new') return summary(addresses.find((a) => a.id === v));
@@ -485,6 +492,7 @@
       dialog.innerHTML = shell(r, `<h2 id="claim-title" tabindex="-1">Sipariş özeti</h2>
         <dl class="kv">
           <div><dt>Hediye</dt><dd>${esc(r.name)}</dd></div>
+          ${beden ? `<div><dt>Beden</dt><dd><strong>${esc(beden)}</strong></dd></div>` : ''}
           <div><dt>Puan bedeli</dt><dd>${num(r.pointsCost)}</dd></div>
           <div><dt>Mevcut bakiye</dt><dd>${num(m.balance)}</dd></div>
           <div><dt>İşlem sonrası tahmini bakiye</dt><dd><strong>${num(m.balance - r.pointsCost)}</strong></dd></div>
@@ -492,7 +500,7 @@
         </dl>
         <p class="claim__legal">Kargo ücretini kulüp karşılar. Sipariş kargoya verilmeden iptal edilirse puanın otomatik iade edilir.</p>
         <div data-err>${error ? errorBox(error) : ''}</div>
-        <div class="claim__actions"><button class="btn btn--primary" type="button" data-place>${num(r.pointsCost)} puanla sipariş ver</button><button class="btn btn--line-dark" type="button" data-back>Adresi değiştir</button></div>`);
+        <div class="claim__actions"><button class="btn btn--primary" type="button" data-place>${num(r.pointsCost)} puanla sipariş ver</button><button class="btn btn--line-dark" type="button" data-back>${beden ? 'Beden ya da adresi değiştir' : 'Adresi değiştir'}</button></div>`);
       $('#claim-title', dialog).focus();
       $('[data-back]', dialog).addEventListener('click', () => pick(a.id, false));
       $('[data-place]', dialog).addEventListener('click', (e) => {
@@ -502,10 +510,10 @@
           btn.textContent = 'Sipariş oluşturuluyor…';
           dialog.dataset.busy = '1';
           try {
-            const o = await HZA.orders.create({ rewardId: r.id, addressId: a.id }, key);
+            const o = await HZA.orders.create({ rewardId: r.id, addressId: a.id, size: beden }, key);
             dialog.classList.remove('claim--form');
             dialog.innerHTML = shell(r, `<p class="claim__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></p><h2 id="claim-title" tabindex="-1">Siparişin alındı</h2>
-              <dl class="kv"><div><dt>Sipariş numarası</dt><dd><strong>${shortId(o.id)}</strong></dd></div><div><dt>Durum</dt><dd>${badge(ORD_TONE[o.status], L.order[o.status])}</dd></div><div><dt>Harcanan puan</dt><dd>${num(o.pointsSpent)}</dd></div></dl>
+              <dl class="kv"><div><dt>Sipariş numarası</dt><dd><strong>${shortId(o.id)}</strong></dd></div>${beden ? `<div><dt>Beden</dt><dd>${esc(beden)}</dd></div>` : ''}<div><dt>Durum</dt><dd>${badge(ORD_TONE[o.status], L.order[o.status])}</dd></div><div><dt>Harcanan puan</dt><dd>${num(o.pointsSpent)}</dd></div></dl>
               <p>Kargoya verilince firma ve takip numarası hesabında görünür. Kargoya verilene kadar iptal edebilirsin.</p>
               <div class="claim__actions"><a class="btn btn--dark" href="hesabim.html">Siparişimi takip et</a><button class="btn btn--line-dark" type="button" data-close>Mağazaya dön</button></div>`);
             $('#claim-title', dialog).focus();
@@ -677,14 +685,14 @@
         ${o.status === 'RECEIVED' || o.status === 'PREPARING' ? `<button class="link" type="button" data-cancel="${esc(o.id)}">Siparişi iptal et</button>` : ''}`;
     return `<article class="sip${bitti ? ' sip--bitti' : ''}">
       <div class="sip__pic">${rewardPic({ ...o.reward, name: '' }, 600, 550)}</div>
-      <div class="sip__main"><${H} class="display">${SIPARIS_BASLIK[o.status]}</${H}><p class="sip__ad">${esc(o.reward?.name || 'Hediye')}</p>
+      <div class="sip__main"><${H} class="display">${SIPARIS_BASLIK[o.status]}</${H}><p class="sip__ad">${esc(o.reward?.name || 'Hediye')}${o.size ? ` · Beden ${esc(o.size)}` : ''}</p>
         ${bitti && ozet ? '' : yol(o)}${bitti && ozet ? '' : takip(o)}<div class="sip__alt">${ayrinti}</div></div>
     </article>`;
   };
   const orderRow = (o) => (['DELIVERED', 'CANCELLED'].includes(o.status) ? `<li class="order">
       <div class="order__pic">${o.reward?.imageUrl ? `<img src="${esc(o.reward.imageUrl)}" alt="" width="72" height="60" loading="lazy">` : placeholder}</div>
       <div class="order__main"><h3>${esc(o.reward?.name || 'Hediye')}</h3>
-        <p>No ${shortId(o.id)} · ${date(o.createdAt)} · ${num(o.pointsSpent)} puan</p>
+        <p>${o.size ? `Beden ${esc(o.size)} · ` : ''}No ${shortId(o.id)} · ${date(o.createdAt)} · ${num(o.pointsSpent)} puan</p>
         ${o.status === 'CANCELLED' ? `<p>İptal edildi${o.cancelledAt ? ` · ${date(o.cancelledAt)}` : ''}. Puanın iade edildi.</p>` : o.trackingNumber ? `<p>${esc(o.cargoCompany || 'Kargo')} · ${esc(o.trackingNumber)}</p>` : ''}
         <details class="order__addr"><summary>Teslimat adresi</summary><p>${esc(o.shippingAddress?.title || '')} · ${addrLine(o.shippingAddress || {})}</p></details></div>
       <div class="order__side">${badge(ORD_TONE[o.status], L.order[o.status])}</div></li>`

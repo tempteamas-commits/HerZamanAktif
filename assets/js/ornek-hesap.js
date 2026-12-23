@@ -1,21 +1,22 @@
 /* HerZamanAktif — örnek hesap (yalnızca yerel inceleme).
    Giriş sayfasındaki "Yönetici olarak gir" düğmesi bu dosyayla çalışır. Site localhost dışında açılırsa
    dosya hiçbir şey yapmaz: düğme çizilmez, oturum açılmaz. Gerçek sunucuya istek gitmez, gerçek yetki vermez.
-   Kayıtlar uydurmadır ve yalnızca bu tarayıcıda durur (localStorage: hza-ornek-2). Hediye puanları örnektir. */
+   Kayıtlar uydurmadır ve yalnızca bu tarayıcıda durur (localStorage: hza-ornek-3). Hediye puanları örnektir. */
 (() => {
   if (!window.HZA || !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) return;
-  const KEY = 'hza-ornek-2', JETON = 'ornek-hesap', GUN = 864e5;
+  const KEY = 'hza-ornek-3', JETON = 'ornek-hesap', GUN = 864e5;
   const once = (g) => new Date(Date.now() - g * GUN).toISOString();
   const kopya = (x) => JSON.parse(JSON.stringify(x ?? null));
   const kimlik = (o) => o + Math.random().toString(16).slice(2, 10);
   Object.assign(HZA.labels.ledger, { ORNEK_YUKLEME: 'Örnek puan yüklemesi' });
 
   const kur = () => {
+    const BEDEN = { corap: ['34–38', '38–42', '42–46'], tisort: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], kask: ['S', 'M', 'L'], 'kosu-ayakkabisi': ['37', '38', '39', '40', '41', '42', '43', '44', '45'] };
     const hediye = [['corap', 'Nike Running Lightweight Çorap', 'RUNNING', 8, 'Bir çift ince koşu çorabı.'], ['suluk', 'Nike Hyperfuel Suluk', 'CYCLING', 12, 'Sıkılabilen, sızdırmaz kapaklı suluk.'],
       ['tisort', 'Under Armour Tech 2.0 Tişört', 'FITNESS', 20, 'Hafif, çabuk kuruyan antrenman tişörtü.'], ['spor-cantasi', 'adidas Tiro League Spor Çantası', 'FITNESS', 45, 'Orta boy, terli eşyalar için ayrı bölmeli çanta.'],
       ['kask', 'Van Rysel RoadR 500 Kask', 'CYCLING', 60, 'Havalandırmalı yol bisikleti kaskı.'], ['padel-raketi', 'adidas Drive 3.2 Padel Raketi', 'PADEL', 90, 'Padele yeni başlayanlara uygun raket.'],
       ['kosu-ayakkabisi', 'Nike Pegasus 41 Koşu Ayakkabısı', 'RUNNING', 160, 'Her gün koşmaya uygun yol ayakkabısı.'], ['saat', 'Garmin Forerunner 70 Saat', 'RUNNING', 240, 'Koşu için GPS’li akıllı saat.'],
-    ].map(([id, name, sport, pointsCost, description]) => ({ id, name, sport, pointsCost, description, status: 'ACTIVE', imageUrl: `assets/img/hediye/${id}.webp` }));
+    ].map(([id, name, sport, pointsCost, description]) => ({ id, name, sport, pointsCost, description, sizes: BEDEN[id] || [], status: 'ACTIVE', imageUrl: `assets/img/hediye/${id}.webp` }));
     const adres = { id: 'adres1', title: 'Ev', recipientName: 'Yönetici Hesabı', phone: '05000000000', city: 'İzmir', district: 'Karşıyaka', line1: 'Örnek Sokak', postalCode: '' };
     // 20 puanlık aktivite, 20 puanlık iki sipariş: yüklenen 500 puan bakiyede kalır.
     const dal = ['RUNNING', 'FITNESS', 'CYCLING', 'RUNNING', 'PADEL'];
@@ -23,7 +24,7 @@
     const bekleyen = { id: 'a-yeni', sport: 'RUNNING', status: 'PENDING', startedAt: once(0.2), activityDay: once(0.2).slice(0, 10), movingTimeSeconds: 2520 };
     const kisa = { id: 'a-kisa', sport: 'CYCLING', status: 'INELIGIBLE', startedAt: once(0.9), activityDay: once(0.9).slice(0, 10), movingTimeSeconds: 1140, ineligibilityReason: 'MOVING_TIME_NOT_OVER_1800' };
     const siparis = (id, r, status, g, ek) => ({ id, rewardId: r.id, reward: r, status, createdAt: once(g), updatedAt: once(Math.max(0.5, g - 2)), pointsSpent: r.pointsCost, shippingAddress: adres, cargoCompany: 'Örnek Kargo', trackingNumber: ek, cancelledAt: null });
-    const orders = [siparis('5e2a91c4', hediye[1], 'SHIPPED', 3, 'ORNEK-0002'), siparis('b07d33f8', hediye[0], 'DELIVERED', 16, 'ORNEK-0001')];
+    const orders = [siparis('5e2a91c4', hediye[1], 'SHIPPED', 3, 'ORNEK-0002'), siparis('b07d33f8', hediye[0], 'DELIVERED', 16, 'ORNEK-0001')]; orders[1].size = '38–42';
     return {
       t: Date.now(), hediye, adresler: [adres], aktivite: [bekleyen, kisa, ...aktivite], orders,
       hak: [{ id: 'hak1', token: 'ornek-baglanti', expiresAt: new Date(Date.now() + 6 * GUN).toISOString(), activity: bekleyen }],
@@ -113,7 +114,9 @@
       case 'POST /me/orders': {
         const r = bul(s.hediye, body.rewardId, 'Reward'), a = bul(s.adresler, body.addressId, 'Address');
         if (bakiye() < r.pointsCost) hata(409, 'Insufficient points');
-        const o = { id: kimlik(''), rewardId: r.id, reward: r, status: 'RECEIVED', createdAt: simdi, updatedAt: simdi, pointsSpent: r.pointsCost, shippingAddress: a, cargoCompany: null, trackingNumber: null, cancelledAt: null };
+        if (r.sizes?.length && !body.size) hata(400, 'Size required');
+        if (body.size && !r.sizes?.includes(body.size)) hata(409, 'Size not available');
+        const o = { size: body.size || null, id: kimlik(''), rewardId: r.id, reward: r, status: 'RECEIVED', createdAt: simdi, updatedAt: simdi, pointsSpent: r.pointsCost, shippingAddress: a, cargoCompany: null, trackingNumber: null, cancelledAt: null };
         s.orders.unshift(o); s.defter.push({ id: kimlik('d'), type: 'ORDER_SPEND', amount: -r.pointsCost, createdAt: simdi }); return don(o);
       }
       case 'GET /admin/analytics': {

@@ -84,6 +84,19 @@ Hesabım'daki **Puan ekle** sekmesi dört yolu gösterir: spor yap (Strava ya da
 
 Yeni `LedgerType` değerleri: `PHOTO_EARN`, `CODE_EARN`, `CHALLENGE_BONUS`, `INVITE_BONUS`.
 
+## Beden (backend'de henüz yok, eklenecek)
+
+Ayakkabı, tişört, çorap ve kask gibi hediyelerde üye bedenini siparişte seçer. Arayüz hazır; alan gelmediği sürece beden adımı görünmez.
+
+| Yer | Beklenen |
+| --- | --- |
+| `Reward.sizes: String[]` (varsayılan `[]`) | `GET /rewards`, `GET /rewards/:id`, `GET /admin/rewards` cevabında döner. Boşsa beden sorulmaz. Stokta olmayan beden listeden çıkarılır. |
+| `POST /admin/rewards`, `PATCH /admin/rewards/:id` | `sizes` kabul eder. Bugün `forbidNonWhitelisted` yüzünden `400 property sizes should not exist` döner; site bunu yöneticiye açıklar. |
+| `POST /me/orders` `{ rewardId, addressId, size? }` | `size` yalnızca bedenli hediyede gönderilir. Hatalar: `400 Size required`, `409 Size not available`. |
+| `Order.size: String?` | `GET /me/orders`, `GET /me/dashboard` ve `GET /admin/orders` içinde döner; Hesabım ve yönetimde hediye adının yanında görünür. |
+
+`sizes` eklenmeden bedenli ürün yayına alınmamalı: sipariş bedensiz oluşur.
+
 ## Arayüz dili
 
 Ziyaretçinin gördüğü metinlerde **"hediye"** kullanılır, "ödül" kullanılmaz (API alan adları `reward` olarak kalabilir). Hitap "sen".
