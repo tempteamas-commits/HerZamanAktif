@@ -33,6 +33,9 @@
         adminRoles: ['SUPER_ADMIN'], onboardingCompletedAt: once(30), sportConnection: { provider: 'STRAVA', connectedAt: once(30), disconnectedAt: null } },
     };
   };
+  // Yeni üye: hesap boş başlar, Strava adımı bekler.
+  const yeniUye = (p) => ({ ...kur(), yeni: true, adresler: [], aktivite: [], orders: [], hak: [], defter: [],
+    profil: { id: 'yeni-uye', status: 'ACTIVE', ...p, adminRoles: [], onboardingCompletedAt: null, sportConnection: null } });
   let bellek = null;
   const oku = () => { try { bellek = JSON.parse(localStorage.getItem(KEY)) || bellek; } catch { /* bellekten sürer */ } return (bellek ||= kur()); };
   const yaz = (s) => { bellek = s; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* bellekte kalır */ } };
@@ -50,9 +53,17 @@
 
     switch (ucu) {
       case 'POST /auth/logout': return null;
+      case 'POST /auth/email/verify': if (body.code !== KOD) hata(400, 'Email code is invalid or expired'); return { identityTicket: BILET + body.email, identity: { email: body.email } };
+      case 'POST /auth/login':
+        if (!s.yeni || BILET + s.profil.email !== body.identityTicket) hata(404, 'Account not registered');
+        return { accessToken: JETON, refreshToken: JETON, user: kopya(s.profil) };
+      case 'POST /auth/register': {
+        const { provider, identityTicket, ...bilgi } = body, y = yeniUye({ ...bilgi, email: identityTicket.slice(BILET.length) });
+        yaz(y); return { accessToken: JETON, refreshToken: JETON, user: kopya(y.profil) };
+      }
       case 'GET /auth/providers': return { google: { enabled: false, clientId: '' }, apple: { enabled: false } };
       case 'GET /strava/status': return { configured: true, liveVerified: false };
-      case 'GET /strava/connect': s.profil.sportConnection = { provider: 'STRAVA', connectedAt: simdi, disconnectedAt: null }; return don({ url: 'hesabim.html?strava=bagli' });
+      case 'GET /strava/connect': s.profil.sportConnection = { provider: 'STRAVA', connectedAt: simdi, disconnectedAt: null }; s.profil.onboardingCompletedAt ||= simdi; return don({ url: 'hesabim.html?strava=bagli' });
       case 'DELETE /strava/connection': s.profil.sportConnection.disconnectedAt = simdi; return don();
       case 'GET /me/profile': return don(s.profil);
       case 'PATCH /me/profile': Object.assign(s.profil, body); return don(s.profil);
@@ -119,19 +130,27 @@
   };
 
   const gir = () => {
+    if (oku().yeni) yaz(kur());
     try { localStorage.setItem('hza-oturum', JSON.stringify({ accessToken: JETON, refreshToken: JETON, exp: Date.now() + 365 * GUN })); } catch { return false; }
     return true;
   };
-  const sifirla = () => { yaz(kur()); };
-  window.HZA_ORNEK = { acik: oturum, gir, sifirla, cevap };
+  const sifirla = () => { const s = oku(); yaz(s.yeni ? yeniUye(s.profil) : kur()); };
+
+  /* Sunucu yokken e-posta ile üyelik de denenebilsin: e-posta gönderilmez, kod ekranda yazar. */
+  const KOD = '123456', BILET = 'ornek:';
+  let deneme = false;
+  const epostaBaslat = () => { deneme = true; return { deneme: KOD }; };
+  // Hangi istekler örnek hesaba gider: örnek oturum açıksa hepsi; değilse yalnızca denemenin kendi adımları.
+  const karsila = (yol, body) => oturum() || (deneme && yol === '/auth/email/verify') || String(body?.identityTicket || '').startsWith(BILET);
+  window.HZA_ORNEK = { acik: oturum, gir, sifirla, cevap, karsila, epostaBaslat };
 
   /* Örnek hesap açıkken köşede küçük bir şerit: hangi verinin göründüğü hep belli olsun. */
   const serit = () => {
     document.querySelector('.ornek-serit')?.remove();
     if (!oturum()) return;
-    const el = document.createElement('div'), hak = oku().hak[0];
+    const el = document.createElement('div'), hak = oku().hak[0], yonetir = oku().profil.adminRoles.length;
     el.className = 'ornek-serit'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Örnek hesap');
-    el.innerHTML = `<span>Örnek hesap</span>${hak ? `<a href="aktiflestir.html#token=${hak.token}">E-postadaki bağlantı</a>` : ''}<a href="yonetim.html#siparisler">Yönetim</a><button type="button">Başa al</button>`;
+    el.innerHTML = `<span>Örnek hesap</span>${hak ? `<a href="aktiflestir.html#token=${hak.token}">E-postadaki bağlantı</a>` : ''}${yonetir ? '<a href="yonetim.html#siparisler">Yönetim</a>' : ''}<button type="button">Başa al</button>`;
     el.querySelector('button').addEventListener('click', () => { sifirla(); location.reload(); });
     document.body.append(el);
   };

@@ -57,7 +57,8 @@
     [/Order not found/i, 'Sipariş bulunamadı.'],
     [/Address not found/i, 'Adres bulunamadı.'],
     [/(STRAVA_[A-Z_]+|DATA_ENCRYPTION_KEY) .*not configured/i, 'Strava bağlantısı henüz açılmadı.'],
-    [/(APPLE_[A-Z_]+|GOOGLE_CLIENT_ID).* not configured|verifier is not configured/i, 'Bu giriş yöntemi henüz açılmadı.'],
+    [/Email code is invalid or expired/i, 'Kod hatalı ya da süresi dolmuş. Kontrol et ya da yeni kod iste.'],
+    [/(APPLE_[A-Z_]+|GOOGLE_CLIENT_ID|EMAIL_LOGIN).* not configured|verifier is not configured/i, 'Bu giriş yöntemi henüz açılmadı.'],
     [/Identity ticket is invalid or expired/i, 'Giriş süresi doldu. Lütfen hesabınla yeniden devam et.'],
     [/Invalid (GOOGLE|APPLE) identity token/i, 'Hesabın doğrulanamadı. Lütfen tekrar dene.'],
     [/Apple private key is (not available|invalid)|Apple authorization code exchange failed|Apple token endpoint/i, 'Apple ile giriş şu anda tamamlanamıyor. Lütfen biraz sonra tekrar dene.'],
@@ -149,7 +150,7 @@
    */
   async function request(path, { method = 'GET', body, auth = true, headers = {}, form, timeout = TIMEOUT_MS } = {}) {
     // Yerel inceleme: örnek hesap açıksa cevap ornek-hesap.js'ten gelir (yalnızca localhost).
-    if (window.HZA_ORNEK?.acik()) return window.HZA_ORNEK.cevap(path, { method, body });
+    if (window.HZA_ORNEK?.karsila(path, body)) return window.HZA_ORNEK.cevap(path, { method, body });
     if (!config.api) throw new HzaError({ kind: 'network' });
     const send = async (session) => {
       const h = { ...headers };
@@ -233,10 +234,20 @@
       if (!clientId) throw new HzaError({ status: 503, detail: 'GOOGLE_CLIENT_ID not configured' });
       const g = await loadGoogle();
       g.accounts.id.initialize({ client_id: clientId, callback: (r) => r?.credential && onToken(r.credential), ux_mode: 'popup', context: 'signin', itp_support: true });
-      g.accounts.id.renderButton(el, { type: 'standard', theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: 'tr', width: Math.min(400, el.clientWidth || 320) });
+      g.accounts.id.renderButton(el, { type: 'standard', theme: el.closest('.giris') ? 'outline' : 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', locale: 'tr', width: Math.min(400, el.clientWidth || 320) });
     },
     /** Apple'a yönlendirir. Dönüşte API, tarayıcıyı giris.html#apple=<tek kullanımlık kod> adresine gönderir. */
     async startApple() { const { url } = await request('/auth/apple/authorize', { auth: false }); location.assign(url); },
+    /** E-posta ile giriş ve üyelik: adrese 6 haneli kod gider. Şifre yoktur. { deneme } yalnızca localhost'ta, sunucu yokken döner. */
+    async emailStart(email) {
+      try { await request('/auth/email/start', { method: 'POST', auth: false, body: { email } }); return {}; } catch (e) {
+        if (e.kind === 'network' && window.HZA_ORNEK) return window.HZA_ORNEK.epostaBaslat(email);
+        if (e.status === 404) throw new HzaError({ status: 503, detail: 'EMAIL_LOGIN not configured' });
+        throw e;
+      }
+    },
+    /** Kodu kimlik biletine çevirir: { identityTicket, identity: { email } }. Bilet login/register'da provider: 'EMAIL' ile kullanılır. */
+    emailVerify: (email, code) => request('/auth/email/verify', { method: 'POST', auth: false, body: { email, code } }),
     /** Tek kullanımlık kodu 30 dakikalık kimlik biletine çevirir: { identityTicket, identity: { email }, profile: { firstName, lastName } } */
     appleExchange: (code) => request('/auth/apple/exchange', { method: 'POST', auth: false, body: { code } }),
   };

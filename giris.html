@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giriş yap — HerZamanAktif</title>
-  <meta name="description" content="Google ya da Apple hesabınla HerZamanAktif hesabına gir; Aktif Puanlarını, aktivitelerini ve siparişlerini gör.">
+  <meta name="description" content="Google, Apple ya da e-postanla HerZamanAktif hesabına gir; Aktif Puanlarını, aktivitelerini ve siparişlerini gör.">
   <meta name="theme-color" content="#0B0B0B">
   <meta name="hza-api" content="http://localhost:3000/api/v1">
   <meta name="hza-google-client" content="">
   <meta property="og:title" content="Giriş yap — HerZamanAktif">
-  <meta property="og:description" content="Google ya da Apple hesabınla HerZamanAktif hesabına gir; Aktif Puanlarını, aktivitelerini ve siparişlerini gör.">
+  <meta property="og:description" content="Google, Apple ya da e-postanla HerZamanAktif hesabına gir; Aktif Puanlarını, aktivitelerini ve siparişlerini gör.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:image" content="assets/img/paylas/giris.jpg">
@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/fonts/unageo-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/unageo-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=4a2e9df6">
+  <link rel="stylesheet" href="assets/css/style.css?v=28f4ea4c">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -53,7 +53,7 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/foto/camlik-alan.webp"],"giris.html":["assets/img/foto/dambil-lunge.webp"],"index.html":["assets/img/foto/kordon-ikili-kosu.webp"],"katil.html":["assets/img/foto/sahil-sprint.webp"],"kulup.html":["assets/img/foto/cember-esneme.webp"],"nasil-calisir.html":["assets/img/foto/bar-eller.webp"]};</script>
+  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/foto/camlik-alan.webp"],"giris.html":["assets/img/foto/sahil-sprint.webp"],"index.html":["assets/img/foto/kordon-ikili-kosu.webp"],"katil.html":["assets/img/foto/dambil-lunge.webp"],"kulup.html":["assets/img/foto/cember-esneme.webp"],"nasil-calisir.html":["assets/img/foto/bar-eller.webp"]};</script>
 </head>
 <body data-page="giris">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
@@ -98,17 +98,13 @@
   <div class="stick is-away" data-stick><a class="btn btn--primary btn--block" href="katil.html" data-cta>Kulübe katıl</a></div>
 
   <main id="icerik" tabindex="-1">
-    <section class="join" data-enter aria-labelledby="sayfa-baslik">
-      <div class="join__grid">
-        <div class="join__pic">
-          <img class="fill settle" src="assets/img/foto/dambil-lunge.webp" srcset="assets/img/foto/800/dambil-lunge.webp 800w, assets/img/foto/1200/dambil-lunge.webp 1200w, assets/img/foto/dambil-lunge.webp 1800w" sizes="100vw" alt="Çimde dambılla lunge yapan bir kadın, yukarıdan" fetchpriority="high">
-          <p class="display rise" style="--d:1" aria-hidden="true"><span>Kaldığın yerden</span><span>devam et.</span></p>
-        </div>
-        <div class="join__panel rise" style="--d:2">
-          <h1 id="sayfa-baslik">Giriş yap</h1>
-          <p class="sub">Üye değilsen üyeliğini buradan da tamamlarsın.</p>
+    <section class="join giris" data-enter aria-labelledby="sayfa-baslik">
+      <div class="giris__foto"><img class="fill settle" src="assets/img/foto/sahil-sprint.webp" srcset="assets/img/foto/800/sahil-sprint.webp 800w, assets/img/foto/1200/sahil-sprint.webp 1200w, assets/img/foto/sahil-sprint.webp 1800w" sizes="100vw" alt="Deniz kenarındaki çimde sprint atan bir kadın" fetchpriority="high"></div>
+      <div class="wrap giris__ic">
+        <h1 id="sayfa-baslik" class="display rise"><span class="sr-only">Giriş yap. </span><span>Kaldığın yerden </span><span>devam et.</span></h1>
+        <div class="giris__panel rise" style="--d:2">
           <div class="auth" data-auth="giris"><noscript><p>Giriş için tarayıcında JavaScript'i aç.</p></noscript></div>
-          <p class="join__legal">Hesabın yok mu? <a href="katil.html">Kulübe katıl</a> · <a href="kvkk.html">KVKK metni</a></p>
+          <p class="join__legal">Üye değil misin? <a href="katil.html">Kulübe katıl</a> · <a href="kvkk.html">KVKK metni</a></p>
         </div>
       </div>
     </section>
@@ -160,12 +156,12 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/api.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/ornek-hesap.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/app.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/admin.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/takvim.js?v=4a2e9df6" defer></script>
-  <script src="assets/js/motion.js?v=4a2e9df6" defer></script>
+  <script src="assets/js/main.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/api.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/ornek-hesap.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/app.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/admin.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/takvim.js?v=28f4ea4c" defer></script>
+  <script src="assets/js/motion.js?v=28f4ea4c" defer></script>
 </body>
 </html>

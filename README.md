@@ -14,7 +14,7 @@ Koyu tema, güçlü yeşil ve kaydırma efektleri içeren, çok sayfalı statik 
 | `etkinlikler.html` | Etkinlikler. Takvim şu an **örnek veri** gösterir: `assets/js/takvim.js` |
 | `sss.html` | Sık sorulanlar |
 | `katil.html` | Kulübe katıl |
-| `giris.html` | Google / Apple ile giriş |
+| `giris.html` | Google, Apple ya da e-posta koduyla giriş |
 | `hesabim.html` | Hesabım (puanlar, Strava, siparişler, adresler) |
 | `aktiflestir.html` | E-postadaki puan aktivasyon bağlantısı |
 | `yonetim.html` | Rol bazlı yönetim paneli |

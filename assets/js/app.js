@@ -168,34 +168,89 @@
     const steps = (at) => `<ol class="steps" aria-label="Üyelik adımları">${ADIMLAR.map((s, i) => `<li${i === at ? ' aria-current="step"' : ''}${i < at ? ' class="is-done"' : ''}>${s}</li>`).join('')}</ol>`;
     let pending = null; // { provider, proof: { idToken } | { identityTicket }, email, profile }
     const msg = (html, tone = 'info') => { const m = $('[data-auth-msg]', authBox); if (m) { m.innerHTML = html; m.dataset.tone = tone; } };
-    const off = (label) => `<button class="btn btn--line-dark btn--block auth-g" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>${label}</button>`;
+    const off = (label) => `<button class="btn btn--line-dark btn--block auth-g" type="button" data-google-kapali><svg viewBox="0 0 48 48" aria-hidden="true" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>${label}</button>`;
+
+    // Giriş sayfasında başlık adıma göre değişir; ilk kez gelen kişi "kaldığı yerden devam" etmez.
+    const basliklar = $$('.giris h1 > span:not(.sr-only)'), ilk = basliklar.map((x) => x.textContent);
+    const baslik = (yazi) => basliklar.forEach((x, i) => { x.textContent = yazi[i]; });
 
     const choose = () => {
+      baslik(ilk);
       const yonetici = authBox.dataset.auth === 'giris' && window.HZA_ORNEK; // yalnızca localhost'ta tanımlıdır
       authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}
         ${yonetici ? '<div class="auth-yerel"><button class="btn btn--dark btn--block" type="button" data-yonetici>Yönetici olarak gir</button><p>Örnek hesap, 500 puan. Yalnızca bu bilgisayarda görünür.</p></div>' : ''}
         <div class="auth-providers">
           <div class="auth-google" data-google>${off('Google ile devam et')}</div>
-          <button class="btn btn--dark btn--block auth-apple" type="button" data-apple disabled><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.12zM13.79 4.97c.72-.87 1.2-2.07 1.07-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.46z"/></svg>Apple ile devam et</button>
+          <button class="btn btn--dark btn--block auth-apple" type="button" data-apple><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.12zM13.79 4.97c.72-.87 1.2-2.07 1.07-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.46z"/></svg>Apple ile devam et</button>
+          <button class="btn btn--line-dark btn--block auth-e" type="button" data-eposta><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>E-posta ile devam et</button>
         </div>
-        <p class="auth-note" data-auth-note></p>
         <p class="auth-msg" role="status" aria-live="polite" data-auth-msg></p>`;
       $('[data-yonetici]', authBox)?.addEventListener('click', () => { if (yonetici.gir()) location.assign(next); else msg('Tarayıcın oturum kaydına izin vermiyor. Gizli pencereyi kapatıp yeniden dene.', 'error'); });
       const g = $('[data-google]', authBox), apple = $('[data-apple]', authBox);
-      const notes = [];
-      const note = (t) => { notes.push(t); $('[data-auth-note]', authBox).textContent = notes.join(' '); };
-      apple.addEventListener('click', (e) => busy(e.currentTarget, () => HZA.auth.startApple().catch((err) => msg(esc(err.message), 'error'))));
+      const kapali = (ad) => msg(`${ad} ile giriş şu anda açık değil. E-postanla devam edebilirsin.`, 'error');
+      let durum = null; // sunucunun açık giriş yolları
+      g.addEventListener('click', (e) => { if (e.target.closest('[data-google-kapali]')) kapali('Google'); });
+      $('[data-eposta]', authBox).addEventListener('click', () => { eposta(); });
+      apple.addEventListener('click', (e) => (durum && !durum.apple.enabled ? kapali('Apple') : busy(e.currentTarget, () => HZA.auth.startApple().catch((err) => (err.kind === 'network' || /henüz açılmadı/.test(err.message) ? kapali('Apple') : msg(esc(err.message), 'error'))))));
       // Backend hangi girişleri sunuyorsa onlar açılır. Google istemci kimliği de oradan gelir.
       HZA.auth.providers().then((pv) => {
         if (!authBox.contains(g)) return; // ekran bu arada değişti
+        durum = pv;
         const googleId = pv ? pv.google.clientId : HZA.config.googleClientId;
         if (googleId) HZA.auth.renderGoogle(g, (t) => withToken('GOOGLE', { idToken: t }, { email: emailOf(t) }), googleId).catch((e) => { g.innerHTML = off('Google ile devam et'); msg(esc(e.message), 'error'); });
-        else g.hidden = true;
-        if (!pv || pv.apple.enabled) apple.disabled = false;
-        else apple.hidden = true;
-        // Kapalı sağlayıcı düğme olarak görünmez; hiçbiri açık değilse tek not kalır.
-        if (g.hidden && apple.hidden) note('Üyelik çok yakında açılıyor. Google ya da Apple hesabınla katılacaksın.');
       });
+    };
+
+    /* E-posta ile giriş ve üyelik: adres → 6 haneli kod → üyeyse Hesabım, değilse profil formu. */
+    const EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const eposta = (deger = '') => {
+      authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}
+        <form class="auth-form" data-eposta-form novalidate>
+          <div class="field"><label for="g-eposta">E-posta adresin</label><input id="g-eposta" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" value="${esc(deger)}" aria-describedby="g-eposta-not"><p class="field__hint" id="g-eposta-not">Sana 6 haneli bir kod göndereceğiz. Şifre gerekmez.</p></div>
+          <p class="auth-msg" role="status" aria-live="polite" data-auth-msg></p>
+          <button class="btn btn--dark btn--block" type="submit">Kod gönder</button>
+          <button class="link join__signin" type="button" data-restart>Diğer giriş yolları</button>
+        </form>`;
+      const f = $('[data-eposta-form]', authBox), alan = f.elements.email;
+      $('[data-restart]', f).addEventListener('click', choose);
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const adres = alan.value.trim();
+        alan.removeAttribute('aria-invalid');
+        if (!EPOSTA.test(adres)) { alan.setAttribute('aria-invalid', 'true'); msg('Geçerli bir e-posta adresi yaz.', 'error'); alan.focus(); return; }
+        busy(e.submitter || $('[type=submit]', f), async () => { try { kod(adres, await HZA.auth.emailStart(adres)); } catch (err) { msg(esc(err.message), 'error'); } });
+      });
+      alan.focus();
+    };
+
+    const kod = (adres, { deneme } = {}) => {
+      const denemeNotu = (k) => (k ? `Deneme: e-posta gönderilmedi, kodun <strong>${esc(k)}</strong>.` : '');
+      authBox.innerHTML = `${authBox.dataset.auth === 'katil' ? steps(0) : ''}
+        <form class="auth-form" data-kod-form novalidate>
+          <div class="field"><label for="g-kod">6 haneli kod</label><input id="g-kod" class="auth-kod" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required aria-describedby="g-kod-not"><p class="field__hint" id="g-kod-not">${deneme ? `<strong>${esc(adres)}</strong> ile devam ediyorsun.` : `<strong>${esc(adres)}</strong> adresine gönderdik. Gelmediyse istenmeyen klasörüne bak.`}</p></div>
+          <p class="auth-msg" role="status" aria-live="polite" data-auth-msg>${denemeNotu(deneme)}</p>
+          <button class="btn btn--dark btn--block" type="submit">Devam et</button>
+          <div class="auth-alt"><button class="link join__signin" type="button" data-yeniden>Yeni kod iste</button><button class="link join__signin" type="button" data-degistir>E-postayı değiştir</button></div>
+        </form>`;
+      const f = $('[data-kod-form]', authBox), alan = f.elements.code, tekrar = $('[data-yeniden]', f), gonder = $('[type=submit]', f);
+      // Arka arkaya kod istenmesin: 30 saniye bekletilir.
+      const bekle = (sn) => { if (!tekrar.isConnected) return; tekrar.disabled = sn > 0; tekrar.textContent = sn > 0 ? `Yeni kod iste (${sn})` : 'Yeni kod iste'; if (sn > 0) setTimeout(bekle, 1000, sn - 1); };
+      bekle(30);
+      $('[data-degistir]', f).addEventListener('click', () => eposta(adres));
+      tekrar.addEventListener('click', async () => {
+        tekrar.disabled = true;
+        try { const r = await HZA.auth.emailStart(adres); msg(denemeNotu(r.deneme) || 'Yeni kod gönderildi.'); alan.value = ''; alan.focus(); bekle(30); } catch (err) { msg(esc(err.message), 'error'); tekrar.disabled = false; }
+      });
+      alan.addEventListener('input', () => { alan.value = alan.value.replace(/\D/g, ''); alan.removeAttribute('aria-invalid'); if (alan.value.length === 6 && !gonder.disabled) f.requestSubmit(gonder); });
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (alan.value.length !== 6) { alan.setAttribute('aria-invalid', 'true'); msg('E-postandaki 6 haneli kodu yaz.', 'error'); alan.focus(); return; }
+        busy(gonder, async () => {
+          try { const r = await HZA.auth.emailVerify(adres, alan.value); await withToken('EMAIL', { identityTicket: r.identityTicket }, { email: r.identity?.email || adres }); }
+          catch (err) { alan.setAttribute('aria-invalid', 'true'); msg(esc(err.message), 'error'); alan.select(); }
+        });
+      });
+      alan.focus();
     };
 
     // Google kimlik token'ındaki e-posta yalnızca formda göstermek için okunur; doğrulamayı backend yapar.
@@ -213,8 +268,9 @@
 
     const register = (error) => {
       const p = pending.profile || {};
+      baslik(['Üyeliğini ', 'tamamla.']);
       authBox.innerHTML = `${steps(1)}
-        <p class="sub">Üyeliğini tamamlamak için birkaç bilgi gerekiyor${pending.email ? `. E-posta: <strong>${esc(pending.email)}</strong>` : ''}.</p>
+        <p class="sub">Üyeliğini tamamlamak için birkaç bilgi gerekiyor${pending.email ? `. <span class="bol-me">E-posta:</span> <strong>${esc(pending.email)}</strong>` : ''}.</p>
         <form class="join__form" data-register novalidate>
           <div class="field"><label for="r-ad">Ad</label><input id="r-ad" name="firstName" autocomplete="given-name" required value="${esc(p.firstName || '')}"></div>
           <div class="field"><label for="r-soyad">Soyad</label><input id="r-soyad" name="lastName" autocomplete="family-name" required value="${esc(p.lastName || '')}"></div>
