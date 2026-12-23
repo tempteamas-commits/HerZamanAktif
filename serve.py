@@ -11,4 +11,8 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-ThreadingHTTPServer(('127.0.0.1', 8080), partial(Handler, directory=str(Path(__file__).parent))).serve_forever()
+class Sunucu(ThreadingHTTPServer):
+    request_queue_size = 128  # varsayılan 5; sayfa çok dosyayı aynı anda isteyince bağlantı düşüyordu
+
+
+Sunucu(('127.0.0.1', 8080), partial(Handler, directory=str(Path(__file__).parent))).serve_forever()

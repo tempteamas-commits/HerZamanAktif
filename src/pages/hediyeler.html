@@ -1,39 +1,14 @@
 <!--meta {"title":"Hediyeler — HerZamanAktif","desc":"Uygun aktivitelerinden biriken Aktif Puanlarını hediye mağazasında kullan. Katalog herkese açık."} -->
-<section class="tf" data-enter aria-labelledby="sayfa-baslik">
-  <div class="tf__frame">
-    <div class="tf__head">
-      <div>
-        <h1 id="sayfa-baslik" class="display rise" style="--d:1">Hediyeler</h1>
-      </div>
-      <p class="lead rise" style="--d:2">Katalog herkese açık. Üyeysen biriken Aktif Puanlarınla istediğin hediyeyi al.</p>
-    </div>
-    <div class="tf-cards">
-      <a class="tf-card rise" style="--d:2" href="nasil-calisir.html">
-        <img class="fill" src="assets/img/foto/kosu-adim.webp" alt="Sahil yolunda koşan birinin bacakları" fetchpriority="high">
-        <div><h2>Spor yap</h2><p>Koş, pedal çevir, padel oyna ya da antrenman yap.</p></div>
-        <span class="tf-btn">Adımlara git</span>
-      </a>
-      <a class="tf-card rise" style="--d:3" href="puan-topla.html">
-        <img class="fill" src="assets/img/foto/camlik-alan.webp" alt="Çamlıktaki açıklıkta kettlebell, ip ve şınavla çalışan üç kişi, yukarıdan" fetchpriority="high">
-        <div><h2>Puan topla</h2><p>Uygun her aktivite 1 puanlık hak getirir.</p></div>
-        <span class="tf-btn">Puan toplamaya git</span>
-      </a>
-      <a class="tf-card rise" style="--d:4" href="#magaza">
-        <img class="fill" src="assets/img/foto/kettlebell-eller.webp" alt="Kettlebell tutan tebeşirli eller, göğe karşı" fetchpriority="high">
-        <div><h2>Hediyeni seç</h2><p>Puanının yettiği hediyeyi al, adresine gelsin.</p></div>
-        <span class="tf-btn">Mağazaya git</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="magaza" aria-labelledby="magaza-baslik">
+<section class="section page-top" id="magaza" data-enter aria-labelledby="sayfa-baslik">
   <div class="wrap">
     <div class="store__head">
-      <h2 id="magaza-baslik" class="display display--1">Mağaza</h2>
-      <p data-balance></p>
+      <div class="store__title">
+        <h1 id="sayfa-baslik" class="display display--hero rise" style="--d:1">Hediyeler</h1>
+        <p class="lead rise" style="--d:2">Uygun her aktivite 1 puan. Puanın yetince hediyeni seç, adresine gelsin.</p>
+      </div>
+      <p class="store__bal rise" style="--d:3" data-balance></p>
     </div>
-    <div class="store__bar">
+    <div class="store__bar rise" style="--d:3">
       <div class="store__cats" role="group" aria-label="Spor">
         <button class="tab" type="button" data-cat="ALL" aria-pressed="true">Tümü</button>
         <button class="tab" type="button" data-cat="RUNNING" aria-pressed="false">Koşu</button>
@@ -47,6 +22,7 @@
         <select id="sirala" data-sort autocomplete="off"><option value="artan">Puan: düşükten yükseğe</option><option value="azalan">Puan: yüksekten düşüğe</option></select>
       </div>
     </div>
+    <h2 class="sr-only">Hediye listesi</h2>
     <ul class="gifts" data-store></ul>
     <noscript><p>Hediyeleri görmek için tarayıcında JavaScript'i aç.</p></noscript>
   </div>
@@ -56,8 +32,8 @@
   <div class="spot__pic zoom"><img class="fill" src="assets/img/foto/kordon-sinav.webp" alt="Kordon çiminde şınav çeken bir kadın" loading="lazy"></div>
   <div class="spot__text">
     <h2 id="yetmez-baslik" class="display display--1">Puanın henüz yetmiyor mu?</h2>
-    <p class="lead">Uygun her aktivite 1 puanlık hak getirir. Hakkını e-postadaki bağlantıyla yedi gün içinde aktifleştir.</p>
-    <a class="btn btn--primary" href="puan-topla.html">Puan toplamaya git</a>
+    <p class="lead">30 dakikayı aşan her sporun seni hediyene yaklaştırır. Gelen bağlantıyı yedi gün içinde açmayı unutma.</p>
+    <a class="btn btn--primary" href="nasil-calisir.html">Nasıl puan kazanırım?</a>
   </div>
 </section>
 
@@ -86,6 +62,6 @@
 </section>
 
 <nav class="next" aria-label="Sıradaki sayfalar">
-  <a class="next__a" href="puan-topla.html"><span class="next__name">Puan topla</span><span class="next__desc">Puan hakkı nasıl kazanılır?</span></a>
-  <a class="next__a" href="sss.html"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></a>
+  <a class="next__a" href="nasil-calisir.html"><img class="fill" src="assets/img/foto/bilek-saat.webp" alt="" loading="lazy"><span class="next__text"><span class="next__name">Nasıl çalışır?</span><span class="next__desc">Puan nasıl kazanılır?</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="next__a" href="sss.html"><img class="fill" src="assets/img/foto/bostanli-bisiklet.webp" alt="" loading="lazy"><span class="next__text"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </nav>

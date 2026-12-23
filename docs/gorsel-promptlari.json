@@ -535,5 +535,65 @@
    "use_case": "people_lifestyle",
    "medias": "4 stil referansı (image_references)"
   }
+ },
+ {
+  "name": "mola-telefon",
+  "surum": 2,
+  "not": "Çimde oturup telefonuna bakan bir koşucu, tepeden",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "1:1",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "ip-atlama",
+  "surum": 1,
+  "not": "Çimde ip atlayan bir kadın, yerden göğe doğru",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "sahil-duvar",
+  "surum": 2,
+  "not": "Koşu sonrası sahil duvarında oturan üç arkadaş, arkadan",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "patika-yelek",
+  "surum": 1,
+  "not": "Koşu yeleğiyle körfeze bakan patikada koşan biri, arkadan",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
+ },
+ {
+  "name": "cam-yolu-ekip",
+  "surum": 2,
+  "not": "Çamlık yolda birlikte koşan beş kişi, tepeden",
+  "params": {
+   "model": "nano_banana_pro",
+   "aspect_ratio": "3:2",
+   "resolution": "2k",
+   "use_case": "people_lifestyle",
+   "medias": "4 stil referansı (image_references)"
+  }
  }
 ]

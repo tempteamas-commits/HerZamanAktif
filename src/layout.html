@@ -15,7 +15,8 @@
   {{HEAD}}
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/sofia-sans-condensed-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unageo-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unageo-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css?v={{V}}">
   <script>
@@ -37,9 +38,11 @@
         // motion.js bu sözü bekler: geçiş sürerken ağır iş yapılmaz, hareket takılmaz.
         window.hzaGecis = e.viewTransition.finished.catch(() => {}).then(() => h.classList.remove('geri', 'gecis-an'));
       });
+      const sb = () => h.style.setProperty('--sb', Math.max(0, innerWidth - h.clientWidth) + 'px');
+      addEventListener('DOMContentLoaded', sb); addEventListener('resize', sb); addEventListener('load', sb);
       if (!h.classList.contains('acilis')) return;
       const end = () => h.classList.remove('acilis');
-      setTimeout(end, 4000);
+      setTimeout(end, 3000);
       addEventListener('animationend', (e) => { if (e.target.classList?.contains('intro')) end(); });
       // Beklemek istemeyen için açılış kesilmez, hızlanarak biter.
       const hizlan = () => { if (h.classList.contains('acilis')) document.getAnimations().forEach((a) => a.updatePlaybackRate(3.5)); };
@@ -56,7 +59,7 @@
   <header class="site-header" data-header>
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="HerZamanAktif ana sayfa">
-        <img src="assets/brand/logo-yatay-beyaz.png" alt="HerZamanAktif" width="926" height="210">
+        <img class="logo-yazi" src="assets/brand/yazi-tek-beyaz.png" alt="" width="1022" height="100"><img class="logo-ikon" src="assets/brand/amblem-beyaz.png" alt="" width="528" height="528">
       </a>
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
@@ -94,16 +97,14 @@
     <div class="wrap">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="assets/brand/amblem-yesil.png" alt="" width="528" height="528" aria-hidden="true">
-          <p class="site-footer__slogan">Birlikte daha ileri.</p>
-          <p class="muted">Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</p>
+          <img class="logo-ikon" src="assets/brand/amblem-beyaz.png" alt="" width="528" height="528" loading="lazy"><img class="logo-yazi" src="assets/brand/yazi-tek-beyaz.png" alt="" width="1022" height="100" loading="lazy">
+          <p>Birlikte daha ileri. Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</p>
         </div>
         <nav class="site-footer__nav" aria-label="Alt menü">
           <div>
             <p class="site-footer__label">Puan ve hediye</p>
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
-              <li><a class="link" href="puan-topla.html">Puan topla</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -128,9 +129,6 @@
           </div>
         </nav>
       </div>
-      <div class="site-footer__word" aria-hidden="true">
-        <img src="assets/brand/yazi-tek-beyaz.png" alt="" data-footer-word>
-      </div>
       <div class="site-footer__bottom">
         <p>© 2026 HerZamanAktif</p>
         <p>Fotoğraflar yapay zekâyla üretilmiş örnek görsellerdir; kulübün kendi çekimleriyle değiştirilecek.</p>
@@ -145,6 +143,7 @@
   <script src="assets/js/api.js?v={{V}}" defer></script>
   <script src="assets/js/app.js?v={{V}}" defer></script>
   <script src="assets/js/admin.js?v={{V}}" defer></script>
+  <script src="assets/js/takvim.js?v={{V}}" defer></script>
   <script src="assets/js/motion.js?v={{V}}" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   /* ---------- Türkçe etiketler (backend enum değerleri kullanıcıya gösterilmez) ---------- */
   const labels = {
     sport: { RUNNING: 'Koşu', CYCLING: 'Bisiklet', PADEL: 'Padel', FITNESS: 'Fitness' },
-    activity: { PENDING: 'Aktivasyon bekliyor', ACTIVATED: 'Puan kazanıldı', EXPIRED: 'Süresi doldu', INELIGIBLE: 'Uygun değil', REVOKED: 'Geri alındı' },
+    activity: { PENDING: 'Bağlantı açılmadı', ACTIVATED: 'Puan kazanıldı', EXPIRED: 'Süresi doldu', INELIGIBLE: 'Uygun değil', REVOKED: 'Geri alındı' },
     // Uygun olmama nedenleri; bilinmeyen kod gelirse genel metin gösterilir.
     reason: {
       DAILY_LIMIT: 'Günün ilk iki uygun aktivitesi zaten sayıldı.',
@@ -37,10 +37,10 @@
     [/Minimum age is 18/i, 'Üyelik için 18 yaşını doldurmuş olman gerekiyor.'],
     [/Address used by an order/i, 'Bu adres bir siparişte kullanıldığı için silinemiyor. Bilgilerini düzenleyebilirsin.'],
     [/Shipped orders cannot be cancelled/i, 'Kargoya verilen sipariş iptal edilemez.'],
-    [/Activation already used/i, 'Bu hak daha önce aktifleştirilmiş.'],
-    [/Activation expired/i, 'Bu aktivasyon hakkının yedi günlük süresi dolmuş.'],
+    [/Activation already used/i, 'Bu bağlantı daha önce açılmış.'],
+    [/Activation expired/i, 'Bu bağlantının yedi günlük süresi dolmuş.'],
     [/no longer eligible/i, 'Bu hak artık geçerli değil. Aktivite silinmiş ya da koşulları sağlamıyor olabilir.'],
-    [/Activation not found/i, 'Bu aktivasyon bağlantısı bu hesaba ait değil ya da geçersiz.'],
+    [/Activation not found/i, 'Bu bağlantı bu hesaba ait değil ya da geçersiz.'],
     [/Account not registered/i, 'Bu hesapla henüz üye olunmamış.'],
     [/Account already registered/i, 'Bu hesapla zaten üyesin. Giriş yapabilirsin.'],
     [/Email already registered/i, 'Bu e-posta adresi başka bir giriş yöntemiyle kayıtlı. O yöntemle giriş yap.'],

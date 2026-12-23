@@ -33,18 +33,20 @@
   /* ---------- Genel bakış ---------- */
   const genel = async () => {
     const a = await HZA.admin.analytics();
-    const tile = (k, v) => `<div class="stat"><dt>${k}</dt><dd>${v}</dd></div>`;
+    const tile = (k, v, go) => go ? `<div class="stat stat--go"><dt>${k}</dt><dd>${v}</dd><button class="link stat__go" type="button" data-tab="${go}">Siparişlere git</button></div>` : `<div class="stat"><dt>${k}</dt><dd>${v}</dd></div>`;
+    const acts = (a.activities || []).slice().sort((x, y) => y._count - x._count);
+    const top = Math.max(1, ...acts.map((r) => r._count));
     return `<h2 class="display">Genel bakış</h2>
       <dl class="stats">
         ${tile('Toplam üye', U.num(a.members))}
         ${tile('Aktif kullanıcı (son 30 gün)', U.num(a.activeUsers))}
         ${tile('Kazanılan puan', U.num(a.pointsEarned))}
         ${tile('Harcanan puan', U.num(a.pointsSpent))}
-        ${tile('Bekleyen sipariş', U.num(a.pendingOrders))}
+        ${tile('Bekleyen sipariş', U.num(a.pendingOrders), a.pendingOrders > 0 && can('ORDER_MANAGER') ? 'siparisler' : '')}
         ${tile('Tamamlanan sipariş', U.num(a.completedOrders))}
       </dl>
       <h3 class="h3">Spor dalına göre aktivite</h3>
-      ${table({ label: 'Spor dalına göre aktivite', cols: ['Spor', 'Aktivite'] }, (a.activities || []).map((r) => `<tr>${td('Spor', esc(U.sport(r.sport)))}${td('Aktivite', U.num(r._count))}</tr>`), 'Henüz aktivite yok.')}`;
+      ${acts.length ? `<ul class="hbars" aria-label="Spor dalına göre aktivite">${acts.map((r) => `<li><span>${esc(U.sport(r.sport))}</span><i style="--w:${Math.round((r._count / top) * 100)}%"></i><strong>${U.num(r._count)}</strong></li>`).join('')}</ul>` : '<p class="muted">Henüz aktivite yok.</p>'}`;
   };
 
   /* ---------- Kullanıcılar ---------- */
@@ -103,10 +105,10 @@
   const urunler = async () => {
     const list = await HZA.admin.rewards();
     const current = editing && editing !== 'new' ? list.find((r) => r.id === editing) : null;
-    return `<h2 class="display">Ürünler</h2>
-      ${editing ? rewardForm(current || {}) : '<button class="btn btn--sm btn--light" type="button" data-edit="new">Yeni ürün</button>'}
+    return `<div class="admin__bar"><h2 class="display">Ürünler</h2>${editing ? '' : '<button class="btn btn--primary" type="button" data-edit="new">Yeni ürün</button>'}</div>
+      ${editing ? rewardForm(current || {}) : ''}
       ${table({ label: 'Ürünler', cols: ['', 'Ad', 'Spor', 'Puan', 'Durum', ''] }, list.map((r) => `<tr>
-        ${td('', `<span class="thumb">${U.rewardPic(r, 64, 54)}</span>`)}${td('Ad', esc(r.name))}${td('Spor', esc(U.sport(r.sport)))}${td('Puan', U.num(r.pointsCost))}${td('Durum', esc(L.rewardStatus[r.status]))}
+        ${td('', `<span class="thumb">${U.rewardPic(r, 64, 54)}</span>`)}${td('Ad', esc(r.name))}${td('Spor', esc(U.sport(r.sport)))}${td('Puan', U.num(r.pointsCost))}${td('Durum', r.status ? U.badge({ ACTIVE: 'ok', INACTIVE: 'muted', REMOVED: 'bad' }[r.status] || 'muted', L.rewardStatus[r.status] || r.status) : '—')}
         ${td('', r.status === 'REMOVED' ? '' : `<div class="actions"><button class="btn btn--sm btn--ghost" type="button" data-edit="${esc(r.id)}">Düzenle</button><button class="btn btn--sm btn--ghost" type="button" data-remove="${esc(r.id)}">Yayından kaldır</button></div>`)}</tr>`), 'Henüz ürün yok.')}`;
   };
 
@@ -120,10 +122,10 @@
       ${table({ label: 'Siparişler', cols: ['No', 'Üye', 'Hediye', 'Puan', 'Tarih', 'Teslimat', 'Durum', ''] }, list.map((o) => {
         const s = o.shippingAddress || {}, nx = NEXT[o.status];
         return `<tr>${td('No', U.shortId(o.id))}${td('Üye', `${esc(o.user?.firstName)} ${esc(o.user?.lastName)}<br><span class="small muted">${esc(o.user?.email)}</span>`)}${td('Hediye', esc(o.reward?.name))}${td('Puan', U.num(o.pointsSpent))}${td('Tarih', U.date(o.createdAt))}
-          ${td('Teslimat', `${esc(s.recipientName)} · ${esc(s.phone)}<br><span class="small muted">${esc(s.line1)}, ${esc(s.district)}/${esc(s.city)} ${esc(s.postalCode || '')}</span>${o.trackingNumber ? `<br><span class="small">${esc(o.cargoCompany)} · ${esc(o.trackingNumber)}</span>` : ''}`)}
+          ${td('Teslimat', `${[s.recipientName, s.phone].filter(Boolean).map(esc).join(' · ')}<br><span class="small muted">${[s.line1, [s.district, s.city].filter(Boolean).join('/'), s.postalCode].filter(Boolean).map(esc).join(', ')}</span>${o.trackingNumber ? `<br><span class="small">${esc(o.cargoCompany)} · ${esc(o.trackingNumber)}</span>` : ''}`)}
           ${td('Durum', U.badge(U.ORD_TONE[o.status], L.order[o.status]))}
           ${td('', !nx ? '' : shipping === o.id ? `<form class="ship" data-ship="${esc(o.id)}" novalidate><div class="field"><label for="k-${esc(o.id)}">Kargo firması</label><input id="k-${esc(o.id)}" name="cargoCompany" required></div><div class="field"><label for="t-${esc(o.id)}">Takip numarası</label><input id="t-${esc(o.id)}" name="trackingNumber" required></div><div class="actions"><button class="btn btn--sm btn--light" type="submit">Kargoya ver</button><button class="btn btn--sm btn--ghost" type="button" data-ship-cancel>Vazgeç</button></div></form>`
-            : `<button class="btn btn--sm btn--light" type="button" data-advance="${esc(o.id)}" data-to="${nx}">${nx === 'SHIPPED' ? 'Kargoya ver…' : `${L.order[nx]} yap`}</button>`)}</tr>`;
+            : `<button class="btn btn--sm btn--ghost" type="button" data-advance="${esc(o.id)}" data-to="${nx}">${nx === 'SHIPPED' ? 'Kargoya ver…' : `${L.order[nx]} yap`}</button>`)}</tr>`;
       }), 'Henüz sipariş yok.')}`;
   };
 

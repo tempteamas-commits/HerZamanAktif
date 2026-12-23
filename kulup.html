@@ -18,9 +18,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/brand/amblem-yesil.png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/sofia-sans-condensed-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unageo-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/unageo-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=6895b950">
+  <link rel="stylesheet" href="assets/css/style.css?v=e6800ed4">
   <script>
     // Açılış ve sayfa geçişi ilk çizimden önce bilinmeli; bu yüzden burada.
     (() => {
@@ -40,9 +41,11 @@
         // motion.js bu sözü bekler: geçiş sürerken ağır iş yapılmaz, hareket takılmaz.
         window.hzaGecis = e.viewTransition.finished.catch(() => {}).then(() => h.classList.remove('geri', 'gecis-an'));
       });
+      const sb = () => h.style.setProperty('--sb', Math.max(0, innerWidth - h.clientWidth) + 'px');
+      addEventListener('DOMContentLoaded', sb); addEventListener('resize', sb); addEventListener('load', sb);
       if (!h.classList.contains('acilis')) return;
       const end = () => h.classList.remove('acilis');
-      setTimeout(end, 4000);
+      setTimeout(end, 3000);
       addEventListener('animationend', (e) => { if (e.target.classList?.contains('intro')) end(); });
       // Beklemek istemeyen için açılış kesilmez, hızlanarak biter.
       const hizlan = () => { if (h.classList.contains('acilis')) document.getAnimations().forEach((a) => a.updatePlaybackRate(3.5)); };
@@ -50,7 +53,7 @@
     })();
   </script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
-  <script>window.hzaKapak = {"aktiflestir.html":["assets/img/foto/sirt-kosu.webp"],"etkinlikler.html":["assets/img/foto/camlik-lunge.webp","assets/img/foto/bostanli-bisiklet.webp","assets/img/foto/cam-patika.webp"],"giris.html":["assets/img/foto/dambil-lunge.webp"],"hediyeler.html":["assets/img/foto/kosu-adim.webp","assets/img/foto/camlik-alan.webp","assets/img/foto/kettlebell-eller.webp"],"index.html":["assets/img/foto/kordon-ikili-kosu.webp"],"katil.html":["assets/img/foto/park-barfiks.webp"],"kulup.html":["assets/img/foto/cember-esneme.webp"],"nasil-calisir.html":["assets/img/foto/bar-eller.webp"],"puan-topla.html":["assets/img/foto/saat-baslat.webp"]};</script>
+  <script>window.hzaKapak = {"etkinlikler.html":["assets/img/foto/camlik-alan.webp"],"giris.html":["assets/img/foto/dambil-lunge.webp"],"index.html":["assets/img/foto/kordon-ikili-kosu.webp"],"katil.html":["assets/img/foto/sahil-sprint.webp"],"kulup.html":["assets/img/foto/cember-esneme.webp"],"nasil-calisir.html":["assets/img/foto/bar-eller.webp"]};</script>
 </head>
 <body data-page="kulup" class="has-sub">
   <!-- Bu dosya src/ içinden üretilir. Düzenleme için src/layout.html ve src/pages/ klasörünü kullanın, sonra: node build.mjs -->
@@ -59,14 +62,13 @@
   <header class="site-header" data-header>
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="HerZamanAktif ana sayfa">
-        <img src="assets/brand/logo-yatay-beyaz.png" alt="HerZamanAktif" width="926" height="210">
+        <img class="logo-yazi" src="assets/brand/yazi-tek-beyaz.png" alt="" width="1022" height="100"><img class="logo-ikon" src="assets/brand/amblem-beyaz.png" alt="" width="528" height="528">
       </a>
       <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
           <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-          <li><a href="puan-topla.html">Puan topla</a></li>
           <li><a href="hediyeler.html">Hediyeler</a></li>
-          <li class="nav__group" data-group><a href="kulup.html" aria-current="page">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html" aria-current="page">Hakkımızda</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
+          <li class="nav__group" data-group><a href="kulup.html" aria-current="page">Kulüp</a><button type="button" aria-expanded="false" aria-controls="alt-kulup"><span class="sr-only">Kulüp alt sayfaları</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><ul class="nav__drop" id="alt-kulup"><li><a href="kulup.html" aria-current="page">Kulüp</a></li><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
         </ul>
       </nav>
       <p class="site-header__here" aria-hidden="true">Kulüp</p>
@@ -77,7 +79,7 @@
         <span class="sr-only">Menüyü aç</span>
       </button>
     </div>
-    <nav class="subnav" aria-label="Kulüp sayfaları"><a href="kulup.html" aria-current="page">Hakkımızda</a><a href="etkinlikler.html">Etkinlikler</a><a href="sss.html">Sık sorulanlar</a></nav>
+    <nav class="subnav" aria-label="Kulüp sayfaları"><a href="kulup.html" aria-current="page">Kulüp</a><a href="etkinlikler.html">Etkinlikler</a><a href="sss.html">Sık sorulanlar</a></nav>
   </header>
 
   <div class="mobile-menu" id="mobil-menu" data-menu hidden>
@@ -85,7 +87,6 @@
       <ul>
         <li><a href="index.html">Ana sayfa</a></li>
         <li><a href="nasil-calisir.html">Nasıl çalışır?</a></li>
-        <li><a href="puan-topla.html">Puan topla</a></li>
         <li><a href="hediyeler.html">Hediyeler</a></li>
         <li><a href="kulup.html" aria-current="page">Kulüp</a><ul><li><a href="etkinlikler.html">Etkinlikler</a></li><li><a href="sss.html">Sık sorulanlar</a></li></ul></li>
       </ul>
@@ -103,10 +104,7 @@
         <div></div>
         <div class="hero-d__title">
           <h1 id="sayfa-baslik" class="display rise" aria-label="Kulüp"><i class="ch" style="--i:0" aria-hidden="true">K</i><i class="ch" style="--i:1" aria-hidden="true">u</i><i class="ch" style="--i:2" aria-hidden="true">l</i><i class="ch" style="--i:3" aria-hidden="true">ü</i><i class="ch" style="--i:4" aria-hidden="true">p</i></h1>
-          <p class="lead rise" style="--d:2">Herkes kendi temposunda, hep birlikte.</p>
-        </div>
-        <div class="hero-d__foot rise" style="--d:3">
-          <p>Sporu, sosyalleşmeyi ve düzenli hareketi bir araya getiren yaşam kulübü.</p>
+          <p class="lead rise" style="--d:2">Birlikte spor yapan insanların kulübü.</p>
         </div>
       </div>
     </section>
@@ -131,22 +129,14 @@
       </div>
     </section>
     
-    <div class="route wrap" data-route aria-hidden="true">
-      <div class="route__frame">
-      <img class="route__pic" src="assets/img/foto/sahil-havadan.webp" srcset="assets/img/foto/800/sahil-havadan.webp 800w, assets/img/foto/1200/sahil-havadan.webp 1200w, assets/img/foto/sahil-havadan.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy">
-      <p class="route__word">Birlikte</p>
-      <svg class="route__svg" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M10 250 C 120 250 140 120 240 130 S 360 260 470 200 S 560 40 680 70 S 820 230 990 60"/><circle cx="990" cy="60" r="6"/></svg>
-      </div>
-    </div>
-    
     <section class="section" aria-labelledby="vaat-baslik">
       <div class="wrap">
+        <div class="d-head">
+          <h2 id="vaat-baslik" class="display">Üç vaat</h2>
+          <p>Üyeliğin sana katacağı üç şey.</p>
+        </div>
         <div class="d-cards">
-          <div class="d-cards__label d-head" style="display:grid; margin:0">
-            <h2 id="vaat-baslik" class="display">Üç<br>vaat.</h2>
-            <p>Üyeliğin sana katacağı üç şey.</p>
-          </div>
-          <article class="d-card is-on">
+          <article class="d-card">
             <img class="fill" src="assets/img/foto/sirt-kosu.webp" srcset="assets/img/foto/800/sirt-kosu.webp 800w, assets/img/foto/1200/sirt-kosu.webp 1200w, assets/img/foto/sirt-kosu.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Denize bakan bir sırtta tek başına koşan biri" loading="lazy">
             <h3>Kişisel</h3>
             <p>Düzenli hareket et, devamlılık oluştur, kendi hedefine adım adım ilerle.</p>
@@ -169,14 +159,11 @@
       <div class="wrap">
         <div class="d-head">
           <h2 id="deger-baslik" class="display">Bizi bir arada<br>tutan değerler</h2>
-          <p>Kulüp kültürünü oluşturan altı ilke.</p>
+          <p>Kulüp kültürünü oluşturan üç ilke.</p>
         </div>
         <ul class="v-grid">
-          <li><h3>Aidiyet</h3><p>Her üyenin kendine yer bulabildiği, dahil olmaktan keyif aldığı bir kulüp kültürü.</p></li>
-          <li><h3>Devamlılık</h3><p>Küçük ve düzenli adımlara verilen değer.</p></li>
-          <li><h3>Kişisel ilerleme</h3><p>Herkesin kendi temposuna, başlangıç noktasına ve hedeflerine saygı.</p></li>
-          <li><h3>Birliktelik</h3><p>Ortak deneyimler, karşılıklı destek ve paylaşılan heyecan.</p></li>
-          <li><h3>Samimiyet</h3><p>Doğal ilişkiler, açık iletişim ve ulaşılabilir bir tavır.</p></li>
+          <li><h3>Aidiyet</h3><p>Her üyenin kendine yer bulabildiği, samimi ve açık bir kulüp kültürü.</p></li>
+          <li><h3>Devamlılık</h3><p>Küçük ve düzenli adımlara değer.</p></li>
           <li><h3>Emeğe değer</h3><p>Yapılan sporun görünür olması ve hediye sistemiyle desteklenmesi.</p></li>
         </ul>
       </div>
@@ -196,8 +183,8 @@
     </section>
     
     <nav class="next" aria-label="Sıradaki sayfalar">
-      <a class="next__a" href="etkinlikler.html"><span class="next__name">Etkinlikler</span><span class="next__desc">Birlikte neler planlıyoruz?</span></a>
-      <a class="next__a" href="sss.html"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></a>
+      <a class="next__a" href="etkinlikler.html"><img class="fill" src="assets/img/foto/cam-yolu-ekip.webp" srcset="assets/img/foto/800/cam-yolu-ekip.webp 800w, assets/img/foto/1200/cam-yolu-ekip.webp 1200w, assets/img/foto/cam-yolu-ekip.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy"><span class="next__text"><span class="next__name">Etkinlikler</span><span class="next__desc">Takvime göz at.</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="next__a" href="sss.html"><img class="fill" src="assets/img/foto/sahil-duvar.webp" srcset="assets/img/foto/800/sahil-duvar.webp 800w, assets/img/foto/1200/sahil-duvar.webp 1200w, assets/img/foto/sahil-duvar.webp 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="" loading="lazy"><span class="next__text"><span class="next__name">Sık sorulanlar</span><span class="next__desc">Üyelik, puan ve hediyeler.</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </nav>
   </main>
 
@@ -205,16 +192,14 @@
     <div class="wrap">
       <div class="site-footer__top">
         <div class="site-footer__brand">
-          <img src="assets/brand/amblem-yesil.png" alt="" width="528" height="528" aria-hidden="true">
-          <p class="site-footer__slogan">Birlikte daha ileri.</p>
-          <p class="muted">Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</p>
+          <img class="logo-ikon" src="assets/brand/amblem-beyaz.png" alt="" width="528" height="528" loading="lazy"><img class="logo-yazi" src="assets/brand/yazi-tek-beyaz.png" alt="" width="1022" height="100" loading="lazy">
+          <p>Birlikte daha ileri. Spor yap, Aktif Puan biriktir, sana uygun hediyeyi seç.</p>
         </div>
         <nav class="site-footer__nav" aria-label="Alt menü">
           <div>
             <p class="site-footer__label">Puan ve hediye</p>
             <ul>
               <li><a class="link" href="nasil-calisir.html">Nasıl çalışır?</a></li>
-              <li><a class="link" href="puan-topla.html">Puan topla</a></li>
               <li><a class="link" href="hediyeler.html">Hediyeler</a></li>
             </ul>
           </div>
@@ -239,9 +224,6 @@
           </div>
         </nav>
       </div>
-      <div class="site-footer__word" aria-hidden="true">
-        <img src="assets/brand/yazi-tek-beyaz.png" alt="" data-footer-word>
-      </div>
       <div class="site-footer__bottom">
         <p>© 2026 HerZamanAktif</p>
         <p>Fotoğraflar yapay zekâyla üretilmiş örnek görsellerdir; kulübün kendi çekimleriyle değiştirilecek.</p>
@@ -252,10 +234,11 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=6895b950" defer></script>
-  <script src="assets/js/api.js?v=6895b950" defer></script>
-  <script src="assets/js/app.js?v=6895b950" defer></script>
-  <script src="assets/js/admin.js?v=6895b950" defer></script>
-  <script src="assets/js/motion.js?v=6895b950" defer></script>
+  <script src="assets/js/main.js?v=e6800ed4" defer></script>
+  <script src="assets/js/api.js?v=e6800ed4" defer></script>
+  <script src="assets/js/app.js?v=e6800ed4" defer></script>
+  <script src="assets/js/admin.js?v=e6800ed4" defer></script>
+  <script src="assets/js/takvim.js?v=e6800ed4" defer></script>
+  <script src="assets/js/motion.js?v=e6800ed4" defer></script>
 </body>
 </html>

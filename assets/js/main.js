@@ -39,9 +39,16 @@
 
   /* Telefon: alttaki düğme, sayfanın kendi "Kulübe katıl" düğmesi görünürken çekilir */
   const stick = $('[data-stick]');
-  const ownCtas = [...$$('main a.btn[href="katil.html"]'), ...$$('.site-footer')];
   if (stick) {
-    const update = () => stick.classList.toggle('is-away', ownCtas.some((a) => { const r = a.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight; }));
+    const btn = $('.btn', stick);
+    const gorunur = (r) => r.height && r.bottom > 60 && r.top < innerHeight;
+    const update = () => {
+      // Adres her seferinde okunur: üye girince düğmeler Hesabım'a döner.
+      stick.classList.toggle('is-away', $$('main a.btn[href="katil.html"], main a[data-member], .site-footer').some((a) => gorunur(a.getBoundingClientRect())));
+      // Yeşil yüzeyin üstünde yeşil düğme kaybolur; orada siyaha döner.
+      const b = { top: innerHeight - 12 - btn.offsetHeight, bottom: innerHeight - 12 };
+      stick.classList.toggle('is-koyu', $$('.mini-acc, .sum__total, .close__card, main .btn--primary').some((e) => { const r = e.getBoundingClientRect(); return r.height && r.top < b.bottom && r.bottom > b.top; }));
+    };
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     addEventListener('load', update);
@@ -95,12 +102,26 @@
     });
   });
 
-  /* Kulüp: rota çizgisi görününce bir kez çizilir */
-  $$('[data-route]').forEach((el) => {
-    $$('path', el).forEach((p) => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
-    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('is-drawn'); return; }
-    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { el.classList.add('is-drawn'); io.disconnect(); } }, { threshold: .45 });
-    io.observe(el);
+  /* Kapaktaki spor ikonları ilgili sekmeyi açar */
+  $$('[data-open-tab]').forEach((a) => a.addEventListener('click', () => document.getElementById(a.dataset.openTab)?.click()));
+
+  /* Seçili sekmenin zemini bir sekmeden diğerine kayar */
+  $$('.tabs[role="tablist"], .store__cats').forEach((box) => {
+    const pill = document.createElement('span');
+    pill.className = 'tab-pill'; pill.setAttribute('aria-hidden', 'true');
+    box.prepend(pill); box.classList.add('has-pill');
+    const place = (instant) => {
+      const on = box.querySelector('.tab[aria-selected="true"], .tab[aria-pressed="true"]');
+      if (!on) return;
+      if (instant || reduce) pill.style.transition = 'none';
+      pill.style.width = on.offsetWidth + 'px'; pill.style.height = on.offsetHeight + 'px';
+      pill.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+      if (instant || reduce) { void pill.offsetWidth; pill.style.transition = ''; }
+    };
+    new MutationObserver(() => place()).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'] });
+    addEventListener('resize', () => place(true));
+    place(true);
+    if (document.fonts) document.fonts.ready.then(() => place(true));
   });
 
   /* SSS: arama */

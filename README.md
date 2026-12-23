@@ -7,11 +7,11 @@ Koyu tema, güçlü yeşil ve kaydırma efektleri içeren, çok sayfalı statik 
 | Dosya | Sayfa |
 |---|---|
 | `index.html` | Ana sayfa |
-| `nasil-calisir.html` | Nasıl çalışır? (üç adım) |
-| `puan-topla.html` | Puan topla (aktivite kuralları) |
+| `nasil-calisir.html` | Nasıl çalışır? (dört adım, puan kurallarının tamamı) |
+| `puan-topla.html` | Eski adres; `nasil-calisir.html#kurallar` bölümüne yönlendirir (`build.mjs` üretir) |
 | `hediyeler.html` | Hediyeler (mağaza) |
 | `kulup.html` | Kulüp (manifesto, vizyon, misyon, değerler) |
-| `etkinlikler.html` | Etkinlikler (takvim gerçek tarihleri bekliyor) |
+| `etkinlikler.html` | Etkinlikler. Takvim şu an **örnek veri** gösterir: `assets/js/takvim.js` |
 | `sss.html` | Sık sorulanlar |
 | `katil.html` | Kulübe katıl |
 | `giris.html` | Google / Apple ile giriş |
@@ -46,12 +46,13 @@ python3 serve.py
 - Fotoğraflar: `assets/img/foto/` altındakiler Higgsfield ile üretilmiş yapay zekâ görselleridir (Socials görsel kuralları, İzmir). Gerçek üye fotoğrafı gibi tanıtılmazlar; kulübün kendi çekimleri gelince değiştirilmeli.
 - Logo: `assets/brand/` içindeki PNG'ler logo görselinden kesilmiş **geçici** dosyalardır; vektör (SVG) logolar gelince değiştirilmeli.
 - Kesin yeşil renk kodu ve marka fontları.
-- Etkinlik takvimi ve iletişim kanalı. Sitede “Taslak” etiketi ya da boş durum olarak görünürler.
+- Gerçek etkinlikler (yayından önce `assets/js/takvim.js` içindeki örneklerin yerine yazılır, sayfadaki “Örnek program” notu kaldırılır) ve iletişim kanalı. Sitede “Taslak” etiketi ya da boş durum olarak görünürler.
 - Gerçek hediye kataloğu ve puan maliyetleri (yönetim panelinden eklenir).
 
 ## v3 notları
 - Tasarım kararları: `DESIGN.md`.
-- Fontlar: Sofia Sans Condensed + Sofia Sans (Google Fonts).
+- Font: Unageo 400/500/600 (SIL OFL 1.1), `assets/fonts/` içinde yerel.
+- Logo kullanımı: ya yatay yazı (`yazi-tek`) ya ikon (`amblem`); ikisi yan yana ya da üst üste konmaz.
 - Fotoğraflar `assets/img/foto/` altındadır; promptlar `docs/gorsel-promptlari.json` dosyasında. Gerçek çekimler aynı dosya adlarıyla değiştirilebilir.
 
 ## Sunucu (backend)

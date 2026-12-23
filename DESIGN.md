@@ -20,23 +20,22 @@ yüzen hap menü, uzun fotoğraf kartları, gri→renk kartlar. Kopyalanan marka
 Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük yüzeyde (kapanış kartı) kullanılır.
 
 ## Tipografi
-- Başlık: **Sofia Sans Condensed** 800, büyük harf, satır aralığı 1.0 (Türkçe İ/Ş/Ğ noktaları çakışmasın diye).
-- Metin: **Sofia Sans** 400–650.
-- Ölçek: h1 ≤ 100px · büyük h2 ≤ 84px · h2 ≤ 68px · ifade 46px · h3 28px · gövde 17px · küçük 15px.
+- Tek aile: **Unageo**. Başlık 500, cümle düzeni, harf aralığı -.035em; metin 400; düğme ve etiket 500. Büyük harfli başlık ve 600 üstü kalınlık kullanılmaz.
+- Logo: aynı ekranda ya yatay yazı ya ikon. Masaüstünde menü yazı, altlık ikon; telefonda iç sayfalarda menü ikon, altlık yazı.
+- Ölçek: ana sayfa h1 ≤ 108px · sayfa h1 ≤ 144px · h2 ≤ 64px · kart başlığı ≤ 44px · gövde 17px · küçük 15px.
 - Başlıkların üstünde küçük "etiket" (eyebrow) yok.
 
 ## Sayfa başına düzen
 | Sayfa | Referans | Kendine özgü bileşen |
 |---|---|---|
 | Ana sayfa | BARC, Pliability, Athlete, AA Drink (ritim) | Ortalanmış hero · cümle içi fotoğraflar · üç adım · seçili hediyeler · puan ve kod · spor sekmeleri · açık meydan okumalar · etkinlikler · büyük fotoğraf · sorular · yeşil kapanış |
-| Nasıl çalışır | Athlete Showcase | Basamaklı başlık · hero'nun üstüne kayan açık sayfa · dört adım kartı |
-| Puan topla | AA Drink (yalnızca sistem) | Puan hesaplayıcı · büyük kod alanı · beş yöntem · kural listesi |
+| Nasıl çalışır | Athlete Showcase | Basamaklı başlık · hero'nun üstüne kayan açık sayfa · dört adım kartı · üç koşul · kurallar |
 | Kulüp | Drift | Kayık başlık · manifesto · çizilen rota · vaat kartları · değer listesi |
 | Hediyeler | True Form | Üç uzun fotoğraf kartı · sekiz hediyelik mağaza · hediye alma penceresi · sorular |
 | Meydan okumalar | Bölünmüş hero | Metin paneli ve fotoğraf · ilerleme satırları · zaman çizelgesi · liderlik tablosu bandı |
-| Etkinlikler | Kolaj | Üç fotoğraf · etkinlik türleri · takvim boş durumu |
+| Etkinlikler | Takvim | Metin ve fotoğraf · takvim satırları (örnek program) · etkinlik türleri |
 | SSS | Okuma sayfası | Arama · konu menüsü · gruplu sorular |
-| Katıl | Onboarding ekranları | Kayıt paneli · üç telefon ekranı |
+| Katıl | Onboarding ekranları | Kayıt paneli · Hesabım’dan üç gerçek parça |
 | Hesabım | — | Yeşil bakiye kartı · antrenman onayı · hediyelerim · puan hareketleri |
 | KVKK | Okuma sayfası | Düz metin |
 
@@ -45,7 +44,9 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 - Cam efekti yalnızca üst menüde.
 - Metinli düğmede ok yok.
 - Başlık üstü etiket, rakam şeridi, süs çizgisi veya süs ikonu yok. Numara yalnızca gerçek sıralamada.
-- Veri yoksa sahte takvim, sayaç veya ürün kartı çizilmez; kısa bir boş durum mesajı yazılır.
+- Veri yoksa sahte sayaç veya ürün kartı çizilmez; kısa bir boş durum mesajı yazılır. Etkinlik takvimi kullanıcı kararıyla örnek veriyle doludur ve “Örnek program” notunu taşır.
+- Bölüm başlıkları solda durur. Tıklanmayan fotoğraf fareyle büyümez.
+- Aynı iş tek adla anılır: “bağlantıyı aç”. “Aktifleştir” ve “aktivasyon” ekranda kullanılmaz.
 - Bir fotoğraf sitede en fazla iki kez kullanılır.
 - Kesinleşmeyen özellik yazılmaz; puan kuralı ve hediyeler herzamanaktif.com ile aynı tutulur. Sunucu bağlanana kadar ön izleme notları kalır.
 
@@ -57,6 +58,7 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 - Bağlantının üstüne gelince sayfa ve açılış fotoğrafı önceden indirilir.
 - Her sayfanın girişi kendine özgüdür: ana sayfada pencere açılır, Kulüp'te harfler yükselir, Hediyeler'de kartlar dağıtılır, Nasıl çalışır'da satırlar iki yandan gelir.
 - Kaydırma: başlık kelimeleri satırın altından çıkar, fotoğraf eğik açılır ve içinde kayar, çizgiler çizilir, puanlar sayılır, cümleler okudukça yanar.
+- Kaydırma süreleri kısadır: fotoğraf 0,7 sn, başlık 0,7 sn, kartlar arası 0,05 sn; öğe ekrana girer girmez başlar.
 - Puan değişince üst menüdeki ve hesaptaki sayı akar.
 - `prefers-reduced-motion` açıkken hiçbiri çalışmaz, içerik gizli kalmaz.
 - Dosyalar: `assets/js/motion.js` (kaydırma), `style.css` v14 bölümü (giriş, geçiş, dokunuş).
@@ -68,7 +70,7 @@ tek net hareket, kıyafette tek sıcak renk, logo ve yazı yok, İzmir doğası.
 Kulübün kendi çekimleri gelince aynı dosya adlarıyla değiştirilmelidir. Promptlar: `docs/gorsel-promptlari.json`.
 
 ## Yön bulma
-- Üst menüde dört başlık: Nasıl çalışır?, Puan topla, Hediyeler, Kulüp. Yeni sayfa bir başlığın altına girer (`build.mjs` içindeki `nav`).
+- Üst menüde üç başlık: Nasıl çalışır?, Hediyeler, Kulüp. Yeni sayfa bir başlığın altına girer (`build.mjs` içindeki `nav`).
 - Menü hiçbir genişlikte kaydırınca kaybolmaz; 860px altında üç çizgi ve sayfa adı görünür.
 - H1 her zaman sayfanın menüdeki adıdır. Slogan başlık olmaz.
 - Ana sayfa bölümlerinin adları menüdeki sayfa adlarıyla aynıdır; her bölüm kendi sayfasına tek düğmeyle gider.
@@ -78,14 +80,13 @@ Kulübün kendi çekimleri gelince aynı dosya adlarıyla değiştirilmelidir. P
 - Ana sayfadaki ritim geçerli: her ekranda tek konu, zeminler sırayla değişir.
 - Her sayfa “sıradaki” iki sayfaya büyük bağlantıyla biter (`.next`).
 - Nasıl çalışır?: numaralı adım kartları · örnek koşunun puan hesabı · fotoğraflı davet.
-- Puan topla: beş yol karoları · hediyeye kaç koşu · kurallar.
 - Kulüp: manifesto · vizyon ve misyon · çizilen rota · vaat kartları · değerler.
 - Hediyeler: üç fotoğraf kartı · mağaza · puan yetmezse · sorular.
 - Meydan okumalar: metin paneli ve fotoğraf · açık hedefler · zaman çizelgesi · liderlik tablosu bandı.
-- Etkinlikler: üç fotoğraf · etkinlik türleri · takvim · etkinlik kodu.
+- Etkinlikler: metin ve fotoğraf · takvim · etkinlik türleri.
 
 ## Menü ve ana fikir (v11)
-- Ana fikir her yerde aynı üç adımla anlatılır: Spor yap, Puan topla, Hediyeni seç.
+- Ana fikir her yerde aynı dört adımla anlatılır: Strava'yı bağla, Sporunu yap, Bağlantıyı aç, Hediyeni seç. Üyelikten sonra ilki bittiği için üçü kalır.
 - Alt sayfalar üst menüde açılır listede görünür. Üye girişi “Giriş yap” ile ayrı durur.
 - Telefonda “Kulübe katıl” altta sabittir; sayfanın kendi düğmesi görünürken çekilir.
 - Düğmeler gittikleri sayfayı söyler: “Hediyelere git”.

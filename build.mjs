@@ -39,16 +39,17 @@ const version = createHash('md5')
   .update(fs.readFileSync(path.join(root, 'assets/js/api.js')))
   .update(fs.readFileSync(path.join(root, 'assets/js/app.js')))
   .update(fs.readFileSync(path.join(root, 'assets/js/admin.js')))
+  .update(fs.readFileSync(path.join(root, 'assets/js/takvim.js')))
+  .update(fs.readFileSync(path.join(root, 'assets/js/motion.js')))
   .digest('hex')
   .slice(0, 8);
 
-// Site haritası: üst menüde dört başlık, altlarında ilgili sayfalar.
+// Site haritası: üst menüde üç başlık, altlarında ilgili sayfalar.
 // [sayfa, menüdeki ad, alt sayfalar]
 const nav = [
   ['nasil-calisir', 'Nasıl çalışır?'],
-  ['puan-topla', 'Puan topla'],
   ['hediyeler', 'Hediyeler'],
-  ['kulup', 'Kulüp', [['kulup', 'Hakkımızda'], ['etkinlikler', 'Etkinlikler'], ['sss', 'Sık sorulanlar']]],
+  ['kulup', 'Kulüp', [['kulup', 'Kulüp'], ['etkinlikler', 'Etkinlikler'], ['sss', 'Sık sorulanlar']]],
 ];
 const inGroup = (item, page) => item[0] === page || (item[2] || []).some(([slug]) => slug === page);
 const link = (slug, label, page) => `<a href="${slug}.html"${slug === page ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -90,10 +91,13 @@ const responsive = (html) => html.replace(/<img\b([^>]*?)\ssrc="assets\/img\/fot
 });
 
 const pagesDir = path.join(root, 'src/pages');
+// Birleştirilen sayfalar: eski ad → [yeni sayfa, bölüm]. Kaynakları kalsa da sayfa olarak üretilmez.
+const tasinan = { 'puan-topla': ['nasil-calisir', 'kurallar'] };
+const sayfalar = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html') && !(f.replace(/\.html$/, '') in tasinan));
 // Her sayfanın açılış fotoğrafları: bağlantının üstüne gelince önceden indirilir, geçiş boş sayfaya açılmaz.
-const covers = Object.fromEntries(fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html')).map((f) =>
+const covers = Object.fromEntries(sayfalar.map((f) =>
   [f, [...fs.readFileSync(path.join(pagesDir, f), 'utf8').matchAll(/<img[^>]*src="([^"]+)"[^>]*fetchpriority="high"/g)].map((m) => m[1])]).filter(([, v]) => v.length));
-for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
+for (const file of sayfalar) {
   const src = fs.readFileSync(path.join(pagesDir, file), 'utf8');
   const m = src.match(/^<!--meta\s+(\{[\s\S]*?\})\s*-->\s*/);
   if (!m) throw new Error(`${file}: <!--meta {...} --> başlığı yok`);
@@ -121,8 +125,13 @@ for (const file of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) 
   fs.writeFileSync(path.join(root, file), html);
   console.log('yazıldı:', file);
 }
+// Birleştirilen eski adresler: kaydedilmiş bağlantılar yeni sayfaya gider.
+for (const [eski, [yeni, bolum]] of Object.entries(tasinan)) {
+  const hedef = `${yeni}.html#${bolum}`;
+  fs.writeFileSync(path.join(root, `${eski}.html`), `<!DOCTYPE html>\n<html lang="tr">\n<head>\n  <meta charset="utf-8">\n  <title>HerZamanAktif</title>\n  <meta name="robots" content="noindex">\n  <meta http-equiv="refresh" content="0; url=${hedef}">\n  <link rel="canonical" href="${config.site ? config.site + '/' : ''}${yeni}.html">\n</head>\n<body><p>Bu sayfa taşındı: <a href="${hedef}">Nasıl çalışır?</a></p></body>\n</html>\n`);
+}
 if (config.site) {
-  const pages = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html') && !['yonetim.html', 'hesabim.html', 'aktiflestir.html'].includes(f));
+  const pages = sayfalar.filter((f) => !['yonetim.html', 'hesabim.html', 'aktiflestir.html'].includes(f));
   fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((f) => `  <url><loc>${config.site}/${f === 'index.html' ? '' : f}</loc></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nDisallow: /yonetim.html\nDisallow: /hesabim.html\nDisallow: /aktiflestir.html\nSitemap: ${config.site}/sitemap.xml\n`);
 }

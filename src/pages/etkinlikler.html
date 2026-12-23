@@ -3,42 +3,35 @@
   <div class="hero-m__grid">
     <div class="hero-m__copy">
       <h1 id="sayfa-baslik" class="display rise" style="--d:1">Etkinlikler</h1>
-      <p class="lead rise" style="--d:2">Koşu, bisiklet ve antrenman buluşmaları. Tarihler kesinleştikçe bu sayfada duyurulacak.</p>
-      <div class="actions rise" style="--d:3"><a class="btn btn--primary" href="katil.html">Kulübe katıl</a></div>
+      <p class="lead rise" style="--d:2">Koşu, bisiklet, padel ve antrenman buluşmaları. Sana uyan günü seç, birlikte çıkalım.</p>
+      <div class="actions rise" style="--d:3"><a class="btn btn--primary" href="#takvim">Takvime bak</a><a class="btn btn--ghost" href="katil.html">Kulübe katıl</a></div>
     </div>
-    <div class="collage rise" style="--d:2">
-      <div class="photo"><img src="assets/img/foto/camlik-lunge.webp" alt="Çamlıkta yan yana lunge yapan üç kadın" fetchpriority="high"></div>
-      <div class="photo"><img src="assets/img/foto/bostanli-bisiklet.webp" alt="Sahil bisiklet yolunda pedal çeviren bir kadın" fetchpriority="high"></div>
-      <div class="photo"><img src="assets/img/foto/cam-patika.webp" alt="Körfeze bakan çamlık patikada yokuş koşan bir kadın" fetchpriority="high"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" aria-labelledby="tur-baslik">
-  <div class="wrap">
-    <h2 id="tur-baslik" class="display display--1" style="margin-bottom:clamp(40px,5vw,64px)">Neler<br>planlıyoruz?</h2>
-    <ul class="trio">
-      <li><div class="photo zoom"><img src="assets/img/foto/sokak-tepeden.webp" alt="Ağaçlı bir caddede koşan biri, yukarıdan" loading="lazy"></div><h3>Grup koşuları</h3><p>Farklı tempolara uygun gruplarla şehirde, parkta ya da pistte koşular.</p></li>
-      <li><div class="photo zoom"><img src="assets/img/foto/bisiklet-kopru.webp" alt="Sahil bisiklet yolunda sıra halinde dört bisikletçi, yukarıdan" loading="lazy"></div><h3>Bisiklet sürüşleri</h3><p>Kısa şehir turları ve uzun yol sürüşleri.</p></li>
-      <li><div class="photo zoom"><img src="assets/img/foto/direnc-bandi.webp" alt="Sahil korkuluğuna bağlı direnç bandını çeken bir kadın" loading="lazy"></div><h3>Antrenman buluşmaları</h3><p>Salonda ya da açık havada kuvvet, kondisyon ve esneme.</p></li>
-    </ul>
-    <p class="small muted" style="margin-top:20px"><span class="draft">Taslak</span> Etkinlik türleri kulübün planına göre güncellenecek.</p>
+    <div class="hero-m__pic rise" style="--d:2"><img class="fill" src="assets/img/foto/camlik-alan.webp" alt="Çamlıktaki açıklıkta kettlebell, ip ve şınavla çalışan üç kişi, yukarıdan" fetchpriority="high"></div>
   </div>
 </section>
 
 <section class="band band--paper" id="takvim" aria-labelledby="takvim-baslik">
   <div class="wrap">
-    <div class="empty">
+    <div class="takvim__bas">
       <h2 id="takvim-baslik" class="display display--1">Takvim</h2>
-      <div class="empty__text">
-        <h3 class="h3">Henüz planlanmış etkinlik yok.</h3>
-        <p>İlk buluşmanın tarihi, yeri ve katılım bilgisi burada yer alacak.</p>
-      </div>
+      <p class="takvim__not">Örnek program</p>
     </div>
+    <div class="etk" data-takvim><noscript><p>Takvimi görmek için tarayıcında JavaScript'i aç.</p></noscript></div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="tur-baslik">
+  <div class="wrap">
+    <h2 id="tur-baslik" class="display display--1" style="margin-bottom:clamp(40px,5vw,64px)">Birlikte<br>neler yapıyoruz?</h2>
+    <ul class="trio">
+      <li><div class="photo zoom"><img src="assets/img/foto/cam-yolu-ekip.webp" alt="Çamların arasındaki yolda birlikte koşan beş kişi, yukarıdan" loading="lazy"></div><h3>Grup koşuları</h3><p>Farklı tempolara uygun gruplarla şehirde, parkta ya da pistte koşular.</p></li>
+      <li><div class="photo zoom"><img src="assets/img/foto/bisiklet-kopru.webp" alt="Sahil bisiklet yolunda sıra halinde dört bisikletçi, yukarıdan" loading="lazy"></div><h3>Bisiklet sürüşleri</h3><p>Kısa şehir turları ve uzun yol sürüşleri.</p></li>
+      <li><div class="photo zoom"><img src="assets/img/foto/camlik-lunge.webp" alt="Çamlıkta yan yana hamle çalışan üç kişi, arkadan" loading="lazy"></div><h3>Antrenman buluşmaları</h3><p>Salonda ya da açık havada kuvvet, kondisyon ve esneme.</p></li>
+    </ul>
   </div>
 </section>
 
 <nav class="next" aria-label="Sıradaki sayfalar">
-  <a class="next__a" href="puan-topla.html"><span class="next__name">Puan topla</span><span class="next__desc">Hangi aktivite puan getirir?</span></a>
-  <a class="next__a" href="kulup.html"><span class="next__name">Kulüp</span><span class="next__desc">Vizyonumuz ve değerlerimiz.</span></a>
+  <a class="next__a" href="nasil-calisir.html"><img class="fill" src="assets/img/foto/kettlebell-eller.webp" alt="" loading="lazy"><span class="next__text"><span class="next__name">Nasıl çalışır?</span><span class="next__desc">Hangi aktivite puan getirir?</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="next__a" href="kulup.html"><img class="fill" src="assets/img/foto/kosu-sonrasi.webp" alt="" loading="lazy"><span class="next__text"><span class="next__name">Kulüp</span><span class="next__desc">Vizyonumuz ve değerlerimiz.</span></span><span class="next__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </nav>
