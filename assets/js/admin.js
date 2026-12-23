@@ -162,7 +162,7 @@
   const RENDER = { genel, kullanicilar, urunler, siparisler, yetkiler, kuyruklar };
   let tab = null;
   const show = async (focus) => {
-    $$('[data-tab]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.tab === tab)));
+    $$('[data-tab]').forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute('aria-current', String(on)); if (on) b.parentElement.scrollLeft = b.offsetLeft - 24; }); // telefonda seçili sekme görünür kalır
     view.innerHTML = U.loading();
     try { view.innerHTML = await RENDER[tab](); } catch (e) { if (e.status === 401) return start(); view.innerHTML = deny(e); }
     if (focus) view.querySelector('h2')?.setAttribute('tabindex', '-1'), view.querySelector('h2')?.focus();

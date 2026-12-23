@@ -45,6 +45,7 @@ Yeşil yalnızca ana eylemlerde, küçük durum işaretlerinde ve bir büyük y�
 - Metinli düğmede ok yok.
 - Başlık üstü etiket, rakam şeridi, süs çizgisi veya süs ikonu yok. Numara yalnızca gerçek sıralamada.
 - Veri yoksa sahte sayaç veya ürün kartı çizilmez; kısa bir boş durum mesajı yazılır. Etkinlik takvimi kullanıcı kararıyla örnek veriyle doludur ve “Örnek program” notunu taşır.
+- Footer’da logo sırayla ikon ve yatay yazı olur; ikisi aynı anda görünmez.
 - Bölüm başlıkları solda durur. Tıklanmayan fotoğraf fareyle büyümez.
 - Aynı iş tek adla anılır: “bağlantıyı aç”. “Aktifleştir” ve “aktivasyon” ekranda kullanılmaz.
 - Bir fotoğraf sitede en fazla iki kez kullanılır.

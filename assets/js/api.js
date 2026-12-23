@@ -148,6 +148,8 @@
    * auth: 'optional' -> oturum varsa eklenir.
    */
   async function request(path, { method = 'GET', body, auth = true, headers = {}, form, timeout = TIMEOUT_MS } = {}) {
+    // Yerel inceleme: örnek hesap açıksa cevap ornek-hesap.js'ten gelir (yalnızca localhost).
+    if (window.HZA_ORNEK?.acik()) return window.HZA_ORNEK.cevap(path, { method, body });
     if (!config.api) throw new HzaError({ kind: 'network' });
     const send = async (session) => {
       const h = { ...headers };
@@ -298,6 +300,7 @@
   /* ---------- Yönetim (yetkiyi backend denetler; menü gizlemek güvenlik değildir) ---------- */
   const enc = encodeURIComponent;
   const upload = (path, file, onProgress) => new Promise((ok, fail) => {
+    if (window.HZA_ORNEK?.acik()) return fail(new HzaError({ status: 503, detail: 'Object storage is not configured' }));
     // fetch yükleme ilerlemesi vermediği için XHR. 401'de bir kez yenilenir.
     const go = (session, retried) => {
       const x = new XMLHttpRequest();

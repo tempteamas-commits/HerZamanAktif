@@ -51,6 +51,7 @@ python3 serve.py
 
 ## v3 notları
 - Tasarım kararları: `DESIGN.md`.
+- Yerel inceleme: `giris.html` içindeki “Yönetici olarak gir” düğmesi 500 puanlık örnek hesabı açar (`assets/js/ornek-hesap.js`). Yalnızca localhost’ta tanımlanır, sunucuya istek atmaz ve gerçek yetki vermez. Gerçek yönetici yetkisini backend verir.
 - Font: Unageo 400/500/600 (SIL OFL 1.1), `assets/fonts/` içinde yerel.
 - Logo kullanımı: ya yatay yazı (`yazi-tek`) ya ikon (`amblem`); ikisi yan yana ya da üst üste konmaz.
 - Fotoğraflar `assets/img/foto/` altındadır; promptlar `docs/gorsel-promptlari.json` dosyasında. Gerçek çekimler aynı dosya adlarıyla değiştirilebilir.

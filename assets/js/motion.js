@@ -153,8 +153,9 @@
   $$('.mini-acc').forEach((m) => {
     const tl = once(m, 'top 82%');
     const dolu = $$('.cz .is-dolu', m);
-    count($('.mini-acc__num', m), dolu.length, tl, 0.2);
-    tl.from(dolu, { backgroundColor: 'rgba(11,11,11,.16)', duration: 0.25, ease: 'none', stagger: 0.07, clearProps: 'backgroundColor' }, 0.2);
+    const yol = m.matches('.mini-acc--yol'); // sipariş paneli: sayı yok, adımlar tek tek dolar
+    if (!yol) count($('.mini-acc__num', m), dolu.length, tl, 0.2);
+    tl.from(dolu, { backgroundColor: yol ? 'rgba(255,255,255,.14)' : 'rgba(11,11,11,.16)', duration: 0.25, ease: 'none', stagger: yol ? 0.26 : 0.07, clearProps: 'backgroundColor' }, 0.2);
   });
   $$('.tabpanel:not([hidden])').forEach((g) => cut(once(g), $$('.p-card', g)));
   $$('.gun2').forEach((g) => once(g, 'top 92%').from($$('i', g), { scale: 0.5, opacity: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.16, clearProps: 'all' }, 0.5));
